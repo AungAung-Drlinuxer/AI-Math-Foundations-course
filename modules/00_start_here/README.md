@@ -1,0 +1,66 @@
+# Module 00 — Start Here: သင်္ချာ၏ ဘာသာစကား
+
+> Source lesson မပါ — ဤ module သည် နောက်ပိုင်း module များအတွက် လိုအပ်သည့် သင်္ကေတနှင့် Python အခြေခံကို ဖြည့်ပေးသည်။
+> အခြေခံ။ Lab — ၄ exercise။
+
+![notation map](../../images/ch00_notation_map.svg)
+
+*Figure — နောက်ပိုင်း module များတွင် ထပ်ခါထပ်ခါ တွေ့ရမည့် သင်္ကေတ ၆ ခု။*
+
+## ရည်ရွယ်ချက်
+
+Machine learning စာရွက်စာတမ်းများတွင် မြင်ရသည့် `Σ`, `log`, `∂`, `∈`, `ℝⁿ`, `f(x)` စသည့် သင်္ကေတများကို
+တစ်ခုချင်း ဖတ်တတ်စေရန် ဖြစ်သည်။ ထို့အပြင် lab များတွင် သုံးမည့် Python အခြေခံ (function၊ list၊
+list comprehension၊ `assert`) ကို လေ့ကျင့်စေသည်။ ဤ module သည် သင်္ချာ မထိတွေ့ထားသည်ဟု ခံစားရသူအတွက်
+အစပြုရာ ဖြစ်သည်။
+
+## လိုအပ်ချက် (Prerequisites)
+
+- ဂဏန်း ပေါင်း၊ နုတ်၊ မြှောက်၊ စား နှင့် ပါဝါ (power) ကို သိရုံ
+- Python 3.10+ တွင် `python3 modules/00_start_here/lab.py` ကို run နိုင်ရုံ
+- Programming အတွေ့အကြုံ မလိုပါ — code ကို လိုင်းတိုင်း ရှင်းပြထားသည်
+
+## အကြောင်းအရာ စာရင်း
+
+| အစဉ် | အကြောင်းအရာ | အကျဉ်းချုပ် |
+|---|---|---|
+| 1 | Variable နှင့် function | `f(x) = 2x + 1` — input၊ output၊ function table |
+| 2 | Graph နှင့် slope | slope = x တစ်ယူနစ် တိုးလျှင် y မည်မျှ တိုးသည် |
+| 3 | `Σ` notation | index၊ limit၊ `Σ_{i=1}^{n} x_i` ကို လက်တွေ့တွက်ချက်ခြင်း |
+| 4 | `log` နှင့် `exp` | base 2 နှင့် base e၊ ထုတ်ကုန်ကို ပေါင်းခြင်းသို့ ပြောင်းခြင်း |
+| 5 | Set၊ vector၊ matrix | `∈`, `∪`, `∩`, list နှင့် list of lists |
+| 6 | Formula ကို စာဖြင့်ဖတ်ခြင်း | `L = −Σ y log ŷ` ကို စကားလုံးဖြင့် ဖတ်ခြင်း |
+| 7 | Python အခြေခံ | `def`, `for`, list comprehension, `assert` |
+
+## Exercise ၄ ခု
+
+| # | Exercise | တစ်လိုင်း ရည်ရွယ်ချက် |
+|---|---|---|
+| 1 | `sigma_sum` | `Σ_{i=1}^{n} i` ကို loop ဖြင့်တွက်၍ `n(n+1)/2` နှင့် တိုက်စစ်ခြင်း |
+| 2 | `function_and_graph` | function table မှ slope နှင့် y-intercept ကို ရှာခြင်း |
+| 3 | `log_and_exp` | `log₂ 8 = 3`၊ `log(ab) = log a + log b`၊ `exp(log x) = x` စစ်ခြင်း |
+| 4 | `python_lists` | list comprehension ကို `for` loop နှင့် နှိုင်းယှဉ်ခြင်း |
+
+Exercise ဖော်ပြချက် အပြည့်အစုံသည် `explanation.md`၊ `exercise.md`၊ `solution.md` တို့တွင် ရှိသည်။
+
+## ဖိုင်စာရင်း
+
+| ဖိုင် | အလုပ်တာဝန် |
+|---|---|
+| `README.md` | ဤဖိုင် — ရည်ရွယ်ချက်၊ လိုအပ်ချက်၊ အကြောင်းအရာ၊ exercise စာရင်း |
+| `explanation.md` | အဓိက သင်ခန်းစာ — ဇာတ်လမ်း၊ သမိုင်း၊ သင်္ကေတများ၊ ဥပမာ၊ self-check |
+| `exercise.md` | Exercise ၄ ခု — လိုအပ်ချက်၊ အဆင့်များ၊ အောင်မြင်မှု စစ်နည်း |
+| `solution.md` | Exercise ၄ ခု၏ အဖြေ (တကယ် run ရလဒ်နှင့်တကွ) |
+| `lab.py` | Offline lab — `exercise_1()` မှ `exercise_4()` အထိ |
+
+## Lab ကို run ခြင်း
+
+```bash
+python3 modules/00_start_here/lab.py
+python3 run_all_labs.py --module 00 --verbose
+```
+
+## အရေးကြီး
+
+ဤ course ၏ သမိုင်းအချက်များနှင့် သင်္ချာဖော်ပြချက်များကို စစ်ဆေးထားသည်။ သို့သော် library version နှင့် API များသည်
+ပြောင်းလဲနိုင်သဖြင့် run မီ မိမိ version ၏ official documentation ကို စစ်ပါ။
