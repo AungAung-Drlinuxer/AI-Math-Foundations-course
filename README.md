@@ -53,7 +53,7 @@ AI-Math-Foundations-course/
 ├── verify_course.py          # စာမူ စည်းမျဉ်း စစ်ဆေးသူ
 ├── run_all_labs.py           # lab ၉ ခုလုံးကို run စစ်သူ
 ├── scripts/make_figures.py   # SVG plate ပုံများ ဖန်တီးသူ
-├── images/                   # cover, plate ပုံ ၈ ပုံ, public-domain ပုံတူများ, CREDITS.md
+├── images/                   # cover + plate ပုံ ၁၀ ပုံ, public-domain ပုံတူများ, CREDITS.md
 └── modules/
     ├── 00_start_here/
     │   ├── README.md         # ရည်ရွယ်ချက်၊ လိုအပ်ချက်၊ အကြောင်းအရာ၊ exercise စာရင်း
@@ -61,7 +61,7 @@ AI-Math-Foundations-course/
     │   ├── exercise.md       # exercise ၄ ခု
     │   ├── solution.md       # အဖြေ ၄ ခု (တကယ် run ရလဒ်နှင့်တကွ)
     │   └── lab.py            # exercise ၄ ခုကို assert ဖြင့် စစ်သည့် ကုဒ်
-    └── ... 09
+    └── ... 08
 ```
 
 ## လေ့ကျင့်နည်း
@@ -89,7 +89,7 @@ python3 verify_course.py
 
 - **ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ** — module တိုင်းသည် လူတစ်ဦး၊ မေးခွန်းတစ်ခု သို့မဟုတ် အဖြစ်အပျက်တစ်ခုမှ စသည်။
   ဥပမာ — ရှေးတရုတ်နိုင်ငံ၏ `Nine Chapters` မှ ခေတ်သစ် neural network layer `y = Wx + b` အထိ။
-- **ကိုယ်တိုင် ရေးထားသည့် ပုံများ** — SVG plate ၈ ပုံကို `scripts/make_figures.py` ဖြင့် သင်္ချာမှ တိုက်ရိုက် ဖန်တီးထားသည်။
+- **ကိုယ်တိုင်ရေးထားသည့် ပုံများ** — SVG plate ၁၀ ပုံ (cover, ch00–ch08) ကို `scripts/make_figures.py` ဖြင့် သင်္ချာမှ တိုက်ရိုက် ဖန်တီးထားသည်။
   သမိုင်းနောက်ခံအတွက် public domain ပုံတူများကို credit ဖြင့် ထည့်ထားသည်။
 - **Offline lab များ** — exercise ၄ ခုစီကို standard library ဖြင့် စစ်သည်။ GPU၊ internet၊ dataset မလိုပါ။
 - **"မလိုက်မီ" ဖတ်သူအတွက်** — Module 00 သည် သင်္ချာ သင်္ကေတများ (`Σ`, `∂`, `∈`, `log`), function နှင့် graph၊ Python list ကို သုညမှ စသည်။
