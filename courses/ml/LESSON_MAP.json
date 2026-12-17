@@ -1,0 +1,212 @@
+[
+ {
+  "num": "01",
+  "slug": "what-is-machine-learning",
+  "folder": "01_what_is_ml",
+  "en": "What Is Machine Learning",
+  "my": "Machine Learning ၏ အခြေခံ — Learning Paradigms",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/what-is-machine-learning",
+  "chars": 21328,
+  "sha256": "694be6ac127ac8947a72548b3e46ebcea17430e9799e8e0e2f5519f41a918102"
+ },
+ {
+  "num": "02",
+  "slug": "linear-regression",
+  "folder": "02_linear_regression",
+  "en": "Linear Regression",
+  "my": "Linear Regression — ပထမဆုံး Regression Model",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/linear-regression",
+  "chars": 22956,
+  "sha256": "44a1b468fbc341118191664cdb4e791d47180ae9d33b2c05e8fb101c4d1cfc96"
+ },
+ {
+  "num": "03",
+  "slug": "logistic-regression",
+  "folder": "03_logistic_regression",
+  "en": "Logistic Regression",
+  "my": "Logistic Regression — Classification ၏အခြေခံ",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/logistic-regression",
+  "chars": 20535,
+  "sha256": "d90b9adf5919c12490b858a329207a22bbed1d0bf48694e7834aa3a6238474b3"
+ },
+ {
+  "num": "04",
+  "slug": "knn-and-distances",
+  "folder": "04_knn_and_distances",
+  "en": "K-Nearest Neighbors and Distances",
+  "my": "KNN နှင့် Distance Metrics",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/knn-and-distances",
+  "chars": 17361,
+  "sha256": "58948fa16f62902d853650ce141d6f380311e5a2a27bda832ddaaca3f1daed9f"
+ },
+ {
+  "num": "05",
+  "slug": "naive-bayes",
+  "folder": "05_naive_bayes",
+  "en": "Naive Bayes",
+  "my": "Naive Bayes — Probabilistic Classification",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/naive-bayes",
+  "chars": 25329,
+  "sha256": "790b54e955613644780f193a8520798bf54c0874d3f0c216d293527b513f57c4"
+ },
+ {
+  "num": "06",
+  "slug": "decision-trees",
+  "folder": "06_decision_trees",
+  "en": "Decision Trees and Random Forests",
+  "my": "Decision Trees နှင့် Random Forests",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/decision-trees",
+  "chars": 21768,
+  "sha256": "12faf637d64aa07dcda11d93d371e34ad889a8a846d7722f59e9670076505273"
+ },
+ {
+  "num": "07",
+  "slug": "support-vector-machines",
+  "folder": "07_support_vector_machines",
+  "en": "Support Vector Machines",
+  "my": "Support Vector Machines — Maximum Margin",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/support-vector-machines",
+  "chars": 16958,
+  "sha256": "8591439166a85ee95cf2037039f225b52dd5bf2ecb4b16f2d57e5dfe46eac1b3"
+ },
+ {
+  "num": "08",
+  "slug": "ensemble-methods",
+  "folder": "08_ensemble_methods",
+  "en": "Ensemble Methods",
+  "my": "Ensemble Methods — Bagging, Boosting, Stacking",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/ensemble-methods",
+  "chars": 16135,
+  "sha256": "008f1d8cf7841dcb69b001c9a5c3a6ccf06fdfdeb607da0885c9cb79ed3725b0"
+ },
+ {
+  "num": "09",
+  "slug": "unsupervised-learning",
+  "folder": "09_unsupervised_learning",
+  "en": "Unsupervised Learning",
+  "my": "Unsupervised Learning — Clustering နှင့် Dimensionality Reduction",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/unsupervised-learning",
+  "chars": 19775,
+  "sha256": "bd5fbee3029d6f368e4efa0d956a3abbf7bd1e110c250ef5292db111c791f6b6"
+ },
+ {
+  "num": "10",
+  "slug": "feature-engineering",
+  "folder": "10_feature_engineering",
+  "en": "Feature Engineering & Selection",
+  "my": "Feature Engineering — Data ကို Model နားလည်အောင်ပြင်ခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/feature-engineering",
+  "chars": 22323,
+  "sha256": "eb339c070254a0cd823bdff4a15d4516298ab61e64770d0b1735c3603510df5b"
+ },
+ {
+  "num": "11",
+  "slug": "feature-selection",
+  "folder": "11_feature_selection",
+  "en": "Feature Selection",
+  "my": "Feature Selection — အရေးကြီးသော Feature များရွေးခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/feature-selection",
+  "chars": 23001,
+  "sha256": "42b1abdbe42fd980922d2aa8b1da83dd1a7afa821fb457889cce088283850998"
+ },
+ {
+  "num": "12",
+  "slug": "model-evaluation",
+  "folder": "12_model_evaluation",
+  "en": "Model Evaluation",
+  "my": "Model Evaluation — Metrics များကိုမှန်ကန်စွာဖတ်ခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/model-evaluation",
+  "chars": 27441,
+  "sha256": "b476a4c2a3889907654f351134c52cb9f5d79ed94caf0bfa11133c1f5160d5ef"
+ },
+ {
+  "num": "13",
+  "slug": "bias-variance",
+  "folder": "13_bias_variance",
+  "en": "Bias-Variance Tradeoff",
+  "my": "Bias-Variance Tradeoff — Overfitting နှင့် Underfitting",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/bias-variance",
+  "chars": 23439,
+  "sha256": "7fc74d8b2ef648bd10f2038dd03509041d5454de64d989c32fa8c4b359f00506"
+ },
+ {
+  "num": "14",
+  "slug": "hyperparameter-tuning",
+  "folder": "14_hyperparameter_tuning",
+  "en": "Hyperparameter Tuning",
+  "my": "Hyperparameter Tuning — Grid, Random, Bayesian",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/hyperparameter-tuning",
+  "chars": 25857,
+  "sha256": "2ba8dde6c9842aeb5b6fe0979760e544ee07a42d0ce701b994b5e165125947de"
+ },
+ {
+  "num": "15",
+  "slug": "imbalanced-data",
+  "folder": "15_imbalanced_data",
+  "en": "Handling Imbalanced Data",
+  "my": "Imbalanced Data — ရှားပါးသော Class ကိုကိုင်တွယ်ခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/imbalanced-data",
+  "chars": 23393,
+  "sha256": "9997a77c603d33ca8b562f79055b794c00965e5c82ca661f313b7e6d8f052f0d"
+ },
+ {
+  "num": "16",
+  "slug": "anomaly-detection",
+  "folder": "16_anomaly_detection",
+  "en": "Anomaly Detection",
+  "my": "Anomaly Detection — ပုံမှန်မဟုတ်သည်ကိုရှာခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/anomaly-detection",
+  "chars": 26613,
+  "sha256": "14649b96c8b7da989281eaf15467bacf2303788ff7f1c1fa4bf29306e3c19c61"
+ },
+ {
+  "num": "17",
+  "slug": "time-series",
+  "folder": "17_time_series",
+  "en": "Time Series Fundamentals",
+  "my": "Time Series — အချိန်အလိုက် Data ကို Model လုပ်ခြင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/time-series",
+  "chars": 24139,
+  "sha256": "5bacb9b8049cd2cb02b8d470011919098de26bb825e8bc9b3634eb5bbf81e8c0"
+ },
+ {
+  "num": "18",
+  "slug": "ml-pipelines",
+  "folder": "18_ml_pipelines",
+  "en": "ML Pipelines",
+  "my": "ML Pipelines — Reproducible Training လမ်းကြောင်း",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/ml-pipelines",
+  "chars": 14515,
+  "sha256": "adc56cbe6974daa1f4b4c45994ff2041e8cef4d4475fcd13ff8704d01eaa437b"
+ },
+ {
+  "num": "19",
+  "slug": "feature-stores-and-training-serving-skew",
+  "folder": "19_feature_stores",
+  "en": "Feature Stores and Training-Serving Skew",
+  "my": "Feature Stores နှင့် Training-Serving Skew",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/feature-stores-and-training-serving-skew",
+  "chars": 22561,
+  "sha256": "50e25741dfb0131edf5bdd54ab0e606a9a7f95a89820c82fbe44ed04683da80d"
+ },
+ {
+  "num": "20",
+  "slug": "ml-system-design",
+  "folder": "20_ml_system_design",
+  "en": "ML System Design — From Problem to Deployed Model",
+  "my": "ML System Design — Problem မှ Deployed Model အထိ",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/ml-system-design",
+  "chars": 24641,
+  "sha256": "f28562d2f51c8860587862311919b3a540b9d49b13607867a432164d7e2d04d4"
+ },
+ {
+  "num": "21",
+  "slug": "model-monitoring-and-drift",
+  "folder": "21_monitoring_and_drift",
+  "en": "Monitoring Models in Production — Data Drift and Concept Drift",
+  "my": "Model Monitoring — Data Drift နှင့် Concept Drift",
+  "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/model-monitoring-and-drift",
+  "chars": 21878,
+  "sha256": "7b7c66a1699f29906ebcfc101a069e7a0a5d9f8ad72bd6268dd448191d270060"
+ }
+]

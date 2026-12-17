@@ -1,0 +1,16 @@
+{
+  "name": "secure-notes-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "fixed-token": "tsx src/fixed-token.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "zod": "3.25.76"
+  }
+}

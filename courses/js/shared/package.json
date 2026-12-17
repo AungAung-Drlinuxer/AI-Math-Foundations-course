@@ -1,0 +1,12 @@
+{
+  "name": "js-foundations-shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared workspace \u2014 TypeScript Part 2 deps (typescript, zod, @types/node).",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "mcp-course-06-n8n-integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,5 +1,7 @@
 .git
 .gitignore
+courses/*/shared/node_modules
+courses/*/.venv
 web/node_modules
 web/.next
 web/out

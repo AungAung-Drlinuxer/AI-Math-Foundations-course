@@ -1,0 +1,9 @@
+{
+  "name": "mcp-course-07-langchain-integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

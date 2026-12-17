@@ -2,6 +2,13 @@ import courseData from "../../content/course.json";
 
 export type PageId = "readme" | "explanation" | "exercise" | "solution" | "vocabulary" | "quiz";
 export type TabId = PageId | "lab";
+export type LabType = "python" | "typescript";
+export type LabKind = "pyodide" | "readonly" | "mixed";
+
+export interface CodeFile {
+  name: string;
+  code: string;
+}
 
 export interface ModuleContent {
   id: string;
@@ -12,17 +19,32 @@ export interface ModuleContent {
   burmese: string;
   pages: Record<PageId, string>;
   lab: string;
+  labType: LabType;
+  labFile: string;
+  labRun: string;
+  exerciseCount: number;
+  codeFiles: CodeFile[];
+  part: string;
 }
 
-export interface Course {
+export interface CourseContent {
+  id: string;
   title: string;
-  about: string;
-  outline: string;
-  glossary: string;
+  my: string;
+  tagline: string;
+  short: string;
+  labKind: LabKind;
   modules: ModuleContent[];
+  glossary: string;
 }
 
-export const course = courseData as unknown as Course;
+export interface CourseBundle {
+  courses: CourseContent[];
+  glossary: string;
+}
+
+export const course = courseData as unknown as CourseBundle;
+export const courses = course.courses;
 
 export const PAGE_LABELS: Record<TabId, string> = {
   readme: "အနှစ်ချုပ်",
@@ -36,8 +58,17 @@ export const PAGE_LABELS: Record<TabId, string> = {
 
 export const TAB_ORDER: TabId[] = ["readme", "explanation", "exercise", "solution", "vocabulary", "quiz", "lab"];
 
-export function getModule(slug: string): ModuleContent | undefined {
-  return course.modules.find((m) => m.slug === slug || m.id === slug);
+export function getCourse(id: string): CourseContent | undefined {
+  return courses.find((c) => c.id === id);
+}
+
+export function getModule(courseId: string, slug: string): ModuleContent | undefined {
+  const c = getCourse(courseId);
+  return c?.modules.find((m) => m.slug === slug || m.id === slug);
+}
+
+export function moduleHref(courseId: string, slug: string, tab?: TabId): string {
+  return tab && tab !== "readme" ? `/${courseId}/${slug}/${tab}/` : `/${courseId}/${slug}/`;
 }
 
 export interface NavModule {
@@ -46,14 +77,43 @@ export interface NavModule {
   short: string;
   burmese: string;
   title: string;
+  exerciseCount: number;
+  part: string;
 }
 
-export const navModules: NavModule[] = course.modules.map((m) => ({
-  id: m.id,
-  slug: m.slug,
-  short: m.short,
-  burmese: m.burmese,
-  title: m.title,
+export interface NavCourse {
+  id: string;
+  title: string;
+  my: string;
+  tagline: string;
+  short: string;
+  labKind: LabKind;
+  modules: NavModule[];
+}
+
+export const navCourses: NavCourse[] = courses.map((c) => ({
+  id: c.id,
+  title: c.title,
+  my: c.my,
+  tagline: c.tagline,
+  short: c.short,
+  labKind: c.labKind,
+  modules: c.modules.map((m) => ({
+    id: m.id,
+    slug: m.slug,
+    short: m.short,
+    burmese: m.burmese,
+    title: m.title,
+    exerciseCount: m.exerciseCount,
+    part: m.part,
+  })),
 }));
 
-export const EXERCISE_IDS = [1, 2, 3, 4];
+export const JS_PART_LABELS: Record<string, string> = {
+  part1: "Part 1 — JavaScript",
+  part2: "Part 2 — TypeScript",
+};
+
+export function exerciseIds(count: number): number[] {
+  return Array.from({ length: count }, (_, i) => i + 1);
+}

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { renderMarkdown } from "@/lib/markdown";
 
 interface Term {
+  course: string;
   module: string;
   title: string;
   termHtml: string;
@@ -12,15 +13,34 @@ interface Term {
   search: string;
 }
 
+const COURSE_LABELS: Record<string, string> = {
+  math: "AI Math",
+  ml: "ML Fundamentals",
+  js: "JS + TS",
+  mcp: "MCP",
+};
+
+// Combined glossary: course sections separated by "# Glossary — <title>" H1s,
+// module sections "## [NN — ]Module NN — title".
 function parseGlossary(md: string): Term[] {
   const out: Term[] = [];
+  let course = "";
   let mod = "";
   let title = "";
   for (const line of md.split("\n")) {
-    const h = line.match(/^## Module (\d+) — (.+)$/);
-    if (h) {
-      mod = h[1];
-      title = h[2];
+    const h1 = line.match(/^#\s+Glossary\s+—\s+(.+)$/);
+    if (h1) {
+      const t = h1[1];
+      course = t.includes("ML Fundamentals") ? "ml"
+        : t.includes("MCP") ? "mcp"
+        : t.includes("JavaScript") || t.includes("JS") ? "js"
+        : "math";
+      continue;
+    }
+    const h2 = line.match(/^##\s+(?:(\d{2})\s+—\s+)?Module\s+(\d+)\s+—\s+(.+)$/);
+    if (h2) {
+      mod = h2[2];
+      title = h2[3];
       continue;
     }
     if (!line.startsWith("| **")) continue;
@@ -28,12 +48,13 @@ function parseGlossary(md: string): Term[] {
     if (cells.length < 3) continue;
     const term = cells[0].replace(/\*\*/g, "");
     out.push({
+      course,
       module: mod,
       title,
       termHtml: renderMarkdown(cells[0]),
       defHtml: renderMarkdown(cells[1]),
       whereHtml: renderMarkdown(cells[2]),
-      search: `${term} ${cells[1]} ${mod}`.toLowerCase(),
+      search: `${term} ${cells[1]} ${mod} ${course}`.toLowerCase(),
     });
   }
   return out;
@@ -42,11 +63,16 @@ function parseGlossary(md: string): Term[] {
 export default function GlossaryView({ md }: { md: string }) {
   const terms = useMemo(() => parseGlossary(md), [md]);
   const [q, setQ] = useState("");
+  const [course, setCourse] = useState("");
   const [mod, setMod] = useState("");
-  const mods = useMemo(() => [...new Set(terms.map((t) => t.module))], [terms]);
+  const courseIds = useMemo(() => [...new Set(terms.map((t) => t.course))], [terms]);
+  const mods = useMemo(
+    () => [...new Set(terms.filter((t) => !course || t.course === course).map((t) => t.module))].sort(),
+    [terms, course],
+  );
   const needle = q.trim().toLowerCase();
   const filtered = terms.filter(
-    (t) => (!mod || t.module === mod) && (!needle || t.search.includes(needle)),
+    (t) => (!course || t.course === course) && (!mod || t.module === mod) && (!needle || t.search.includes(needle)),
   );
   return (
     <div className="glossary">
@@ -54,11 +80,22 @@ export default function GlossaryView({ md }: { md: string }) {
         <input
           type="search"
           className="glossary-search"
-          placeholder="Term ရှာရန် — ဥပမာ gradient, determinant, softmax"
+          placeholder="Term ရှာရန် — ဥပမာ gradient, closure, tool calling, drift"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           aria-label="ဝေါဟာရ ရှာဖွေရန်"
         />
+        <select
+          className="glossary-filter"
+          value={course}
+          onChange={(e) => { setCourse(e.target.value); setMod(""); }}
+          aria-label="Course ဖြင့် စစ်ရန်"
+        >
+          <option value="">Course အားလုံး</option>
+          {courseIds.map((c) => (
+            <option key={c} value={c}>{COURSE_LABELS[c] ?? c}</option>
+          ))}
+        </select>
         <select className="glossary-filter" value={mod} onChange={(e) => setMod(e.target.value)} aria-label="Module ဖြင့် စစ်ရန်">
           <option value="">Module အားလုံး</option>
           {mods.map((m) => (
@@ -76,7 +113,7 @@ export default function GlossaryView({ md }: { md: string }) {
               <div className="glossary-term" dangerouslySetInnerHTML={{ __html: t.termHtml }} />
               <div className="glossary-def" dangerouslySetInnerHTML={{ __html: t.defHtml }} />
               <div className="glossary-where">
-                <span className="glossary-mod">Module {t.module}</span>
+                <span className="glossary-mod">{COURSE_LABELS[t.course] ?? t.course} · Module {t.module}</span>
                 <span dangerouslySetInnerHTML={{ __html: t.whereHtml }} />
               </div>
             </div>

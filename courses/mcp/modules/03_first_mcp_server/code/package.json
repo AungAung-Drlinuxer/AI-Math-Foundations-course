@@ -1,0 +1,17 @@
+{
+  "name": "first-mcp-server-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stdio": "tsx src/stdio.ts",
+    "demo": "tsx src/demo_http.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "zod": "3.25.76",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

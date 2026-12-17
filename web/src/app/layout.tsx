@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
-import { navModules } from "@/lib/content";
+import { navCourses } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့",
+  title: "AI Engineering Courses — Math, ML, JS/TS, MCP",
   description:
-    "Machine learning သင်တန်းအတွက် သင်္ချာအခြေခံ course — ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ၊ ပုံများ၊ browser ထဲတွင် run နိုင်သော Python lab များ။",
+    "AI Engineer ဖြစ်လိုသူများအတွက် မြန်မာဘာသာ သင်တန်းလေးခု — AI Math Foundations, ML Fundamentals, JavaScript + TypeScript, MCP Full Course။ ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ၊ ပုံများ၊ browser ထဲတွင် run နိုင်သော Python lab များ။",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -14,11 +14,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="my">
       <body>
         <div className="shell">
-          <Sidebar modules={navModules} />
+          <Sidebar courses={navCourses} />
           <div className="main-col">
             <main className="content">{children}</main>
             <footer className="site-foot">
-              <span>AI Math Foundations — source: rohitg00/ai-engineering-from-scratch (MIT) ကို အခြေခံထားသည်</span>
+              <span>AI Engineering Courses — sources: rohitg00/ai-engineering-from-scratch (MIT), acedevhub.com, aiengineeringfromscratch.com</span>
               <span className="foot-sep">·</span>
               <a
                 href="https://github.com/AungAung-Drlinuxer/AI-Math-Foundations-course"

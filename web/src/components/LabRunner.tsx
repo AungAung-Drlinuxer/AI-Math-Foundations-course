@@ -8,7 +8,7 @@ import { EditorState } from "@codemirror/state";
 import { python } from "@codemirror/lang-python";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { indentUnit } from "@codemirror/language";
-import { EXERCISE_IDS } from "@/lib/content";
+import { exerciseIds } from "@/lib/content";
 import { markLabs, useProgress } from "@/lib/progress";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -51,16 +51,21 @@ function loadRuntime(): Promise<Pyodide> {
 }
 
 export default function LabRunner({
+  courseId,
   slug,
   initialCode,
   moduleTitle,
+  exerciseCount,
 }: {
+  courseId: string;
   slug: string;
   initialCode: string;
   moduleTitle: string;
+  exerciseCount: number;
 }) {
   const progress = useProgress();
-  const done = progress.labs[slug] ?? [];
+  const done = progress.labs[`${courseId}/${slug}`] ?? [];
+  const ids = exerciseIds(exerciseCount);
   const [output, setOutput] = useState("");
   const [running, setRunning] = useState(false);
   const [pyStatus, setPyStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
@@ -103,9 +108,9 @@ export default function LabRunner({
       runningRef.current = false;
       setRunning(false);
       const found = Array.from(outRef.current.matchAll(/\[OK\] exercise_(\d)/g)).map((m) => Number(m[1]));
-      if (found.length) markLabs(slug, found);
+      if (found.length) markLabs(courseId, slug, found, exerciseCount);
     }
-  }, [slug, pyStatus]);
+  }, [courseId, slug, pyStatus, exerciseCount]);
 
   runRef.current = run;
 
@@ -173,7 +178,7 @@ export default function LabRunner({
     <section className="lab" aria-label={`${moduleTitle} lab`}>
       <div className="lab-bar">
         <div className="lab-status">
-          {EXERCISE_IDS.map((n) => (
+          {ids.map((n) => (
             <span key={n} className={`ex-chip${done.includes(n) ? " is-done" : ""}`}>
               Exercise {n}
               <b>{done.includes(n) ? " ✓" : ""}</b>

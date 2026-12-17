@@ -1,0 +1,16 @@
+{
+  "name": "mcp-fundamentals-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "wire": "tsx src/wire_demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

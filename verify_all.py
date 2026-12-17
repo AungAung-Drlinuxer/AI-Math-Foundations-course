@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Run every course verifier in order; exit non-zero if any fails."""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+COURSES = ["math", "ml", "js", "mcp"]
+
+
+def main() -> int:
+    failed = []
+    for c in COURSES:
+        course_dir = ROOT / "courses" / c
+        print(f"\n===== {c} =====", flush=True)
+        r = subprocess.run([sys.executable, "verify_course.py"], cwd=course_dir)
+        if r.returncode != 0:
+            failed.append(c)
+    # JS Part 2 has an extra verifier.
+    print("\n===== js part2 =====", flush=True)
+    r = subprocess.run([sys.executable, "scripts/verify_part2.py"], cwd=ROOT / "courses" / "js")
+    if r.returncode != 0:
+        failed.append("js-part2")
+    print()
+    if failed:
+        print(f"[FAIL] {', '.join(failed)}")
+        return 1
+    print("[SUCCESS] all course verifiers passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

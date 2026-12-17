@@ -1,6 +1,6 @@
 apiVersion: v2
 name: aimath-foundations
-description: AI Math Foundations course web app (static Next.js export + Pyodide labs)
+description: All courses as one app — AI Math, ML Fundamentals, JS+TS, MCP (static Next.js export + Pyodide labs)
 type: application
-version: 1.0.8
-appVersion: "1.0.8"
+version: 1.1.0
+appVersion: "1.1.0"

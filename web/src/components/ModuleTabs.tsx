@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function ModuleTabs({
-  slug,
+  base,
   tabs,
 }: {
-  slug: string;
+  base: string; // e.g. /math/01_space_and_matrices
   tabs: { id: string; label: string; href: string }[];
 }) {
   const pathname = (usePathname() || "/").replace(/\/+$/, "") || "/";
-  const rest = pathname === `/${slug}` ? "" : pathname.slice(slug.length + 1).replace(/^\//, "");
+  const rest = pathname === base ? "" : pathname.slice(base.length + 1).replace(/^\//, "");
   return (
     <div className="tabs" role="tablist">
       {tabs.map((t) => {

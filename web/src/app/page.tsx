@@ -1,6 +1,6 @@
 import HomeDashboard from "@/components/HomeDashboard";
-import { navModules } from "@/lib/content";
+import { navCourses } from "@/lib/content";
 
 export default function HomePage() {
-  return <HomeDashboard modules={navModules} />;
+  return <HomeDashboard courses={navCourses} />;
 }

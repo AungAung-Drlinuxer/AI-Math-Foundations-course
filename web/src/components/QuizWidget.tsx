@@ -11,11 +11,16 @@ interface Q {
 }
 
 const LETTERS = "ABCD";
+const MY_DIGITS = "၀၁၂၃၄၅၆၇၈၉";
+
+function toArabic(s: string): string {
+  return s.replace(/[၀-၉]/g, (d) => String(MY_DIGITS.indexOf(d)));
+}
 
 function parseQuiz(md: string): Q[] {
-  const blocks = md.split(/(?=\*\*မေးခွန်း \d+။\*\*)/).filter((b) => b.startsWith("**မေးခွန်း"));
+  const blocks = md.split(/(?=\*\*မေးခွန်း [\d၀-၉]+။\*\*)/).filter((b) => b.startsWith("**မေးခွန်း"));
   return blocks.map((b) => {
-    const stem = b.slice(0, b.indexOf("\n")).replace(/^\*\*မေးခွန်း \d+။\*\*\s*/, "");
+    const stem = b.slice(0, b.indexOf("\n")).replace(/^\*\*မေးခွန်း [\d၀-၉]+။\*\*\s*/, "");
     const choices = [...b.matchAll(/^- ([A-D])\. (.+)$/gm)].map((m) => m[2]);
     const ansM = b.match(/\*\*အဖြေ — ([A-D])။\*\*\s*([\s\S]*)$/);
     const answer = ansM ? LETTERS.indexOf(ansM[1]) : -1;
@@ -29,13 +34,11 @@ function parseQuiz(md: string): Q[] {
   });
 }
 
-export default function QuizWidget({ md, slug }: { md: string; slug: string }) {
+export default function QuizWidget({ md }: { md: string }) {
   const questions = useMemo(() => parseQuiz(md), [md]);
   const [picked, setPicked] = useState<Record<number, number>>({});
-
   const answered = Object.keys(picked).length;
   const correct = questions.filter((q, i) => picked[i] === q.answer).length;
-
   return (
     <div className="quiz">
       {questions.map((q, i) => {

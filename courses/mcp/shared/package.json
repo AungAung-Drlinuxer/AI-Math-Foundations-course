@@ -1,0 +1,24 @@
+{
+  "name": "mcp-course-shared",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@langchain/core": "1.5.6",
+    "@langchain/langgraph": "1.8.1",
+    "@langchain/openai": "1.9.0",
+    "langchain": "1.6.12",
+    "langchain-mcp-adapters": "0.6.0",
+    "express": "5.3.0",
+    "zod": "3.25.76",
+    "jsonwebtoken": "9.0.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "24.10.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

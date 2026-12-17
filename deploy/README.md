@@ -1,6 +1,6 @@
-# Deploy — AI Math Foundations web app
+# Deploy — All courses as one app (AI Math, ML, JS+TS, MCP)
 
-Static Next.js export served by nginx (`web/Dockerfile`), deployed with Helm.
+Static Next.js export (course လေးခုလုံး) served by nginx (`web/Dockerfile`), deployed with Helm.
 
 | | |
 |---|---|
@@ -10,13 +10,15 @@ Static Next.js export served by nginx (`web/Dockerfile`), deployed with Helm.
 | TLS | secret `drlinuxer-tls` (wildcard `*.drlinuxer.com`, copied from namespace `videograb`) |
 | Chart | `deploy/helm/aimath-foundations` |
 
-Current deployed tag: **1.0.8** (Helm revision 9).
+Current deployed tag: **1.1.0** (Helm revision 11) — multi-course app: `/math/`, `/ml/`, `/js/`, `/mcp/`။
+ယခင် single-course releases `js` (ns `js`) နှင့် `mcp` (ns `mcp`) တို့သည် ဤ app တွင် ပေါင်းစည်းပြီးဖြစ်၍
+retire/redirect ဆုံးဖြတ်ချက် လိုအပ်သည် (public DNS မရှိသေးသဖြင့် ယခုအထိ cluster အတွင်းသာ live)။
 
 ## Build & push
 
 ```bash
 cd ~/Documents/AI-Math-Foundations-course
-TAG=1.0.0
+TAG=1.1.0
 docker build -f web/Dockerfile -t harbor.drlinuxer.com/aimath/aimath-foundations:$TAG .
 docker push harbor.drlinuxer.com/aimath/aimath-foundations:$TAG
 ```
@@ -33,9 +35,12 @@ s["metadata"].pop("resourceVersion",None); s["metadata"].pop("uid",None); s["met
 s["metadata"].pop("managedFields",None)
 s["metadata"]["namespace"]="aimath"
 print(json.dumps(s))' | kubectl apply -f -
-helm upgrade --install aimath deploy/helm/aimath-foundations -n aimath --set image.tag=$TAG
+helm upgrade --install aimath deploy/helm/aimath-foundations -n aimath --reset-values
 kubectl -n aimath rollout status deploy/aimath-aimath-foundations
 ```
+
+Chart ၏ `values.yaml` တွင် tag ပါပြီးဖြစ်၍ `--set image.tag` မလိုပါ။ ယခင် `--set` ဖြင့် သိမ်းထားသော
+stored values ရှိပါက `--reset-values` ဖြင့် ဖယ်ရမည် (မဖယ်လျှင် ဟောင်း tag က override လုပ်နေမည်)။
 
 ## Verify
 

@@ -3,17 +3,39 @@
 import { useSyncExternalStore } from "react";
 
 export interface Progress {
-  /** keys: `${slug}/${pageId}` for read pages */
+  /** keys: `${courseId}/${slug}/${pageId}` for read pages */
   pages: Record<string, true>;
-  /** keys: slug, value: passed exercise numbers among [1,2,3,4] */
+  /** keys: `${courseId}/${slug}`, value: passed exercise numbers */
   labs: Record<string, number[]>;
 }
 
-const STORAGE_KEY = "amf-progress-v1";
+// Legacy single-course key (AI Math only, bare slug keys) — migrated on first read.
+const LEGACY_KEY = "amf-progress-v1";
+const STORAGE_KEY = "allcourses-progress-v2";
 const EMPTY: Progress = { pages: {}, labs: {} };
 
 let cache: Progress | null = null;
 const listeners = new Set<() => void>();
+
+function migrateLegacy(): Progress | null {
+  try {
+    const raw = window.localStorage.getItem(LEGACY_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Progress>;
+    const pages: Record<string, true> = {};
+    const labs: Record<string, number[]> = {};
+    for (const [k, v] of Object.entries(parsed?.pages ?? {})) {
+      pages[`math/${k}`] = v as true;
+    }
+    for (const [k, v] of Object.entries(parsed?.labs ?? {})) {
+      labs[`math/${k}`] = v as number[];
+    }
+    if (Object.keys(pages).length === 0 && Object.keys(labs).length === 0) return null;
+    return { pages, labs };
+  } catch {
+    return null;
+  }
+}
 
 function read(): Progress {
   if (cache) return cache;
@@ -21,10 +43,22 @@ function read(): Progress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as Partial<Progress>) : null;
-    cache = {
-      pages: parsed?.pages && typeof parsed.pages === "object" ? parsed.pages : {},
-      labs: parsed?.labs && typeof parsed.labs === "object" ? parsed.labs : {},
-    };
+    if (parsed) {
+      cache = {
+        pages: parsed.pages && typeof parsed.pages === "object" ? parsed.pages : {},
+        labs: parsed.labs && typeof parsed.labs === "object" ? parsed.labs : {},
+      };
+    } else {
+      const migrated = migrateLegacy();
+      cache = migrated ?? { pages: {}, labs: {} };
+      if (migrated) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        } catch {
+          /* best effort */
+        }
+      }
+    }
   } catch {
     cache = { pages: {}, labs: {} };
   }
@@ -44,7 +78,7 @@ function write(next: Progress): void {
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (e.key === STORAGE_KEY || e.key === LEGACY_KEY) {
       cache = null;
       listener();
     }
@@ -60,24 +94,29 @@ export function useProgress(): Progress {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
-export function pageKey(slug: string, pageId: string): string {
-  return `${slug}/${pageId}`;
+export function pageKey(courseId: string, slug: string, pageId: string): string {
+  return `${courseId}/${slug}/${pageId}`;
 }
 
-export function togglePage(slug: string, pageId: string): void {
+export function labKey(courseId: string, slug: string): string {
+  return `${courseId}/${slug}`;
+}
+
+export function togglePage(courseId: string, slug: string, pageId: string): void {
   const p = read();
-  const key = pageKey(slug, pageId);
+  const key = pageKey(courseId, slug, pageId);
   const pages = { ...p.pages };
   if (pages[key]) delete pages[key];
   else pages[key] = true;
   write({ ...p, pages });
 }
 
-export function markLabs(slug: string, ids: number[]): void {
+export function markLabs(courseId: string, slug: string, ids: number[], max: number): void {
   const p = read();
-  const prev = p.labs[slug] ?? [];
-  const merged = Array.from(new Set([...prev, ...ids.filter((n) => n >= 1 && n <= 4)])).sort();
-  write({ ...p, labs: { ...p.labs, [slug]: merged } });
+  const key = labKey(courseId, slug);
+  const prev = p.labs[key] ?? [];
+  const merged = Array.from(new Set([...prev, ...ids.filter((n) => n >= 1 && n <= max)])).sort();
+  write({ ...p, labs: { ...p.labs, [key]: merged } });
 }
 
 export function resetProgress(): void {
@@ -85,18 +124,25 @@ export function resetProgress(): void {
 }
 
 export const PAGES_PER_MODULE = ["readme", "explanation", "exercise", "solution", "vocabulary", "quiz"] as const;
-export const EXERCISES_PER_MODULE = 4;
 
-export function moduleDone(progress: Progress, slug: string): { pages: number; labs: number; total: number } {
-  const pages = PAGES_PER_MODULE.filter((pg) => progress.pages[pageKey(slug, pg)]).length;
-  const labs = (progress.labs[slug] ?? []).filter((n) => n >= 1 && n <= EXERCISES_PER_MODULE).length;
+export function moduleDone(
+  progress: Progress,
+  courseId: string,
+  slug: string,
+  exerciseCount: number,
+): { pages: number; labs: number; total: number } {
+  const pages = PAGES_PER_MODULE.filter((pg) => progress.pages[pageKey(courseId, slug, pg)]).length;
+  const labs = (progress.labs[labKey(courseId, slug)] ?? []).filter((n) => n >= 1 && n <= exerciseCount).length;
   return { pages, labs, total: pages + labs };
 }
 
-export function overallStats(progress: Progress, modules: { slug: string }[]) {
-  const per = PAGES_PER_MODULE.length + EXERCISES_PER_MODULE;
-  const total = modules.length * per;
+export function overallStats(
+  progress: Progress,
+  courseId: string,
+  modules: { slug: string; exerciseCount: number }[],
+) {
+  const total = modules.reduce((a, m) => a + PAGES_PER_MODULE.length + m.exerciseCount, 0);
   let done = 0;
-  for (const m of modules) done += moduleDone(progress, m.slug).total;
-  return { done, total, per };
+  for (const m of modules) done += moduleDone(progress, courseId, m.slug, m.exerciseCount).total;
+  return { done, total };
 }
