@@ -11,14 +11,28 @@
 
 Machine learning စာရွက်စာတမ်းများတွင် မြင်ရသည့် `Σ`, `log`, `∂`, `∈`, `ℝⁿ`, `f(x)` စသည့် သင်္ကေတများကို
 တစ်ခုချင်း ဖတ်တတ်စေရန် ဖြစ်သည်။ ထို့အပြင် lab များတွင် သုံးမည့် Python အခြေခံ (function၊ list၊
-list comprehension၊ `assert`) ကို လေ့ကျင့်စေသည်။ ဤ module သည် သင်္ချာ မထိတွေ့ထားသည်ဟု ခံစားရသူအတွက်
-အစပြုရာ ဖြစ်သည်။
+list comprehension၊ `assert`) ကို လေ့ကျင့်စေသည်။ နောက်ဆုံးတွင် ထို သင်္ကေတများသည် Neural Network ၏
+loss နှင့် gradient တွင် မည်သို့ ပေါ်လာသည်ကို ချိတ်ဆက်နားလည်စေရန် ဖြစ်သည်။ ဤ module သည် သင်္ချာ
+မထိတွေ့ထားသည်ဟု ခံစားရသူအတွက် အစပြုရာ ဖြစ်သည်။
 
 ## လိုအပ်ချက် (Prerequisites)
 
-- ဂဏန်း ပေါင်း၊ နုတ်၊ မြှောက်၊ စား နှင့် ပါဝါ (power) ကို သိရုံ
+- ကိန်း ပေါင်း၊ နုတ်၊ မြှောက်၊ စား နှင့် ပါဝါ (power) ကို သိရုံ
 - Python 3.10+ တွင် `python3 modules/00_start_here/lab.py` ကို run နိုင်ရုံ
 - Programming အတွေ့အကြုံ မလိုပါ — code ကို လိုင်းတိုင်း ရှင်းပြထားသည်
+
+## သင်ခန်းစာ ဖတ်ပုံ (8 parts)
+
+`explanation.md` ကို အောက်ပါအစဉ်အတိုင်း ဖတ်ရမည် —
+
+1. **Introduction** — ဇာတ်လမ်းနှင့် ရည်ရွယ်ချက် (`## ဇာတ်လမ်းအစ`, `## သမိုင်းနောက်ခံ`)
+2. **Intuitive Explanation** — နေ့စဉ်ဘဝ ဥပမာဖြင့် သင်္ကေတများကို နားလည်ခြင်း (`### Intuitive Explanation`)
+3. **Visual Explanation** — plate ပုံနှင့် Mermaid figure များ (`### Visual Explanation`)
+4. **Mathematical Foundation** — variable၊ function၊ `Σ`၊ `log`၊ set၊ vector၊ matrix (`### Mathematical Foundation`)
+5. **Step-by-Step Examples** — ဥပမာ ၄ ခုကို အဆင့်ဆင့် တွက်ချက်ခြင်း (`### Step-by-Step Examples`)
+6. **AI Connection** — loss၊ gradient နှင့် training loop (`## AI နှင့် ဆက်စပ်မှု (AI Connection)`)
+7. **Python Implementation** — run နိုင်သော code နှင့် ရလဒ် (`## လက်တွေ့ဥပမာ — Python Implementation`)
+8. **Knowledge Check** — မေးခွန်း ၄ ခု (`## မိမိကိုယ်ကို စစ်ဆေးခြင်း — Knowledge Check`)
 
 ## အကြောင်းအရာ စာရင်း
 
@@ -31,6 +45,7 @@ list comprehension၊ `assert`) ကို လေ့ကျင့်စေသည�
 | 5 | Set၊ vector၊ matrix | `∈`, `∪`, `∩`, list နှင့် list of lists |
 | 6 | Formula ကို စာဖြင့်ဖတ်ခြင်း | `L = −Σ y log ŷ` ကို စကားလုံးဖြင့် ဖတ်ခြင်း |
 | 7 | Python အခြေခံ | `def`, `for`, list comprehension, `assert` |
+| 8 | AI Connection | `z = Wx + b`၊ `ŷ = softmax(z)`၊ `L`၊ gradient နှင့် training loop |
 
 ## Exercise ၄ ခု
 
@@ -48,8 +63,8 @@ Exercise ဖော်ပြချက် အပြည့်အစုံသည် 
 | ဖိုင် | အလုပ်တာဝန် |
 |---|---|
 | `README.md` | ဤဖိုင် — ရည်ရွယ်ချက်၊ လိုအပ်ချက်၊ အကြောင်းအရာ၊ exercise စာရင်း |
-| `explanation.md` | အဓိက သင်ခန်းစာ — ဇာတ်လမ်း၊ သမိုင်း၊ သင်္ကေတများ၊ ဥပမာ၊ self-check |
-| `exercise.md` | Exercise ၄ ခု — လိုအပ်ချက်၊ အဆင့်များ၊ အောင်မြင်မှု စစ်နည်း |
+| `explanation.md` | အဓိက သင်ခန်းစာ — 8-part အစဉ်အလိုက် ဇာတ်လမ်း၊ သမိုင်း၊ သင်္ကေတများ၊ ဥပမာ၊ AI connection၊ self-check |
+| `exercise.md` | Exercise ၄ ခု — လိုအပ်ချက်၊ အဆင့်များ၊ အရိပ်အမြွက်၊ အောင်မြင်မှု စစ်နည်း |
 | `solution.md` | Exercise ၄ ခု၏ အဖြေ (တကယ် run ရလဒ်နှင့်တကွ) |
 | `lab.py` | Offline lab — `exercise_1()` မှ `exercise_4()` အထိ |
 
