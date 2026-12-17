@@ -1,4 +1,4 @@
-# Module 04 — Information & Entropy: အချက်အလက်နှင့် မတရားမှု
+# Module 04 — Information & Loss: သတင်းအချက်အလက်နှင့် Loss (ဆုံးရှုံးမှု)
 
 ![entropy curve](../../images/ch04_entropy_curve.svg)
 

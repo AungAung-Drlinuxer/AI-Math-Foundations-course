@@ -2,5 +2,5 @@ apiVersion: v2
 name: aimath-foundations
 description: AI Math Foundations course web app (static Next.js export + Pyodide labs)
 type: application
-version: 1.0.3
-appVersion: "1.0.3"
+version: 1.0.4
+appVersion: "1.0.4"

@@ -151,6 +151,61 @@ def ch01():
     (OUT / "ch01_space_grid.svg").write_text(svg(w, h, "".join(body), "Chapter 01 — a matrix moves the grid"), encoding="utf-8")
 
 
+def ch01_det_area():
+    w, h = 960, 440
+    body = [frame(w, h), header("01", "Determinant: how area changes", "|det A| is the area scale factor; det = 0 flattens space into a line")]
+
+    def panel(x0, title, m, scale, ox_off, oy_off, fill, edge, pill, pill_col):
+        a, b, c, d = m
+        y0 = 74
+        parts = [rect(x0, y0, 256, 252, "#ffffff", rx=12, stroke="#e2e8f0", sw=1),
+                 rect(x0 + 10, y0 + 10, 236, 24, "#f1f5f9", rx=8),
+                 t(x0 + 128, y0 + 27, pill, 11.5, pill_col, 700, "middle"),
+                 t(x0 + 128, y0 + 280, title, 11.5, C["ink"], 600, "middle")]
+
+        def P(x, y):
+            """Input point (x, y) mapped by the matrix, then to screen."""
+            return (x0 + ox_off + (a * x + b * y) * scale, y0 + oy_off - (c * x + d * y) * scale)
+
+        def Q(x, y):
+            """Point already in output coordinates, mapped to screen."""
+            return (x0 + ox_off + x * scale, y0 + oy_off - y * scale)
+
+        def poly(pts, f, st, op=1.0, dash=None):
+            da = f' stroke-dasharray="{dash}"' if dash else ""
+            dstr = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+            return f'<polygon points="{dstr}" fill="{f}" stroke="{st}" stroke-width="2" opacity="{op}"{da}/>'
+
+        xmax = 2.3 if m != (2, 1, 4, 2) else 3.5
+        ymax = 1.6 if m != (2, 1, 4, 2) else 6.4
+        parts.append(line(*Q(-0.3, 0), *Q(xmax, 0), C["ink"], 1.2))
+        parts.append(line(*Q(0, -0.3), *Q(0, ymax), C["ink"], 1.2))
+        if m != (1, 0, 0, 1):
+            parts.append(poly([Q(0, 0), Q(1, 0), Q(1, 1), Q(0, 1)], "none", C["muted"], 0.9, "4 4"))
+        # parallelogram spanned by the images of the two unit vectors
+        pts = [Q(0, 0), P(1, 0), P(1, 1), P(0, 1)]
+        parts.append(poly(pts, fill, edge, 0.55))
+        parts.append(poly(pts, "none", edge, 1.0))
+        if m != (2, 1, 4, 2):
+            parts.append(line(*Q(0, 0), *P(1, 0), C["blue"], 2.6, marker="arrB"))
+            parts.append(line(*Q(0, 0), *P(0, 1), C["red"], 2.6, marker="arr"))
+            parts.append(circle(*P(1, 0), 3.5, C["blue"]))
+            parts.append(circle(*P(0, 1), 3.5, C["red"]))
+        else:
+            # collapsed: both columns lie on the same line through (0,0) and (3,6)
+            parts.append(line(*Q(0, 0), *Q(3, 6), C["violet"], 3.2))
+            parts.append(circle(*P(1, 0), 4, C["blue"]))
+            parts.append(circle(*P(0, 1), 4, C["red"]))
+            parts.append(t(x0 + 128, y0 + 300, "columns are parallel: (2, 4) = 2 · (1, 2)", 10.5, C["violet"], 600, "middle"))
+        return parts
+
+    body += panel(48, "identity", (1, 0, 0, 1), 96, 62, 228, "#dbeafe", C["blue"], "area = 1.00", C["blue"])
+    body += panel(352, "A = [[1.5, 0.5], [0.2, 1.1]]", (1.5, 0.5, 0.2, 1.1), 74, 40, 216, "#e0e7ff", C["violet"], "det A = 1.55 → area = 1.55", C["violet"])
+    body += panel(656, "B = [[2, 1], [4, 2]]", (2, 1, 4, 2), 33, 44, 228, "#fee2e2", C["red"], "det B = 0 → area = 0 (singular)", C["red"])
+    body.append(t(84, 404, "|det A| = area scale factor  ·  sign of det = orientation  ·  det = 0 → dimension collapses and information is lost", 12.5, C["muted"], 500))
+    (OUT / "ch01_det_area.svg").write_text(svg(w, h, "".join(body), "Chapter 01 — determinant as the area scale factor"), encoding="utf-8")
+
+
 # ---------------------------------------------------------------- chapter 02
 def ch02():
     w, h = 960, 460
@@ -477,12 +532,12 @@ def cover():
     body.append('<text x="80" y="150" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="15" letter-spacing="4" fill="#93c5fd" font-weight="600">PHASE 01 · MATH FOUNDATIONS</text>')
     body.append('<text x="80" y="245" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="74" fill="#f8fafc" font-weight="800">The Math</text>')
     body.append('<text x="80" y="330" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="74" fill="#f8fafc" font-weight="800">Behind AI</text>')
-    body.append('<text x="80" y="392" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="24" fill="#cbd5e1">ကိန်းဂဏန်းများမှ ဉာဏ်ရည်သို့ — 8 acts, 22 ideas, history &amp; code</text>')
+    body.append('<text x="80" y="392" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="24" fill="#cbd5e1">ကိန်းများမှ ဉာဏ်ရည်တုသို့ — 8 acts, 22 ideas, history &amp; code</text>')
     body.append('<text x="80" y="545" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="18" fill="#94a3b8">vectors · calculus · probability · information · eigenvalues · floats · convexity · waves</text>')
     body.append('<text x="80" y="580" font-family="\'Inter\',Helvetica,Arial,sans-serif" font-size="14" fill="#64748b">Burmese edition · adapted from aiengineeringfromscratch.com Phase 01 · MIT</text>')
     (OUT / "cover.svg").write_text(svg(w, h, "".join(body), "The Math Behind AI — cover"), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    ch00(); ch01(); ch02(); ch03(); ch04(); ch05(); ch06(); ch07(); ch08(); cover()
+    ch00(); ch01(); ch01_det_area(); ch02(); ch03(); ch04(); ch05(); ch06(); ch07(); ch08(); cover()
     print("wrote:", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

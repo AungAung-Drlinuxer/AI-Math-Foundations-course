@@ -28,7 +28,7 @@ Module တိုင်း၏ မဖြစ်မနေ ပါရမည့် အ�
 
 ---
 
-## Module 01 — `01_space_and_matrices` (Space & Matrices — အာကာသနှင့် ကိန်းဂဏန်းများ)
+## Module 01 — `01_space_and_matrices` (Space & Matrices — Vector Space နှင့် Matrix များ)
 
 **Source lessons** — 01 Linear Algebra Intuition · 02 Vectors, Matrices & Operations · 03 Matrix Transformations · 17 Linear Systems။
 
@@ -95,7 +95,7 @@ Module တိုင်း၏ မဖြစ်မနေ ပါရမည့် အ�
 
 ---
 
-## Module 04 — `04_information_and_loss` (Information & Loss — သတင်းအချက်အလက်နှင့် နစ်နာမှု)
+## Module 04 — `04_information_and_loss` (Information & Loss — သတင်းအချက်အလက်နှင့် Loss (ဆုံးရှုံးမှု))
 
 **Source lesson** — 09 Information Theory။
 
@@ -139,7 +139,7 @@ Module တိုင်း၏ မဖြစ်မနေ ပါရမည့် အ�
 
 ---
 
-## Module 06 — `06_numbers_in_the_machine` (Numbers in the Machine — စက်ထဲက ကိန်းဂဏန်းများ)
+## Module 06 — `06_numbers_in_the_machine` (Numbers in the Machine — စက်ထဲက ကိန်းများ)
 
 **Source lessons** — 12 Tensor Operations · 13 Numerical Stability။
 
@@ -185,7 +185,7 @@ Module တိုင်း၏ မဖြစ်မနေ ပါရမည့် အ�
 
 ---
 
-## Module 08 — `08_waves_graphs_random` (Waves, Graphs & Randomness — လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းလမ်းများ)
+## Module 08 — `08_waves_graphs_random` (Waves, Graphs & Randomness — လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းဖြစ်မှု)
 
 **Source lessons** — 19 Complex Numbers · 20 Fourier Transform · 21 Graph Theory · 22 Stochastic Processes။
 

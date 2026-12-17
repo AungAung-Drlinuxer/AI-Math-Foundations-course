@@ -1,4 +1,4 @@
-# AI Math Foundations — ကိန်းဂဏန်းများမှ ဉာဏ်ရည်သို့
+# AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့
 
 ![cover](images/cover.svg)
 
@@ -31,14 +31,14 @@ Machine learning သင်တန်းတွင် `derivative`, `gradient`, `en
 | # | Module | Source lessons | Lab exercises |
 |---|---|---|---|
 | 00 | [Start Here — သင်္ချာ၏ ဘာသာစကား](modules/00_start_here/README.md) | အခြေခံ အပိုင်း (source မပါ) | 4 |
-| 01 | [Space & Matrices — အာကာသနှင့် ကိန်းဂဏန်းများ](modules/01_space_and_matrices/README.md) | 01, 02, 03, 17 | 4 |
+| 01 | [Space & Matrices — Vector Space နှင့် Matrix များ](modules/01_space_and_matrices/README.md) | 01, 02, 03, 17 | 4 |
 | 02 | [Change & Learning — ပြောင်းလဲမှုနှင့် သင်ယူမှု](modules/02_change_and_learning/README.md) | 04, 05, 08 | 4 |
 | 03 | [Uncertainty & Evidence — မသေချာမှုနှင့် သက်သေခံချက်](modules/03_uncertainty_and_evidence/README.md) | 06, 07, 16 | 4 |
-| 04 | [Information & Loss — သတင်းအချက်အလက်နှင့် နစ်နာမှု](modules/04_information_and_loss/README.md) | 09 | 4 |
+| 04 | [Information & Loss — သတင်းအချက်အလက်နှင့် Loss (ဆုံးရှုံးမှု)](modules/04_information_and_loss/README.md) | 09 | 4 |
 | 05 | [Structure: PCA & SVD — ပုံသဏ္ဍာန်ကို ရှာဖွေခြင်း](modules/05_structure_pca_svd/README.md) | 10, 11 | 4 |
-| 06 | [Numbers in the Machine — စက်ထဲက ကိန်းဂဏန်းများ](modules/06_numbers_in_the_machine/README.md) | 12, 13 | 4 |
+| 06 | [Numbers in the Machine — စက်ထဲက ကိန်းများ](modules/06_numbers_in_the_machine/README.md) | 12, 13 | 4 |
 | 07 | [Measuring & Judging — တိုင်းတာခြင်းနှင့် အကဲဖြတ်ခြင်း](modules/07_measuring_and_judging/README.md) | 14, 15, 18 | 4 |
-| 08 | [Waves, Graphs & Randomness — လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းလမ်းများ](modules/08_waves_graphs_random/README.md) | 19, 20, 21, 22 | 4 |
+| 08 | [Waves, Graphs & Randomness — လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းဖြစ်မှု](modules/08_waves_graphs_random/README.md) | 19, 20, 21, 22 | 4 |
 
 အသေးစိတ် အစီအစဉ်နှင့် lesson link များသည် [`COURSE_OUTLINE.md`](COURSE_OUTLINE.md) တွင် ရှိသည်။
 
@@ -64,7 +64,7 @@ AI-Math-Foundations-course/
 ├── verify_course.py          # စာမူ စည်းမျဉ်း စစ်ဆေးသူ
 ├── run_all_labs.py           # lab ၉ ခုလုံးကို run စစ်သူ
 ├── scripts/make_figures.py   # SVG plate ပုံများ ဖန်တီးသူ
-├── images/                   # cover + plate ပုံ ၁၀ ပုံ, public-domain ပုံတူများ, CREDITS.md
+├── images/                   # cover + plate ပုံ ၁၁ ပုံ, public-domain ပုံတူများ, CREDITS.md
 ├── web/                      # Next.js interactive web app (Pyodide + CodeMirror)
 └── modules/
     ├── 00_start_here/
@@ -101,7 +101,7 @@ python3 verify_course.py
 
 - **ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ** — module တိုင်းသည် လူတစ်ဦး၊ မေးခွန်းတစ်ခု သို့မဟုတ် အဖြစ်အပျက်တစ်ခုမှ စသည်။
   ဥပမာ — ရှေးတရုတ်နိုင်ငံ၏ `Nine Chapters` မှ ခေတ်သစ် neural network layer `y = Wx + b` အထိ။
-- **ကိုယ်တိုင်ရေးထားသည့် ပုံများ** — SVG plate ၁၀ ပုံ (cover, ch00–ch08) ကို `scripts/make_figures.py` ဖြင့် သင်္ချာမှ တိုက်ရိုက် ဖန်တီးထားသည်။
+- **ကိုယ်တိုင်ရေးထားသည့် ပုံများ** — SVG plate ၁၁ ပုံ (cover, ch00–ch08, ch01 det-area) ကို `scripts/make_figures.py` ဖြင့် သင်္ချာမှ တိုက်ရိုက် ဖန်တီးထားသည်။
   သမိုင်းနောက်ခံအတွက် public domain ပုံတူများကို credit ဖြင့် ထည့်ထားသည်။
 - **Offline lab များ** — exercise ၄ ခုစီကို standard library ဖြင့် စစ်သည်။ GPU၊ internet၊ dataset မလိုပါ။
 - **"မလိုက်မီ" ဖတ်သူအတွက်** — Module 00 သည် သင်္ချာ သင်္ကေတများ (`Σ`, `∂`, `∈`, `log`), function နှင့် graph၊ Python list ကို သုညမှ စသည်။

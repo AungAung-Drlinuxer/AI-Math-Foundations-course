@@ -201,7 +201,7 @@ flowchart TD
   S --> MC["Monte Carlo<br/>E[f] ≈ (1/n) Σ f(xᵢ)"]
 ```
 
-**ပုံရှင်းလင်းချက် (Figure 2):** Sampling နည်းလမ်းကို ရွေးသည့်အခါ ပထမမေးခွန်းမှာ "CDF ၏ ပြောင်းပြန် `F⁻¹` ကို
+**ပုံရှင်းလင်းချက် (Figure 2):** Sampling နည်းလမ်းကို ရွေးသည့်အခါ ပထမမေးခွန်းမှာ "CDF ၏ Inverse `F⁻¹` ကို
 တွက်နိုင်သလား" ဖြစ်သည်။ ရလျှင် inverse CDF နည်းကို သုံးသည် — အမြန်ဆုံးနှင့် တိကျဆုံး ဖြစ်သည်။ မရလျှင်
 နမူနာယူရလွယ်သော proposal distribution ရှိမရှိ ကြည့်သည်။ ရပြီး target ကို `M g` ဖြင့် လွှမ်းနိုင်လျှင်
 rejection sampling ကို သုံးနိုင်သည်။ Weighted estimate လိုလျှင် importance sampling ကို သုံးသည်။

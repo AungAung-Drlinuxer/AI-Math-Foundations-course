@@ -1,4 +1,4 @@
-# Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းဂဏန်းများ)
+# Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းများ)
 
 ![softmax overflow](../../images/ch06_softmax_overflow.svg)
 

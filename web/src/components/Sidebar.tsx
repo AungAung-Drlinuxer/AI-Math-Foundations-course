@@ -47,7 +47,7 @@ export default function Sidebar({ modules }: { modules: NavModule[] }) {
             <span className="brand-mark" aria-hidden="true">∑</span>
             <span className="brand-text">
               <strong>AI Math Foundations</strong>
-              <small>ကိန်းဂဏန်းများမှ ဉာဏ်ရည်သို့</small>
+              <small>ကိန်းများမှ ဉာဏ်ရည်တုသို့</small>
             </span>
           </Link>
           <div className="overall">

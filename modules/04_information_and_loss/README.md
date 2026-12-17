@@ -1,4 +1,4 @@
-# Module 04 — Information & Loss (သတင်းအချက်အလက်နှင့် နစ်နာမှု)
+# Module 04 — Information & Loss (သတင်းအချက်အလက်နှင့် Loss (ဆုံးရှုံးမှု))
 
 > Source lesson recap — 09 Information Theory။
 > Type — Deep။ Lab — ၄ exercise။

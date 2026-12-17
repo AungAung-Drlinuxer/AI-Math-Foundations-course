@@ -6,7 +6,7 @@ Source — [`aiengineeringfromscratch.com/phase/math-foundations`](https://aieng
 
 ## သင်ယူသည့် လမ်းကြောင်း
 
-သင်္ချာ၏ အခန်းကဏ္ဍများကို အစဉ်လိုက် လေ့လာသည် — **အာကာသ (space) → ပြောင်းလဲမှု (change) → မသေချာမှု (uncertainty)
+သင်္ချာ၏ အခန်းကဏ္ဍများကို အစဉ်လိုက် လေ့လာသည် — **Vector Space → ပြောင်းလဲမှု (change) → မသေချာမှု (uncertainty)
 → သတင်းအချက်အလက် (information) → ပုံသဏ္ဍာန် (structure) → ကိန်းဂဏန်း တိကျမှု (numerics) → တိုင်းတာမှု (measurement)
 → လှိုင်း၊ ဂရပ်၊ ကျပန်း (waves, graphs, randomness)**။ နောက်ဆုံးတွင် ဤအပိုင်းအားလုံးသည် ယနေ့ transformer ၏
 `attention`, loss function `cross-entropy`, optimizer `Adam` စသည့် အစိတ်အပိုင်းများတွင် မည်သို့ ပေါင်းစပ်သည်ကို မြင်နိုင်မည်။
@@ -29,9 +29,9 @@ Source — [`aiengineeringfromscratch.com/phase/math-foundations`](https://aieng
 - **အကြောင်းအရာ** — variable နှင့် function၊ graph နှင့် slope၊ `Σ` (sum)၊ `log` နှင့် `exp`၊ set နှင့် `∈`၊ vector ကို list အဖြစ်ရေးခြင်း၊ Python loop/comprehension။
 - **Lab** — `sigma_sum`, `function_and_graph`, `log_and_exp`, `python_lists`။
 
-## Module 01 — Space & Matrices (အာကာသနှင့် ကိန်းဂဏန်းများ)
+## Module 01 — Space & Matrices (Vector Space နှင့် Matrix များ)
 
-- **ရည်ရွယ်ချက်** — vector နှင့် matrix ကို ဂဏန်းစားဇယားအဖြစ် မဟုတ်ဘဲ "အာကာသကို ရွှေ့သည့် စက်" အဖြစ် နားလည်သည်။
+- **ရည်ရွယ်ချက်** — vector နှင့် matrix ကို ဂဏန်းစားဇယားအဖြစ် မဟုတ်ဘဲ "Vector Space ကို ရွှေ့သည့် စက်" အဖြစ် နားလည်သည်။
   Linear system `Ax = b` ကို Gaussian elimination ဖြင့် ဖြေရှင်းသည်။
 - **Source lessons** —
   [01 Linear Algebra Intuition](https://aiengineeringfromscratch.com/learn/math-foundations/linear-algebra-intuition),
@@ -60,7 +60,7 @@ Source — [`aiengineeringfromscratch.com/phase/math-foundations`](https://aieng
   [16 Sampling Methods](https://aiengineeringfromscratch.com/learn/math-foundations/sampling-methods)။
 - **Lab** — `categorical_expectation`, `bayes_posterior`, `monty_hall_enumeration`, `inverse_cdf_sampling`။
 
-## Module 04 — Information & Loss (သတင်းအချက်အလက်နှင့် နစ်နာမှု)
+## Module 04 — Information & Loss (သတင်းအချက်အလက်နှင့် Loss (ဆုံးရှုံးမှု))
 
 - **ရည်ရွယ်ချက်** — surprise `−log p` မှ entropy၊ cross-entropy၊ KL divergence ကို တည်ဆောက်ပြီး
   classification နှင့် language model ၏ loss သည် ဘာကြောင့် cross-entropy ဖြစ်သည်ကို ရှင်းပြသည်။
@@ -77,7 +77,7 @@ Source — [`aiengineeringfromscratch.com/phase/math-foundations`](https://aieng
   [11 Singular Value Decomposition](https://aiengineeringfromscratch.com/learn/math-foundations/singular-value-decomposition)။
 - **Lab** — `center_and_covariance`, `power_iteration`, `pca_projection`, `svd_rank_one`။
 
-## Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းဂဏန်းများ)
+## Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းများ)
 
 - **ရည်ရွယ်ချက်** — tensor ၏ rank/shape/broadcasting ကို နားလည်ပြီး
   floating point ၏ ကန့်သတ်ချက် (overflow၊ underflow၊ rounding) ကို လက်တွေ့မြင်သည်။
@@ -97,7 +97,7 @@ Source — [`aiengineeringfromscratch.com/phase/math-foundations`](https://aieng
   [18 Convex Optimization](https://aiengineeringfromscratch.com/learn/math-foundations/convex-optimization)။
 - **Lab** — `distance_metrics`, `correlation_pearson_spearman`, `spread_and_zscore`, `convexity_and_jensen`။
 
-## Module 08 — Waves, Graphs & Randomness (လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းလမ်းများ)
+## Module 08 — Waves, Graphs & Randomness (လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းဖြစ်မှု)
 
 - **ရည်ရွယ်ချက်** — complex number၊ Fourier transform (DFT နှင့် FFT)၊ graph traversal (BFS/DFS) နှင့်
   stochastic process (random walk၊ Markov chain၊ diffusion) ကို နားလည်သည်။

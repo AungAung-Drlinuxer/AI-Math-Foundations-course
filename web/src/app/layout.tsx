@@ -4,7 +4,7 @@ import Sidebar from "@/components/Sidebar";
 import { navModules } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "AI Math Foundations — ကိန်းဂဏန်းများမှ ဉာဏ်ရည်သို့",
+  title: "AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့",
   description:
     "Machine learning သင်တန်းအတွက် သင်္ချာအခြေခံ course — ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ၊ ပုံများ၊ browser ထဲတွင် run နိုင်သော Python lab များ။",
 };

@@ -1,4 +1,4 @@
-# Module 08 — Waves, Graphs & Randomness (လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းလမ်းများ)
+# Module 08 — Waves, Graphs & Randomness (လှိုင်းများ၊ ဂရပ်များ၊ ကျပန်းဖြစ်မှု)
 
 > Source lessons recaps — 19 Complex Numbers · 20 Fourier Transform · 21 Graph Theory · 22 Stochastic Processes။
 > Type — Build (lessons ၄ ခု ကို ပေါင်းစပ်)။ Lab — ၄ exercise။

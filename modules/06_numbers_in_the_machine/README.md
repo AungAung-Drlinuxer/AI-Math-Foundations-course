@@ -1,4 +1,4 @@
-# Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းဂဏန်းများ)
+# Module 06 — Numbers in the Machine (စက်ထဲက ကိန်းများ)
 
 > Source lessons — 10 Numerical Methods · 13 Numerical Stability။
 > Type — Build (lessons ၂ ခု ကို ပေါင်းစပ်)။ Lab — ၄ exercise။

@@ -54,7 +54,7 @@ const modules = fs
   });
 
 const course = {
-  title: "AI Math Foundations — ကိန်းဂဏန်းများမှ ဉာဏ်ရည်သို့",
+  title: "AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့",
   about: read(path.join(repoRoot, "README.md")),
   outline: read(path.join(repoRoot, "COURSE_OUTLINE.md")),
   modules,
