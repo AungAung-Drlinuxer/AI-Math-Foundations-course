@@ -1,0 +1,11 @@
+.git
+.gitignore
+web/node_modules
+web/.next
+web/out
+web/content
+web/public/images
+web/public/pyodide
+__pycache__
+*.pyc
+_preview.html

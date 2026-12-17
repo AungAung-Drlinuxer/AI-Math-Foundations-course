@@ -51,6 +51,17 @@ web/
 └── public/fonts/              # Noto Sans Myanmar (Regular, Bold)
 ```
 
+## Docker နှင့် Kubernetes
+
+```bash
+docker build -f web/Dockerfile -t harbor.drlinuxer.com/aimath/aimath-foundations:<tag> .
+```
+
+Helm chart သည် `deploy/helm/aimath-foundations` တွင်ရှိပြီး အသေးစိတ်ကို [`deploy/README.md`](../deploy/README.md) တွင် ကြည့်ပါ။
+nginx သည် `.mjs` ကို `application/javascript`၊ `.wasm` ကို `application/wasm`၊ `.ttf` ကို `font/ttf`
+အဖြစ် သတ်မှတ်ရန် `web/nginx.conf` ထဲတွင် `types` ကို တိတိကျကျ ထည့်ထားသည် — မဟုတ်လျှင်
+Pyodide ၏ module import ကို browser က ငြင်းပယ်သည်။
+
 ## စမ်းသပ်စစ်ဆေးခဲ့သည့်အချက်
 
 - `next build` — static page ၄၉ ခု အောင်မြင်စွာ ထွက်သည်

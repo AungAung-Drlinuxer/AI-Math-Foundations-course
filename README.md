@@ -51,7 +51,7 @@ Machine learning သင်တန်းတွင် `derivative`, `gradient`, `en
 cd web && npm install && npm run dev   # http://localhost:3100
 ```
 
-အသေးစိတ်ကို [`web/README.md`](web/README.md) တွင် ကြည့်ပါ။
+အသေးစိတ်ကို [`web/README.md`](web/README.md) တွင် ကြည့်ပါ။ Kubernetes deployment အတွက် Helm chart နှင့် ညွှန်ကြားချက်များကို [`deploy/README.md`](deploy/README.md) တွင် ကြည့်ပါ။
 
 ## ဖိုင်တည်ဆောက်ပုံ
 
