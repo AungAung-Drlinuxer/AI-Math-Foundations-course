@@ -10,7 +10,7 @@ Static Next.js export served by nginx (`web/Dockerfile`), deployed with Helm.
 | TLS | secret `drlinuxer-tls` (wildcard `*.drlinuxer.com`, copied from namespace `videograb`) |
 | Chart | `deploy/helm/aimath-foundations` |
 
-Current deployed tag: **1.0.4** (Helm revision 5).
+Current deployed tag: **1.0.5** (Helm revision 6).
 
 ## Build & push
 
