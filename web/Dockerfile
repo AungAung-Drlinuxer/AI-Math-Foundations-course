@@ -7,7 +7,7 @@ COPY web/package.json web/package-lock.json ./web/
 RUN cd web && npm ci --no-audit --no-fund
 
 # Content sources needed by scripts/sync-content.mjs
-COPY README.md COURSE_OUTLINE.md ./
+COPY README.md COURSE_OUTLINE.md GLOSSARY.md ./
 COPY modules ./modules
 COPY images ./images
 COPY web ./web

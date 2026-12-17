@@ -1,6 +1,6 @@
 import courseData from "../../content/course.json";
 
-export type PageId = "readme" | "explanation" | "exercise" | "solution";
+export type PageId = "readme" | "explanation" | "exercise" | "solution" | "vocabulary" | "quiz";
 export type TabId = PageId | "lab";
 
 export interface ModuleContent {
@@ -18,6 +18,7 @@ export interface Course {
   title: string;
   about: string;
   outline: string;
+  glossary: string;
   modules: ModuleContent[];
 }
 
@@ -28,10 +29,12 @@ export const PAGE_LABELS: Record<TabId, string> = {
   explanation: "ရှင်းလင်းချက်",
   exercise: "လေ့ကျင့်ခန်း",
   solution: "အဖြေ",
+  vocabulary: "ဝေါဟာရ",
+  quiz: "Quiz",
   lab: "Lab",
 };
 
-export const TAB_ORDER: TabId[] = ["readme", "explanation", "exercise", "solution", "lab"];
+export const TAB_ORDER: TabId[] = ["readme", "explanation", "exercise", "solution", "vocabulary", "quiz", "lab"];
 
 export function getModule(slug: string): ModuleContent | undefined {
   return course.modules.find((m) => m.slug === slug || m.id === slug);

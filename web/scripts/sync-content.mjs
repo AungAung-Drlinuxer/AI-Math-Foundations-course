@@ -48,6 +48,10 @@ const modules = fs
         explanation: read(path.join(full, "explanation.md")),
         exercise: read(path.join(full, "exercise.md")),
         solution: read(path.join(full, "solution.md")),
+        vocabulary: read(path.join(full, "vocabulary.md")),
+        solution: read(path.join(full, "solution.md")),
+        vocabulary: read(path.join(full, "vocabulary.md")),
+        quiz: read(path.join(full, "quiz.md")),
       },
       lab: read(path.join(full, "lab.py")),
     };
@@ -57,6 +61,7 @@ const course = {
   title: "AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့",
   about: read(path.join(repoRoot, "README.md")),
   outline: read(path.join(repoRoot, "COURSE_OUTLINE.md")),
+  glossary: read(path.join(repoRoot, "GLOSSARY.md")),
   modules,
 };
 

@@ -333,6 +333,93 @@ a:hover { text-decoration: underline; }
   color: #a7f3d0;
 }
 
+
+/* ───────────── quiz ───────────── */
+.quiz { display: flex; flex-direction: column; gap: 18px; }
+.quiz-card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 20px;
+}
+.quiz-stem { display: flex; gap: 10px; align-items: baseline; margin-bottom: 12px; }
+.quiz-num {
+  flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--accent);
+  background: var(--accent-soft); border-radius: 999px; padding: 2px 10px;
+}
+.quiz-stem-html p { margin: 0; font-size: 16px; line-height: 1.85; }
+.quiz-stem-html code, .quiz-choice code, .quiz-explain code {
+  font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft);
+  border-radius: 4px; padding: 1px 5px;
+}
+.quiz-choices { display: flex; flex-direction: column; gap: 8px; }
+.quiz-choice {
+  display: flex; gap: 10px; align-items: baseline; text-align: left; width: 100%;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 12px; cursor: pointer; font-family: var(--font-my); font-size: 15px;
+  line-height: 1.7; color: var(--ink-soft);
+}
+.quiz-choice:hover:not(:disabled) { border-color: var(--accent-line); background: var(--accent-soft); }
+.quiz-choice:disabled { cursor: default; }
+.quiz-letter {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+  background: var(--line); color: var(--ink-soft);
+}
+.quiz-choice p { margin: 0; }
+.quiz-correct { background: var(--green-soft); border-color: #86efac; color: #166534; }
+.quiz-correct .quiz-letter { background: var(--green); color: #fff; }
+.quiz-wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.quiz-wrong .quiz-letter { background: #dc2626; color: #fff; }
+.quiz-explain {
+  margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14.5px; line-height: 1.8;
+}
+.quiz-explain p { margin: 4px 0 0; }
+.quiz-ok { background: var(--green-soft); color: #166534; }
+.quiz-no { background: #fef3c7; color: #92400e; }
+.quiz-score {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  font-size: 15px; font-weight: 600; color: var(--ink-soft);
+  padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+}
+.quiz-hint { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.quiz-hint-ok { color: var(--green); font-weight: 600; }
+.quiz-retry {
+  border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent);
+  border-radius: 8px; padding: 5px 14px; cursor: pointer; font-family: var(--font-my); font-size: 13.5px;
+}
+
+/* ───────────── glossary ───────────── */
+.glossary-lead { color: var(--muted); font-size: 15px; max-width: 720px; }
+.glossary-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0; }
+.glossary-search {
+  flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); font-family: var(--font-my); font-size: 14.5px; color: var(--ink);
+}
+.glossary-search:focus { outline: 2px solid var(--accent-line); }
+.glossary-filter {
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+  font-family: var(--font-my); font-size: 14px; color: var(--ink-soft);
+}
+.glossary-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.glossary-empty { color: var(--muted); }
+.glossary-list { display: flex; flex-direction: column; gap: 10px; }
+.glossary-item {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+}
+.glossary-term { font-size: 16px; font-weight: 700; color: var(--ink); }
+.glossary-term p { margin: 0; }
+.glossary-def { font-size: 14.5px; line-height: 1.85; color: var(--ink-soft); margin-top: 2px; }
+.glossary-def p { margin: 0; }
+.glossary-where { display: flex; gap: 8px; align-items: baseline; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.glossary-where p { margin: 0; }
+.glossary-mod {
+  flex-shrink: 0; background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+  padding: 1px 9px; font-size: 11.5px; font-weight: 700;
+}
+.glossary-item code {
+  font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft);
+  border-radius: 4px; padding: 1px 5px;
+}
+
 /* ───────────── responsive ───────────── */
 @media (max-width: 980px) {
   .shell { display: block; }

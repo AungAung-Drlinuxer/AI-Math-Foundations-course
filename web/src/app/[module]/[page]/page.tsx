@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import MarkdownView from "@/components/MarkdownView";
+import QuizWidget from "@/components/QuizWidget";
 import ReadToggle from "@/components/ReadToggle";
 import { course, getModule, type PageId } from "@/lib/content";
 
-const PAGES: PageId[] = ["explanation", "exercise", "solution"];
+const PAGES: PageId[] = ["explanation", "exercise", "solution", "vocabulary", "quiz"];
 
 export const dynamicParams = false;
 
@@ -22,7 +23,11 @@ export default async function ModulePage({
   const pageId = page as PageId;
   return (
     <>
-      <MarkdownView md={mod.pages[pageId]} />
+      {pageId === "quiz" ? (
+        <QuizWidget md={mod.pages.quiz} slug={mod.slug} />
+      ) : (
+        <MarkdownView md={mod.pages[pageId]} />
+      )}
       <ReadToggle slug={mod.slug} pageId={pageId} />
     </>
   );

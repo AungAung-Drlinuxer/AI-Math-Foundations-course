@@ -84,7 +84,7 @@ export function resetProgress(): void {
   write({ pages: {}, labs: {} });
 }
 
-export const PAGES_PER_MODULE = ["readme", "explanation", "exercise", "solution"] as const;
+export const PAGES_PER_MODULE = ["readme", "explanation", "exercise", "solution", "vocabulary", "quiz"] as const;
 export const EXERCISES_PER_MODULE = 4;
 
 export function moduleDone(progress: Progress, slug: string): { pages: number; labs: number; total: number } {

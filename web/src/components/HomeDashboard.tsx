@@ -18,7 +18,7 @@ export default function HomeDashboard({ modules }: { modules: NavModule[] }) {
           ဒါပေမယ့် ဇာတ်လမ်းနဲ့အတူ။
         </h1>
         <p className="hero-lead">
-          Module ၉ ခု၊ exercise ၃၆ ခု၊ lab ၉ ခု။ module တိုင်းသည် လူတစ်ဦး သို့မဟုတ် မေးခွန်းတစ်ခုမှ စပြီး
+          Module ၉ ခု၊ exercise ၃၆ ခု၊ lab ၉ ခု၊ vocabulary ၉ ခု၊ quiz ၄၇ မေး။ module တိုင်းသည် လူတစ်ဦး သို့မဟုတ် မေးခွန်းတစ်ခုမှ စပြီး
           vector၊ gradient၊ entropy၊ eigenvalue နှင့် Fourier transform အထိ ဆက်တိုက်တည်ဆောက်ထားသည်။
           lab များကို ဒီစာမျက်နှာပေါ်တွင်ပင် ရိုက်ထည့်၍ run နိုင်သည် (Python 3.14 in WebAssembly)။
         </p>
@@ -27,7 +27,8 @@ export default function HomeDashboard({ modules }: { modules: NavModule[] }) {
           <div><strong>36</strong><span>Exercise</span></div>
           <div><strong>9</strong><span>Lab</span></div>
           <div><strong>18</strong><span>Mermaid figure</span></div>
-          <div><strong>10</strong><span>SVG plate</span></div>
+          <div><strong>11</strong><span>SVG plate</span></div>
+          <div><strong>47</strong><span>Quiz မေးခွန်း</span></div>
         </div>
       </section>
 
@@ -47,7 +48,7 @@ export default function HomeDashboard({ modules }: { modules: NavModule[] }) {
       <section className="module-grid" aria-label="Modules">
         {modules.map((m) => {
           const done = moduleDone(progress, m.slug);
-          const mpct = Math.round((done.total / 8) * 100);
+          const mpct = Math.round((done.total / stats.per) * 100);
           return (
             <Link key={m.slug} href={`/${m.slug}/`} className="module-card">
               <div className="module-card-top">
@@ -60,7 +61,7 @@ export default function HomeDashboard({ modules }: { modules: NavModule[] }) {
                 <span style={{ width: `${mpct}%` }} />
               </div>
               <div className="module-card-foot">
-                <span>စာမျက်နှာ {done.pages}/4</span>
+                <span>စာမျက်နှာ {done.pages}/{stats.per - 4}</span>
                 <span>Lab {done.labs}/4</span>
               </div>
             </Link>

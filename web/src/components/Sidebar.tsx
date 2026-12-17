@@ -75,7 +75,7 @@ export default function Sidebar({ modules }: { modules: NavModule[] }) {
                     <span className="nav-short">{m.short}</span>
                     {m.burmese ? <span className="nav-my">{m.burmese}</span> : null}
                   </span>
-                  <span className="nav-count">{done.total}/8</span>
+                  <span className="nav-count">{done.total}/{stats.per}</span>
                 </Link>
                 {active ? (
                   <div className="nav-tabs">
@@ -102,6 +102,7 @@ export default function Sidebar({ modules }: { modules: NavModule[] }) {
         </nav>
 
         <div className="sidebar-foot">
+          <Link href="/glossary/" className="foot-link">ဝေါဟာရပေါင်းချုပ် · Glossary</Link>
           <Link href="/about/" className="foot-link">ကျမ်းတမ်း · About</Link>
           <button
             type="button"

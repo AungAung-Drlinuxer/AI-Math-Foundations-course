@@ -61,6 +61,7 @@ AI-Math-Foundations-course/
 ├── COURSE_OUTLINE.md         # module ၉ ခု၏ အစီအစဉ်၊ lesson link၊ ရည်ရွယ်ချက်
 ├── MODULE_SPEC.md            # module တိုင်း၏ မဖြစ်မနေ ပါရမည့် အကြောင်းအရာ နှင့် lab ၄ ခု
 ├── WRITING_RULES.md          # အရေးအသား စည်းမျဉ်း နှင့် register
+├── GLOSSARY.md               # course တစ်ခုလုံး၏ ဝေါဟာရပေါင်းချုပ် (web app /glossary/)
 ├── verify_course.py          # စာမူ စည်းမျဉ်း စစ်ဆေးသူ
 ├── run_all_labs.py           # lab ၉ ခုလုံးကို run စစ်သူ
 ├── scripts/make_figures.py   # SVG plate ပုံများ ဖန်တီးသူ
@@ -72,6 +73,8 @@ AI-Math-Foundations-course/
     │   ├── explanation.md    # ဇာတ်လမ်း → သမိုင်း → သဘောတရား → ဥပမာ → သတိပြုချက် → self-check
     │   ├── exercise.md       # exercise ၄ ခု
     │   ├── solution.md       # အဖြေ ၄ ခု (တကယ် run ရလဒ်နှင့်တကွ)
+    │   ├── vocabulary.md     # module ၏ technical term များ — မြန်မာ ရှင်းလင်းချက်နှင့်တကွ
+    │   ├── quiz.md           # ရွေးချယ်ဖြေ မေးခွန်းများ (web app တွင် interactive)
     │   └── lab.py            # exercise ၄ ခုကို assert ဖြင့် စစ်သည့် ကုဒ်
     └── ... 08
 ```

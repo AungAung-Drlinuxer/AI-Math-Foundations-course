@@ -24,7 +24,7 @@ MODULES = [
     "07_measuring_and_judging",
     "08_waves_graphs_random",
 ]
-FILES = ["README.md", "explanation.md", "exercise.md", "solution.md", "lab.py"]
+FILES = ["README.md", "explanation.md", "exercise.md", "solution.md", "lab.py", "vocabulary.md", "quiz.md"]
 SECTIONS = [
     "## ဇာတ်လမ်းအစ",
     "## သမိုင်းနောက်ခံ",
@@ -57,7 +57,7 @@ def prose_of(md: str) -> str:
 
 
 def main() -> int:
-    for f in ["README.md", "COURSE_OUTLINE.md", "MODULE_SPEC.md", "WRITING_RULES.md", "run_all_labs.py", "verify_course.py", "images/CREDITS.md"]:
+    for f in ["README.md", "COURSE_OUTLINE.md", "MODULE_SPEC.md", "WRITING_RULES.md", "run_all_labs.py", "verify_course.py", "images/CREDITS.md", "GLOSSARY.md"]:
         check((ROOT / f).is_file(), f"missing root file {f}")
     mod_dirs = sorted(d.name for d in (ROOT / "modules").iterdir() if d.is_dir())
     check(mod_dirs == MODULES, f"module dirs mismatch: {mod_dirs}")
@@ -116,6 +116,27 @@ def main() -> int:
             check(not EMOJI.search(prose), f"{name}/{label}: emoji found")
             m = OTHER_SCRIPT.search(prose)
             check(m is None, f"{name}/{label}: other script {m.group(0) if m else ''!r}")
+        # vocabulary + quiz
+        voc = (d / "vocabulary.md").read_text()
+        quiz = (d / "quiz.md").read_text()
+        terms = re.findall(r"^\| \*\*(.+?)\*\* \|", voc, flags=re.M)
+        check(len(terms) >= 10, f"{name}: vocabulary only {len(terms)} terms, expected >= 10")
+        check(voc.count("|---") >= 1, f"{name}: vocabulary has no table")
+        qs = re.findall(r"^\*\*မေးခွန်း (\d+)။\*\*", quiz, flags=re.M)
+        check(qs == [str(i) for i in range(1, len(qs) + 1)] and len(qs) >= 5, f"{name}: quiz numbering {qs}")
+        answers = re.findall(r"^\*\*အဖြေ — ([A-D])။\*\*", quiz, flags=re.M)
+        check(len(answers) == len(qs), f"{name}: quiz answers {len(answers)} != questions {len(qs)}")
+        for i, block in enumerate(re.split(r"(?=\*\*မေးခွန်း \d+။\*\*)", quiz)[1:], 1):
+            opts = re.findall(r"^- ([A-D])\. ", block, flags=re.M)
+            check(opts == ["A", "B", "C", "D"], f"{name}: quiz Q{i} options {opts}")
+        for label, txt in [("vocabulary", voc), ("quiz", quiz)]:
+            prose = prose_of(txt)
+            _scan = prose
+            for _ok in ("အေဒီ", "ဒီဇိုင်း", "ဒီဂရီ", "ဒီနမို", "ဒီဇယ်", "ကတ်ဒီနယ်"):
+                _scan = _scan.replace(_ok, "")
+            for w in BANNED:
+                check(w not in _scan, f"{name}/{label}: banned word {w!r}")
+            check(not EMOJI.search(prose), f"{name}/{label}: emoji found")
         # lab
         try:
             tree = ast.parse(lab)
@@ -139,6 +160,12 @@ def main() -> int:
         ok_lines = re.findall(r"^\[OK\] exercise_(\d) — ", r.stdout, flags=re.M)
         check(sorted(ok_lines) == ["1", "2", "3", "4"], f"{name}: lab [OK] lines {ok_lines}")
     check(total_ex == 36, f"total exercises = {total_ex}, expected 36")
+    gloss = (ROOT / "GLOSSARY.md").read_text()
+    for name in MODULES:
+        voc = (ROOT / "modules" / name / "vocabulary.md").read_text()
+        terms = re.findall(r"^\| \*\*(.+?)\*\* \|", voc, flags=re.M)
+        missing = [t for t in terms if t not in gloss]
+        check(not missing, f"GLOSSARY.md missing terms from {name}: {missing[:3]}")
     print(f"{checks} checks, {len(errors)} error(s)")
     for e in errors:
         print("  [FAIL]", e)
