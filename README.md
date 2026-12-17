@@ -42,6 +42,17 @@ Machine learning သင်တန်းတွင် `derivative`, `gradient`, `en
 
 အသေးစိတ် အစီအစဉ်နှင့် lesson link များသည် [`COURSE_OUTLINE.md`](COURSE_OUTLINE.md) တွင် ရှိသည်။
 
+## Web app
+
+ဤ course ကို browser မှတစ်ဆင့် ဖတ်ရန်၊ lab များကို တိုက်ရိုက် run ရန်နှင့် တိုးတက်မှုကို မှတ်ရန်
+`web/` တွင် Next.js + TypeScript + Pyodide + CodeMirror app တစ်ခု ပါဝင်သည်။
+
+```bash
+cd web && npm install && npm run dev   # http://localhost:3100
+```
+
+အသေးစိတ်ကို [`web/README.md`](web/README.md) တွင် ကြည့်ပါ။
+
 ## ဖိုင်တည်ဆောက်ပုံ
 
 ```
@@ -54,6 +65,7 @@ AI-Math-Foundations-course/
 ├── run_all_labs.py           # lab ၉ ခုလုံးကို run စစ်သူ
 ├── scripts/make_figures.py   # SVG plate ပုံများ ဖန်တီးသူ
 ├── images/                   # cover + plate ပုံ ၁၀ ပုံ, public-domain ပုံတူများ, CREDITS.md
+├── web/                      # Next.js interactive web app (Pyodide + CodeMirror)
 └── modules/
     ├── 00_start_here/
     │   ├── README.md         # ရည်ရွယ်ချက်၊ လိုအပ်ချက်၊ အကြောင်းအရာ၊ exercise စာရင်း
