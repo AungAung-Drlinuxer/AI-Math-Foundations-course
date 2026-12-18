@@ -1,6 +1,6 @@
 {
   "name": "ai-math-foundations-web",
-  "version": "1.4.3",
+  "version": "1.4.5",
   "private": true,
   "scripts": {
     "sync": "node scripts/sync-content.mjs",

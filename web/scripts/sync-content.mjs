@@ -289,7 +289,11 @@ for (const cfg of COURSES) {
 
     // Interactivity layer (optional per course): a short TLDR summary and small
     // standalone drill scripts that each run on their own in the browser.
-    mod.tldr = readIf(path.join(full, "TLDR.md"), "");
+    // TLDR cross-references are written repo-relative for GitHub; in the app the
+    // symbol table is the /symbols/ route, so point the reader there.
+    mod.tldr = readIf(path.join(full, "TLDR.md"), "")
+      .replace(/\]\(\.\.\/\.\.\/SYMBOLS\.md\)/g, "](/symbols/)")
+      .replace(/`\.\.\/\.\.\/SYMBOLS\.md`/g, "[SYMBOLS.md](/symbols/)");
     const drillDir = path.join(courseDir, "drills", dir);
     if (fs.existsSync(drillDir)) {
       mod.drills = fs

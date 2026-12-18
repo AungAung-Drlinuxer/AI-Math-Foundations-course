@@ -33,7 +33,7 @@ def exercise_1() -> bool:
 
 
 def exercise_2() -> bool:
-    """A v = λ v ဖြစ်ခြင်းနှင့် eigenvalue များ၏ ပေါင်းလဒ်သည် trace ဖြစ်ခြင်းကို စစ်သည်။"""
+    """A v = λ v ဖြစ်ခြင်းနှင့် eigenvalue များ၏ sum သည် trace ဖြစ်ခြင်းကို စစ်သည်။"""
     A = [[4.0, 1.0], [1.0, 3.0]]
     lam, v = _power(A)
     Av = _matvec(A, v)

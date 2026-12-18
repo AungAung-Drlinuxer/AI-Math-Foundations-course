@@ -18,6 +18,11 @@
   softmax, sigmoid, logit, log-likelihood, maximum likelihood, regularization, Fourier transform, frequency, spectrum,
   convolution, principal component, singular value decomposition, floating point, precision, rounding, catastrophic
   cancellation, overfitting, bias, variance trade-off။
+- **အတိုင်းအတာ သတ်မှတ်ချက်** — concept တစ်ခု၏ အမည်ကို **English ဖြင့် အမြဲ ရေးရမည်** (mean, sum, distribution,
+  variance …)။ မြန်မာစကားလုံးသည် (က) မြန်မာပြဋ္ဌာန်းစာအုပ်များတွင် ရှိပြီးသား သာမန်စကားလုံး ဖြစ်လျှင် —
+  English အမည်နှင့်တွဲ၍ ကွင်းစကွင်းပိတ်ဖြင့် ထည့်နိုင်သည် (ဥပမာ `mean (ပျမ်းမျှတန်ဖိုး)`)၊ (ခ) ရှင်းလင်းချက်
+  စာကြောင်းအဖြစ် သုံးလျှင် သာမန် မြန်မာစာ အဖြစ်သာ သုံးရမည် (ဥပမာ "mean မှ ကွာဟမှု")၊ (ဂ) concept အမည်အဖြစ်
+  တစ်ခုတည်း ရပ်တည်ခွင့် မပြုပါ ("ပျမ်းမျှသည် 3.5" မဟုတ်၊ "mean သည် 3.5" ဟု ရေးရမည်)။
 - မြန်မာစာကြောင်းထဲတွင် English term ကို အလိုအလျောက် ရောနှော၍ ရေးနိုင်သည် (ဤ course သည် ထိုအလေ့အထကို သုံးသည်)။
   ကွင်းစကွင်းပိတ် ဖြင့် မြန်မာ အဓိပ္ပာယ် ထည့်လျှင် ထို အဓိပ္ပာယ်သည် တိကျရမည် — မတိကျလျှင် ကွင်းပိတ် မထည့်ဘဲ
   ရှင်းလင်းချက် စာကြောင်းအဖြစ် ရေးရမည်။

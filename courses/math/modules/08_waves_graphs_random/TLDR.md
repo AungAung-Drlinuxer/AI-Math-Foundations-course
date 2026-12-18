@@ -7,7 +7,7 @@
 - Complex number သည် `$i = \sqrt{-1}$` ဖြင့် လှိုင်း၏ magnitude နှင့် phase ကို တွဲဖော်ပြရန် ခွင့်ပြုသည်။
 - Fourier transform သည် signal တစ်ခုကို frequency အပိုင်းများအဖြစ် ခွဲပြီး FFT က `$O(N \log N)$` ဖြင့် တွက်သည်။
 - Graph သည် node နှင့် edge ဖြင့် ဆက်နွယ်မှုကို ဖော်ပြပြီး BFS သည် unweighted shortest path ကို ပေးသည်။
-- Random walk ၏ spread သည် `$\sqrt{n}$` အရှိန်ဖြင့် ကြီးထွားသည် — ခြေလှမ်း ၄၀၀ တွင် distance သည် ၂၀ ခန့်သာ ဖြစ်သည်။
+- Random walk ၏ spread သည် `$\sqrt{n}$` အရှိန်ဖြင့် ကြီးထွားသည် — step ၄၀၀ တွင် distance သည် ၂၀ ခန့်သာ ဖြစ်သည်။
 - Markov chain သည် memoryless ဖြစ်ပြီး diffusion model သည် ထို အကြံကို ပြောင်းပြန်လှန်၍ ပုံကို ဖန်တီးသည်။
 
 ## အဓိက formula များ
@@ -22,11 +22,11 @@
 
 ## သော့ချက် ၃ ချက် (နားလည်ရန် အရေးကြီးသည်)
 
-1. **Fourier ၏ အဓိကအကြံ** — ရှုပ်ထွေးသော လှိုင်းတိုင်းကို sine/cosine လှိုင်းများ၏ ပေါင်းလဒ်အဖြစ် ရေးနိုင်သည်။ DFT သည် အရှည် `N` ရှိသော signal ကို frequency `N` ခုသို့ ပြောင်းပြီး `$X[k]$` ၏ magnitude က အားကို၊ phase က အစချိန်ကို ပြသည်။ Real signal ၏ spectrum သည် conjugate-symmetric ဖြစ်သဖြင့် `k` နှင့် `N-k` နှစ်ခုလုံးတွင် peak ပေါ်သည် — ၎င်းကို frequency နှစ်ခု ပါသည် ဟု မမှတ်ရ။
+1. **Fourier ၏ အဓိကအကြံ** — ရှုပ်ထွေးသော လှိုင်းတိုင်းကို sine/cosine လှိုင်းများ၏ sum အဖြစ် ရေးနိုင်သည်။ DFT သည် အရှည် `N` ရှိသော signal ကို frequency `N` ခုသို့ ပြောင်းပြီး `$X[k]$` ၏ magnitude က အားကို၊ phase က အစချိန်ကို ပြသည်။ Real signal ၏ spectrum သည် conjugate-symmetric ဖြစ်သဖြင့် `k` နှင့် `N-k` နှစ်ခုလုံးတွင် peak ပေါ်သည် — ၎င်းကို frequency နှစ်ခု ပါသည် ဟု မမှတ်ရ။
 
 2. **Graph traversal** — BFS သည် queue ကို သုံး၍ အလွှာလိုက် လျှောက်သဖြင့် unweighted graph တွင် edge အနည်းဆုံး distance ကို ပေးသည်။ DFS သည် ဖြစ်နိုင်သလောက် နက်သို့ ဆင်းသဖြင့် connectivity နှင့် cycle ရှာရာတွင် သုံးသည်။ နှစ်ခုလုံး၏ complexity သည် `$O(V + E)$` ဖြစ်သည်။ Weighted graph တွင် Dijkstra လိုအပ်သည်။
 
-3. **Randomness မှ ခန့်မှန်းနိုင်မှုသို့** — တစ်ခြေလှမ်းချင်းစီ ကျပန်းဖြစ်သော်လည်း ခြေလှမ်း `n` ခုပြီးနောက် mean squared displacement သည် `$E[S_n^2] = n$` ဖြစ်သဖြင့် distance သည် `$\sqrt{n}$` အရှိန်ဖြင့် ကြီးသည်။ Diffusion model သည် ထို ကျပန်းဖျက်ဆီးမှုကို ပြောင်းပြန်လှန်၍ ပုံဖန်တီးသည် — randomness သည် ဖျက်ဆီးသူသာ မဟုတ်ဘဲ generative model ၏ ကုန်ကြမ်း ဖြစ်သည်။
+3. **Randomness မှ ခန့်မှန်းနိုင်မှုသို့** — step တစ်ခုချင်းစီ ကျပန်းဖြစ်သော်လည်း step `n` ခုပြီးနောက် mean squared displacement သည် `$E[S_n^2] = n$` ဖြစ်သဖြင့် distance သည် `$\sqrt{n}$` အရှိန်ဖြင့် ကြီးသည်။ Diffusion model သည် ထို ကျပန်းဖျက်ဆီးမှုကို ပြောင်းပြန်လှန်၍ ပုံဖန်တီးသည် — randomness သည် ဖျက်ဆီးသူသာ မဟုတ်ဘဲ generative model ၏ ကုန်ကြမ်း ဖြစ်သည်။
 
 ## သင်္ကေတများ ဖတ်ပုံ
 

@@ -4,16 +4,16 @@
 
 ## ၅ ချက် အနှစ်ချုပ်
 - Probability သည် \"ရေရှည်တွင် မည်မျှ မကြာခဏ ဖြစ်သနည်း\" ကို တိုင်းသည့် ကိန်း ဖြစ်သည်။
-- Expectation သည် ပျမ်းမျှတန်ဖိုး၊ variance သည် ထို ပျမ်းမျှမှ ဖြန့်ကျဲမှုကို တိုင်းသည်။
+- Expectation သည် mean (ပျမ်းမျှတန်ဖိုး)၊ variance သည် ထို mean မှ ကွာဟမှုကို တိုင်းသည်။
 - Bayes theorem သည် သက်သေအသစ် (evidence) ရသည့်အခါ ယုံကြည်မှု (prior) ကို posterior အဖြစ် ပြန်ချိန်ညှိပေးသည်။
 - Rare-disease ဥပမာတွင် စမ်းသပ်မှု ၉၅% တိကျသော်လည်း positive ရလျှင် posterior သည် ၁၆.၁% သာ ဖြစ်သည် — ဤသည်ကို base-rate fallacy ဟု ခေါ်သည်။
-- Sampling (inverse CDF၊ rejection၊ importance၊ Monte Carlo) သည် တွက်၍မရသော ပမာဏကို နမူနာများ၏ ပျမ်းမျှဖြင့် ခန့်မှန်းသည်။
+- Sampling (inverse CDF၊ rejection၊ importance၊ Monte Carlo) သည် တွက်၍မရသော ပမာဏကို နမူနာများ၏ sample mean ဖြင့် ခန့်မှန်းသည်။
 
 ## အဓိက formula များ
 | formula | ဘာကို ဆိုလိုသည် | ဘယ်အခါ သုံးမည် |
 |---|---|---|
-| $E[X] = \sum_x x\, P(X = x)$ | ဖြန့်ဖြူးမှု၏ ပျမ်းမျှတန်ဖိုး | ရေရှည် ပျမ်းမျှကို လိုသည့်အခါ |
-| $\operatorname{Var}(X) = E[X^{2}] - (E[X])^{2}$ | ပျမ်းမျှမှ ဖြန့်ကျဲမှု | တည်ငြိမ်မှုကို တိုင်းသည့်အခါ |
+| $E[X] = \sum_x x\, P(X = x)$ | distribution ၏ mean | ရေရှည် mean ကို လိုသည့်အခါ |
+| $\operatorname{Var}(X) = E[X^{2}] - (E[X])^{2}$ | mean မှ spread | တည်ငြိမ်မှုကို တိုင်းသည့်အခါ |
 | $P(A \mid B) = P(A \cap B) / P(B)$ | B ဖြစ်လျှင် A ဖြစ်ခြေ | အခြေအနေတစ်ခု သိပြီးနောက် |
 | $P(H \mid E) = P(E \mid H) P(H) / P(E)$ | Bayes update | သက်သေအသစ်မှ ယုံကြည်မှု ပြန်ချိန်သည့်အခါ |
 | $E[X] \approx (1/n) \sum_{i=1}^{n} x_i$ | Monte Carlo ခန့်မှန်းချက် | expectation ကို နမူနာဖြင့် ခန့်မှန်းသည့်အခါ |

@@ -9,7 +9,7 @@ import random
 
 
 def exercise_1() -> bool:
-    """inverse CDF ဖြင့် exponential(1) မှ နမူနာယူ၍ ပျမ်းမျှနှင့် variance ကို စစ်သည်။"""
+    """inverse CDF ဖြင့် exponential(1) မှ နမူနာယူ၍ mean နှင့် variance ကို စစ်သည်။"""
     rng = random.Random(42)
     n = 4000
     samples = [-math.log(1 - rng.random()) for _ in range(n)]  # → exponential(1) နမူနာများ
@@ -44,7 +44,7 @@ def exercise_3() -> bool:
 
 
 def exercise_4() -> bool:
-    """law of large numbers — အန်စာတုံးကို အကြိမ်များစွာ လှဲ၍ ပျမ်းမျှသည် 3.5 သို့ ချဉ်းကပ်သည်ကို စစ်သည်။"""
+    """law of large numbers — အန်စာတုံးကို အကြိမ်များစွာ လှဲ၍ mean သည် 3.5 သို့ ချဉ်းကပ်သည်ကို စစ်သည်။"""
     rng = random.Random(123)
     faces = [1, 2, 3, 4, 5, 6]
     n = 60000

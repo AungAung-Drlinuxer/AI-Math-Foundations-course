@@ -1,6 +1,6 @@
 """Discrete PMF validity, expectation and variance — run: python3 drills/03_uncertainty_and_evidence/01_pmf_expectation.py"""
 
-# ဤ drill တွင် discrete probability distribution တစ်ခု၏ ဂုဏ်သတ္တိ (element အားလုံး ≥ 0၊ ပေါင်းလဒ် 1) ကို စစ်သည်။
+# ဤ drill တွင် discrete probability distribution တစ်ခု၏ ဂုဏ်သတ္တိ (element အားလုံး ≥ 0၊ sum 1) ကို စစ်သည်။
 # ထို့နောက် expectation E[X] = Σ x P(x) နှင့် variance Var(X) = E[X²] − E[X]² ကို လက်တွေ့ တွက်သည်။
 # Exercise တစ်ခုချင်းစီသည် လက်ဖြင့် တွက်ထားသည့် ကိန်းတန်ဖိုးနှင့် တိုက်ဆိုင် စစ်ဆေးသည်။
 
@@ -8,7 +8,7 @@ import math
 
 
 def exercise_1() -> bool:
-    """categorical PMF [0.2, 0.5, 0.3] ၏ ပေါင်းလဒ်နှင့် E[X] ကို စစ်သည်။"""
+    """categorical PMF [0.2, 0.5, 0.3] ၏ sum နှင့် E[X] ကို စစ်သည်။"""
     p = [0.2, 0.5, 0.3]
     values = [0, 1, 2]
     total = sum(p)                                            # → 1.0
