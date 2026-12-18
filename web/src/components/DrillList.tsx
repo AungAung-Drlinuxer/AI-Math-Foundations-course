@@ -12,9 +12,13 @@ interface Drill {
 export default function DrillList({
   drills,
   moduleTitle,
+  title,
+  hint,
 }: {
   drills: Drill[];
   moduleTitle: string;
+  title?: string;
+  hint?: string;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const [output, setOutput] = useState<Record<string, string>>({});
@@ -43,10 +47,12 @@ export default function DrillList({
 
   return (
     <section className="drills" aria-label={`${moduleTitle} drills`}>
-      <h3 className="drills-title">လေ့ကျင့်ခန်း အပိုင်းငယ်များ (drill {drills.length} ခု — တစ်ခုချင်း run နိုင်)</h3>
+      <h3 className="drills-title">
+        {title ?? `လေ့ကျင့်ခန်း အပိုင်းငယ်များ (drill ${drills.length} ခု — တစ်ခုချင်း run နိုင်)`}
+      </h3>
       <p className="drills-hint">
-        Drill တစ်ခုစီသည် သီးသန့် script ဖြစ်သည်။ <b>Run</b> နှိပ်လျှင် ထို drill တစ်ခုတည်း browser ထဲတွင်
-        run မည် — Python မလိုပါ။
+        {hint ??
+          "Drill တစ်ခုစီသည် သီးသန့် script ဖြစ်သည်။ Run နှိပ်လျှင် ထို drill တစ်ခုတည်း browser ထဲတွင် run မည် — Python မလိုပါ။"}
       </p>
       <div className="drill-grid">
         {drills.map((d) => (

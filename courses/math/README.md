@@ -61,8 +61,10 @@ cd web && npm install && npm run dev   # http://localhost:3100
 | `/symbols/` | `SYMBOLS.md` + `web/src/components/SymbolReader.tsx` | သင်္ကေတ ၁၇၂ ခု၏ English ဖတ်ပုံ၊ မြန်မာ အသံထွက်၊ ဥပမာ ဖတ်ပုံ; 🔊 browser အသံထွက် နှင့် drill ၁၀ မေး |
 | module page တိုင်း | `modules/*/TLDR.md` | ၃၀ စက္ကန့် အနှစ်ချုပ်၊ အဓိက formula၊ သော့ချက် ၃ ချက်၊ သင်္ကေတ ဖတ်ပုံ၊ မေးခွန်း ၃ ခု (အထက်တွင် ဖွင့်/ပိတ် နိုင်သည့် အကွက်) |
 | `/math/<module>/lab/` | `drills/<module>/*.py` | drill ၃ ခုစီ (စုစုပေါင်း ၂၇) — တစ်ခုချင်း Run နှိပ်၍ browser ထဲတွင် ချက်ချင်း run |
+| `/labs/` | `labs/<module>/*.py`, `labs/99_review/*.py` | **lab ၂၀** — lab တစ်ခုစီတွင် လေ့ကျင့်ခန်း ၃ ခု → အဖြေ ၃ ခု (အဆင့်လိုက်) → quiz ၃ မေး (အဖြေ အလိုအလျောက် စစ်ဆေးသည်)၊ စစ်ဆေးချက် ၉ ခုစီ (စုစုပေါင်း ၁၈၀) |
 
-စစ်ဆေးခြင်း — `python3 scripts/verify_interactive_layer.py` (TLDR ၉၊ drill ၂၇၊ SYMBOLS row ≥ 90)။
+စစ်ဆေးခြင်း — `python3 scripts/verify_interactive_layer.py` (TLDR ၉၊ drill ၂၇၊ SYMBOLS row ≥ 90) နှင့်
+`python3 scripts/verify_labs.py` (lab ၂၀၊ lab တိုင်း `[OK] 9/9 checks passed.` ထွက်ရမည်)။
 
 ## ဖိုင်တည်ဆောက်ပုံ
 
@@ -89,7 +91,8 @@ AI-Math-Foundations-course/
     │   ├── TLDR.md           # အနှစ်ချုပ်၊ formula၊ သင်္ကေတ ဖတ်ပုံ၊ မေးခွန်း ၃ ခု (web app အကွက်)
     │   └── lab.py            # exercise ၄ ခုကို assert ဖြင့် စစ်သည့် ကုဒ်
     ├── ... 08
-    └── drills/               # module အလိုက် drill ၃ ခု (တစ်ခုချင်း run နိုင်)
+    ├── drills/               # module အလိုက် drill ၃ ခု (တစ်ခုချင်း run နိုင်)
+    └── labs/                 # လေ့ကျင့်ခန်း + အဖြေ + quiz lab ၂၀ (module အလိုက် ၂ ခု + 99_review ၂ ခု)
 ```
 
 ## လေ့ကျင့်နည်း

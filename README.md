@@ -60,6 +60,9 @@ cd web && npm install && npm run dev   # http://localhost:3100
   ဖတ်ပုံနှင့်တကွ; 🔊 ဖြင့် browser အသံထွက် နားထောင်နိုင်၊ drill (ဖတ်ပုံရွေးခြင်း / အသံနားထောင်ပြီး ရွေးခြင်း) ပါ
 - **Drill lab — `/math/<module>/lab/`** — math lab တစ်ခုစီတွင် သီးသန့် run နိုင်သည့် drill ၃ ခု (စုစုပေါင်း ၂၇ ခု၊
   exercise ၃–၅ ခုစီ)၊ တစ်ခုချင်း Run နှိပ်၍ browser ထဲတွင် ချက်ချင်း run
+- **လေ့ကျင့်ခန်း Lab ၂၀ — `/labs/`** — lab တစ်ခုစီတွင် ပိုင်း ၃ ပိုင်း — **လေ့ကျင့်ခန်း ၃ ခု**၊ **အဖြေ ၃ ခု**
+  (အဆင့်လိုက်၊ ကိန်းဂဏန်း အစစ်နှင့်) နှင့် **quiz ၃ မေး** (module ၏ quiz.md မှ၊ အဖြေ အလိုအလျောက် စစ်ဆေးသည်) —
+  စုစုပေါင်း စစ်ဆေးချက် ၁၈၀။ module ၉ ခုအတွက် ၂ ခုစီ + mixed review ၂ ခု; တစ်ခုချင်း Run နိုင်
 - Maths — Python Bootcamp, Math နှင့် ML lab များကို browser ထဲတွင် run
 - Progress — localStorage key `allcourses-progress-v2` (ယခင် `amf-progress-v1` ကို auto-migrate)
 
@@ -72,6 +75,7 @@ python3 verify_all.py
 Course တစ်ခုချင်းစီ — `(cd courses/<course> && python3 verify_course.py)`။
 JS Part 2 အတွက် ထပ်ဆောင်း — `(cd courses/js && python3 scripts/verify_part2.py)`။
 Math interactivity layer (TLDR ၉၊ drill ၂၇၊ SYMBOLS.md ၁၇၂ row) — `python3 scripts/verify_interactive_layer.py`။
+လေ့ကျင့်ခန်း lab ၂၀ (ပိုင်း ၃ ပိုင်း၊ စစ်ဆေးချက် ၉ ခုစီ) — `python3 scripts/verify_labs.py`။
 
 ## Deploy
 

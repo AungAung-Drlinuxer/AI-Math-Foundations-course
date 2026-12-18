@@ -28,6 +28,7 @@ export interface ModuleContent {
   forceReadonly: boolean;
   tldr?: string;
   drills?: { name: string; code: string }[];
+  labs?: { name: string; code: string }[];
 }
 
 export interface CourseContent {
@@ -40,6 +41,7 @@ export interface CourseContent {
   modules: ModuleContent[];
   glossary: string;
   symbols?: string;
+  extraLabs?: { id: string; dir: string; items: { name: string; code: string }[] }[];
 }
 
 export interface PracticeLevel {

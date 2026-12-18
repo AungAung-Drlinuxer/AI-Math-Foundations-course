@@ -93,6 +93,9 @@ export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
           <Link className="btn" href="/symbols/">
             သင်္ကေတ ဖတ်နည်း 🔊
           </Link>
+          <Link className="btn" href="/labs/">
+            Lab ၂၀ — လေ့ကျင့်ခန်း + အဖြေ + quiz
+          </Link>
         </div>
       </section>
 

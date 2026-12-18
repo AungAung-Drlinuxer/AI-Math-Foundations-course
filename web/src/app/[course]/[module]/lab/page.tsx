@@ -59,6 +59,14 @@ export default async function LabPage({
           exerciseCount={mod.exerciseCount}
         />
       )}
+      {mod.labs && mod.labs.length > 0 ? (
+        <DrillList
+          drills={mod.labs}
+          moduleTitle={mod.short}
+          title={`လေ့ကျင့်ခန်း + အဖြေ + quiz lab (${mod.labs.length} ခု — တစ်ခုချင်း run နိုင်)`}
+          hint="Lab တစ်ခုစီတွင် ပိုင်း ၃ ပိုင်း ပါသည် — လေ့ကျင့်ခန်း ၃ ခု၊ အဖြေ ၃ ခု (အဆင့်လိုက် ရှင်းလင်းချက်) နှင့် quiz ၃ မေး (အဖြေ အလိုအလျောက် စစ်ဆေးသည်)။ Run နှိပ်လျှင် ထို lab တစ်ခုတည်း browser ထဲတွင် run မည် — Python မလိုပါ။"
+        />
+      ) : null}
       {mod.drills && mod.drills.length > 0 ? (
         <DrillList drills={mod.drills} moduleTitle={mod.short} />
       ) : null}

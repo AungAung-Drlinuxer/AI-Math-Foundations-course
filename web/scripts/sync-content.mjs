@@ -251,7 +251,7 @@ for (const cfg of COURSES) {
       lab: "", labType: "python", labFile: "lab.py",
       labRun: `python3 modules/${dir}/lab.py`,
       exerciseCount: 4, codeFiles: [], part: "", forceReadonly: false,
-      tldr: "", drills: [],
+      tldr: "", drills: [], labs: [],
     };
 
     const labTs = path.join(full, "lab.ts");
@@ -294,6 +294,15 @@ for (const cfg of COURSES) {
     mod.tldr = readIf(path.join(full, "TLDR.md"), "")
       .replace(/\]\(\.\.\/\.\.\/SYMBOLS\.md\)/g, "](/symbols/)")
       .replace(/`\.\.\/\.\.\/SYMBOLS\.md`/g, "[SYMBOLS.md](/symbols/)");
+    // Combined labs: one script per topic that walks လေ့ကျင့်ခန်း → အဖြေ → quiz.
+    const labDeckDir = path.join(courseDir, "labs", dir);
+    if (fs.existsSync(labDeckDir)) {
+      mod.labs = fs
+        .readdirSync(labDeckDir)
+        .filter((f) => f.endsWith(".py"))
+        .sort()
+        .map((f) => ({ name: f, code: fs.readFileSync(path.join(labDeckDir, f), "utf8") }));
+    }
     const drillDir = path.join(courseDir, "drills", dir);
     if (fs.existsSync(drillDir)) {
       mod.drills = fs
@@ -330,7 +339,7 @@ for (const cfg of COURSES) {
       title: "ရေးသားဆဲ", short: "ရေးသားဆဲ", burmese: "",
       pages, lab: PLACEHOLDER_LAB, labType: "python", labFile: "lab.py",
       labRun: "python3 modules/00_placeholder/lab.py", exerciseCount: 4,
-      codeFiles: [], part: "", tldr: "", drills: [],
+      codeFiles: [], part: "", tldr: "", drills: [], labs: [],
     });
   }
 
@@ -347,6 +356,27 @@ for (const cfg of COURSES) {
     modules,
     glossary: readIf(path.join(courseDir, "GLOSSARY.md"), ""),
     symbols: readIf(path.join(courseDir, "SYMBOLS.md"), ""),
+    // Labs that belong to the course rather than one module (a review set, for
+    // example): any directory under labs/ that matches no module folder.
+    extraLabs: (() => {
+      const labRoot = path.join(courseDir, "labs");
+      if (!fs.existsSync(labRoot)) return [];
+      const known = new Set(dirs);
+      return fs
+        .readdirSync(labRoot)
+        .filter((d) => !known.has(d) && fs.statSync(path.join(labRoot, d)).isDirectory())
+        .sort()
+        .map((d) => ({
+          id: d.replace(/^\d+_/, "").replace(/^99_/, ""),
+          dir: d,
+          items: fs
+            .readdirSync(path.join(labRoot, d))
+            .filter((f) => f.endsWith(".py"))
+            .sort()
+            .map((f) => ({ name: f, code: fs.readFileSync(path.join(labRoot, d, f), "utf8") })),
+        }))
+        .filter((g) => g.items.length > 0);
+    })(),
   });
 }
 
@@ -399,7 +429,12 @@ console.log(`quiz items available in levels: ${levels.reduce((a, l) => a + l.qui
 for (const c of courses) {
   const tldr = c.modules.filter((m) => m.tldr).length;
   const drills = c.modules.reduce((a, m) => a + (m.drills?.length ?? 0), 0);
-  if (tldr || drills || c.symbols) {
-    console.log(`  interactivity ${c.id}: tldr ${tldr}/${c.modules.length} modules, drills ${drills}, symbols ${c.symbols ? "yes" : "no"}`);
+  const deck =
+    c.modules.reduce((a, m) => a + (m.labs?.length ?? 0), 0) +
+    (c.extraLabs ?? []).reduce((a, g) => a + g.items.length, 0);
+  if (tldr || drills || deck || c.symbols) {
+    console.log(
+      `  interactivity ${c.id}: tldr ${tldr}/${c.modules.length} modules, drills ${drills}, combined labs ${deck}, symbols ${c.symbols ? "yes" : "no"}`,
+    );
   }
 }
