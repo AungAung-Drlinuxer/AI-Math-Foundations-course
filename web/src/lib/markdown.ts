@@ -29,6 +29,11 @@ function looksLikeMath(s: string): boolean {
   if (!t || t.length > 400) return false;
   if (/^\d[\d,.\s]*$/.test(t)) return false; // $125$, $1,200
   if (/^\s|\s$/.test(s)) return false; // "$ 5" stays literal
+  // Numeric notation without a letter or operator: coordinates, vectors and
+  // matrices such as $(0, 0)$, $[3, 4]$, $[[2, 0], [0, 2]]$. Letters are not
+  // allowed here, so a run like "$1,200 and $5,000" still fails this test and
+  // stays literal prose.
+  if (/^[([{]/.test(t) && /^[\d\s,.+\-*/()[\]{};]+$/.test(t) && /\d/.test(t)) return true;
   return /[\\^_{}=<>+\-*/]|[a-zA-Z]/.test(t);
 }
 
