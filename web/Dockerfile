@@ -10,6 +10,12 @@ RUN cd web && npm ci --no-audit --no-fund
 COPY courses ./courses
 COPY web ./web
 
+# Pyodide runtime for the in-browser Python labs (/pyodide/). It is gitignored and
+# excluded from the build context (13 MB), so copy it out of the npm package here —
+# without it every lab and drill fails with "Pyodide script load failed".
+RUN mkdir -p web/public/pyodide && cp -r web/node_modules/pyodide/. web/public/pyodide/ && \
+    rm -f web/public/pyodide/console*.html web/public/pyodide/*.map web/public/pyodide/*.d.ts
+
 RUN cd web && npm run build
 
 FROM nginx:1.27-alpine

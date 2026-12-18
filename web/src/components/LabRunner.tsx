@@ -10,45 +10,12 @@ import { oneDark } from "@codemirror/theme-one-dark";
 import { indentUnit } from "@codemirror/language";
 import { exerciseIds } from "@/lib/content";
 import { markLabs, useProgress } from "@/lib/progress";
+import { browserSafeSource, loadPyodideRuntime } from "@/lib/pyodide";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Pyodide = any;
 
-let pyPromise: Promise<Pyodide> | null = null;
-
-function loadRuntime(): Promise<Pyodide> {
-  if (pyPromise) return pyPromise;
-  pyPromise = new Promise<Pyodide>((resolve, reject) => {
-    const w = window as unknown as { loadPyodide?: (opts: { indexURL: string }) => Promise<Pyodide> };
-    const boot = async () => {
-      try {
-        if (!w.loadPyodide) throw new Error("loadPyodide မရနိုင်ပါ");
-        const py = await w.loadPyodide({ indexURL: "/pyodide/" });
-        resolve(py);
-      } catch (e) {
-        reject(e);
-      }
-    };
-    if (w.loadPyodide) {
-      void boot();
-      return;
-    }
-    const existing = document.querySelector<HTMLScriptElement>("script[data-pyodide]");
-    if (existing) {
-      existing.addEventListener("load", () => void boot());
-      existing.addEventListener("error", () => reject(new Error("Pyodide script load failed")));
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = "/pyodide/pyodide.js";
-    s.async = true;
-    s.dataset.pyodide = "1";
-    s.addEventListener("load", () => void boot());
-    s.addEventListener("error", () => reject(new Error("Pyodide script load failed")));
-    document.head.appendChild(s);
-  });
-  return pyPromise;
-}
+const loadRuntime = loadPyodideRuntime;
 
 export default function LabRunner({
   courseId,
@@ -102,11 +69,7 @@ export default function LabRunner({
       // Some labs end with `raise SystemExit(main())`; in the browser runtime a
       // SystemExit aborts the run even when the exit code is 0, so run main()
       // directly instead (the labs' pass line is what marks the exercises).
-      const src = codeRef.current
-        .replace(/raise\s+SystemExit\(\s*main\(\)\s*\)/g, "main()")
-        .replace(/\bsys\.exit\(\s*main\(\)\s*\)/g, "main()")
-        .replace(/\bexit\(\s*main\(\)\s*\)/g, "main()");
-      await py.runPythonAsync(src);
+      await py.runPythonAsync(browserSafeSource(codeRef.current));
     } catch (err) {
       outRef.current += "\n[Error] " + (err instanceof Error ? err.message : String(err));
       setOutput(outRef.current);
