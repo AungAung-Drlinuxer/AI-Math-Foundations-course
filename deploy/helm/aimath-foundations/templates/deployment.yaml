@@ -9,11 +9,13 @@ spec:
   selector:
     matchLabels:
       {{- include "aimath-foundations.selectorLabels" . | nindent 6 }}
+  # Recreate, not RollingUpdate: the public edge in front of this host caches 404
+  # responses by URL. While two revisions overlap, the new HTML (served by a new pod) asks
+  # for a hashed chunk the old pod does not have, that 404 gets cached, and afterwards
+  # every page fails to hydrate with "Failed to load chunk". A few seconds of downtime per
+  # release is the cheaper failure.
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 0
-      maxSurge: 1
+    type: Recreate
   template:
     metadata:
       labels:

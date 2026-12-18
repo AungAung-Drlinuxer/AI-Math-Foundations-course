@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import DrillList from "@/components/DrillList";
-import { courses, moduleHref } from "@/lib/content";
+import { courses, deckChecks, moduleHref } from "@/lib/content";
 
 /** /labs/ — every combined lab (ပိုင်း ၃ ပိုင်း) of the maths course, one Run per lab. */
 export default function LabDeck() {
@@ -19,7 +19,7 @@ export default function LabDeck() {
   }));
   const groups = [...moduleGroups, ...reviewGroups];
   const total = groups.reduce((a, g) => a + g.labs.length, 0);
-  const checks = total * 9;
+  const checks = deckChecks(total);
 
   if (!groups.length) {
     return (
@@ -34,8 +34,8 @@ export default function LabDeck() {
     <div className="practice">
       <section className="practice-head">
         <div>
-          <div className="hero-kicker">AI Math · Lab ၂၀</div>
-          <h1 className="practice-title">လေ့ကျင့်ခန်း → အဖြေ → quiz — lab ၂၀</h1>
+          <div className="hero-kicker">AI Math · Lab {total} ခု</div>
+          <h1 className="practice-title">လေ့ကျင့်ခန်း → အဖြေ → quiz — lab {total} ခု</h1>
           <p className="practice-lead">
             Lab တစ်ခုစီတွင် ပိုင်း ၃ ပိုင်း ပါသည် — <b>လေ့ကျင့်ခန်း ၃ ခု</b> (ကိုယ်တိုင် တွက်ရန်)၊{" "}
             <b>အဖြေ ၃ ခု</b> (အဆင့်လိုက် ရှင်းလင်းချက်၊ ကိန်းဂဏန်း အစစ်နှင့်) နှင့် <b>quiz ၃ မေး</b>{" "}

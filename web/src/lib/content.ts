@@ -147,6 +147,13 @@ export const JS_PART_LABELS: Record<string, string> = {
   part2: "Part 2 — TypeScript",
 };
 
+/** လေ့ကျင့်ခန်း deck (/labs/) — lab တစ်ခုစီတွင် လေ့ကျင့်ခန်း ၃ + အဖြေ ၃ + quiz ၃ = စစ်ဆေးချက် ၉ ခု */
+export const DECK_CHECKS_PER_LAB = 9;
+
+export function deckChecks(labs: number): number {
+  return labs * DECK_CHECKS_PER_LAB;
+}
+
 export function exerciseIds(count: number): number[] {
   return Array.from({ length: count }, (_, i) => i + 1);
 }

@@ -75,6 +75,11 @@ python3 modules/00_start_here/lab.py
 python3 run_all_labs.py --module 00 --verbose
 ```
 
+## လေ့ကျင့်ခန်း lab များ (deck)
+
+လေ့ကျင့်ခန်း → အဖြေ → quiz ကို ပေါင်းထားသည့် lab များကို `/labs/` စာမျက်နှာတွင် module အလိုက် စုစည်းထားသည် —
+lab တစ်ခုချင်း **Run** နှိပ်၍ browser ထဲတွင် ချက်ချင်း run နိုင်သည် (Python မလိုပါ)။
+
 ## အရေးကြီး
 
 ဤ course ၏ သမိုင်းအချက်များနှင့် သင်္ချာဖော်ပြချက်များကို စစ်ဆေးထားသည်။ သို့သော် library version နှင့် API များသည်
