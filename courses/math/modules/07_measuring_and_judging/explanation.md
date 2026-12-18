@@ -43,7 +43,7 @@ function ၏ ပုံသဏ္ဍာန်က မည်သည့် အာမ�
 
 **Euclid (~300 BCE)** — "Elements" တွင် အကွာအဝေးနှင့် ဂျီဩမေတြီ၏ axioms များကို စုစည်းခဲ့သည်။
 **René Descartes (1637)** — "La Géométrie" တွင် ကိုဩဒိနိတ် (coordinates) ဖြင့် ဂျီဩမေတြီကို အက္ခရာသင်္ချာ
-ပြောင်းလဲခဲ့သဖြင့် `d = √((x₂−x₁)² + (y₂−y₁)²)` ဟူသော အကွာအဝေး ဖော်မြူလာ ပေါ်လာသည်။
+ပြောင်းလဲခဲ့သဖြင့် `$d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$ ဟူသော အကွာအဝေး ဖော်မြူလာ ပေါ်လာသည်။
 **Gauss (1809)** — "Theoria motus corporum coelestium" တွင် least squares နည်းကို ဖော်ပြခဲ့သည်။
 **Karl Pearson (1895)** — correlation coefficient ကို ဖော်ပြခဲ့သည် ("Notes on regression and inheritance
 in the case of two parents", Proc. R. Soc. Lond. 58)။
@@ -115,11 +115,11 @@ Non-convex function သည် တောင်ကြားများစွာ�
 
 ### Visual Explanation — ပုံများဖြင့် ကြည့်ခြင်း
 
-အထက်ပါ plate ပုံတွင် ဘယ်ဘက်သည် convex function `f(x) = x²` ဖြစ်သည် — တောင်ကြား (valley) တစ်ခုတည်းသာ
+အထက်ပါ plate ပုံတွင် ဘယ်ဘက်သည် convex function `$f(x) = x^2$ ဖြစ်သည် — တောင်ကြား (valley) တစ်ခုတည်းသာ
 ရှိပြီး မည်သည့်နေရာမှ gradient descent စသည်ဖြစ်စေ global minimum တစ်ခုတည်းသို့ ရောက်သည်။ ညာဘက်သည်
 non-convex function ဖြစ်သည် — အမြင့်အနိမ့် များစွာကြားတွင် local minimum များစွာ ရှိသဖြင့်
 စမှတ်က မည်သည့်နေရာတွင် ရပ်သွားမည်ကို ဆုံးဖြတ်သည်။ ပုံအောက်ခြေ၏ စည်းမျဉ်းသည် convexity ၏
-လက်တွေ့စစ်နည်း ဖြစ်သည် — ဦးတည်ချက်တိုင်းတွင် second derivative `≥ 0` (Hessian positive semi-definite)
+လက်တွေ့စစ်နည်း ဖြစ်သည် — ဦးတည်ချက်တိုင်းတွင် second derivative `$\ge 0$ (Hessian positive semi-definite)
 ဖြစ်လျှင် convex ဖြစ်သည်။ ဤ module ၏ အဓိကမေးခွန်းကို ပုံက တိုက်ရိုက်ပြသည် — loss ၏ ပုံသဏ္ဍာန်က
 training ၏ အာမခံချက်ကို ဆုံးဖြတ်သည်။
 
@@ -155,35 +155,35 @@ Convex ဟုတ်မဟုတ် စစ်ဆေးသည့် လမ်း�
 
 #### Norms နှင့် distances
 
-Vector `x ∈ ℝⁿ` အတွက် norm တစ်ခုသည် "အရွယ်အစား" ကို တိုင်းသည်။
+Vector `$x \in \mathbb{R}^n$ အတွက် norm တစ်ခုသည် "အရွယ်အစား" ကို တိုင်းသည်။
 
 | Norm | Formula | အမည် | ဂုဏ်သတ္တိ |
 |---|---|---|---|
-| L1 | `‖x‖₁ = Σ |x_i|` | Manhattan | sparse ဖြစ်စေနိုင် (Lasso) |
-| L2 | `‖x‖₂ = √(Σ x_i²)` | Euclidean | smooth၊ rotation-invariant |
-| L∞ | `‖x‖∞ = max |x_i|` | Chebyshev | အကြီးဆုံး component ကိုသာ ကြည့် |
+| L1 | `$\|x\|_1 = \sum |x_i|$ | Manhattan | sparse ဖြစ်စေနိုင် (Lasso) |
+| L2 | `$\|x\|_2 = \sqrt{\sum x_i^2}$ | Euclidean | smooth၊ rotation-invariant |
+| L∞ | `$\|x\|_\infty = \max |x_i|$ | Chebyshev | အကြီးဆုံး component ကိုသာ ကြည့် |
 
-Distance သည် norm မှ `d(x, y) = ‖x − y‖` ဖြင့် ရသည်။ Euclidean distance သည် L2၊ Manhattan
-distance သည် L1 ဖြစ်သည်။ `x = (1, 2)`, `y = (4, 6)` အတွက် ကွာခြားချက် `(3, 4)` ဖြစ်သဖြင့်
-L1 = `3 + 4 = 7`၊ L2 = `√(9 + 16) = 5`၊ L∞ = `4` ဖြစ်သည်။ ဤအကွာအဝေး သုံးမျိုးအတွက်
-`L∞ ≤ L2 ≤ L1` ဖြစ်သည်။ L1 နှင့် L2 သည် **homogeneous** ဖြစ်သည် — `d(2x, 2y) = 2 d(x, y)`။
+Distance သည် norm မှ `$d(x, y) = \|x - y\|$ ဖြင့် ရသည်။ Euclidean distance သည် L2၊ Manhattan
+distance သည် L1 ဖြစ်သည်။ `$x = (1, 2)$, `$y = (4, 6)$ အတွက် ကွာခြားချက် `(3, 4)` ဖြစ်သဖြင့်
+L1 = `$3 + 4 = 7$၊ L2 = `$\sqrt{9 + 16} = 5$၊ L∞ = `4` ဖြစ်သည်။ ဤအကွာအဝေး သုံးမျိုးအတွက်
+`$L_\infty \le L_2 \le L_1$ ဖြစ်သည်။ L1 နှင့် L2 သည် **homogeneous** ဖြစ်သည် — `$d(2x, 2y) = 2\, d(x, y)$။
 
-**Cosine similarity** — `cos(θ) = (x · y) / (‖x‖₂ ‖y‖₂)`။ တန်ဖိုးသည် −1 မှ 1 အထိ ရှိသည်။
+**Cosine similarity** — `$\cos(\theta) = (x \cdot y) / (\|x\|_2\, \|y\|_2)$။ တန်ဖိုးသည် −1 မှ 1 အထိ ရှိသည်။
 Vector တစ်ခုလုံးကို ကိန်းတစ်ခုဖြင့် မြှောက်လျှင် cosine မပြောင်းလဲပါ (scale-invariant)။
-`x = (1, 2)`, `y = (4, 6)` အတွက် `16 / (√5 · √52) = 16 / 16.1245 = 0.992278` ဖြစ်သည်။
+`$x = (1, 2)$, `$y = (4, 6)$ အတွက် `$16 / (\sqrt{5} \cdot \sqrt{52}) = 16 / 16.1245 = 0.992278$ ဖြစ်သည်။
 
 **Mahalanobis distance** — feature များ တစ်ခုနှင့်တစ်ခု ဆက်စပ်နေလျှင် L2 သည် မှားယွင်းသည့်
 အာရုံခံစားမှုကို ပေးနိုင်သည် (ဆက်စပ်နေသော feature နှစ်ခုကို နှစ်ကြိမ်ရေတွက်သကဲ့သို့)။
-Covariance matrix `Σ` ကို သုံး၍ `d(x, y) = √((x − y)ᵀ Σ⁻¹ (x − y))` ဖြင့် တွက်သည်။
-`Σ = I` ဖြစ်လျှင် L2 နှင့် တူသည်။
+Covariance matrix `$\Sigma$ ကို သုံး၍ `$d(x, y) = \sqrt{(x - y)^{T}\, \Sigma^{-1}\, (x - y)}$ ဖြင့် တွက်သည်။
+`$\Sigma = I$ ဖြစ်လျှင် L2 နှင့် တူသည်။
 
-**Jaccard similarity** — set `A`, `B` အတွက် `J(A, B) = |A ∩ B| / |A ∪ B|`။ `0` မှ `1` အထိ။
-Tag များ၊ word set များ၊ recommendation တွင် သုံးသည်။ Distance လိုလျှင် `1 − J` ကို ယူသည်။
-ဥပမာ — `A = {python, ml, math}`, `B = {ml, math, stats}` ဖြစ်လျှင် intersection တွင် ၂ ခု၊
-union တွင် ၄ ခု ရှိသဖြင့် `J = 2/4 = 0.5` ဖြစ်သည်။
+**Jaccard similarity** — set `A`, `B` အတွက် `$J(A, B) = |A \cap B| / |A \cup B|$။ `0` မှ `1` အထိ။
+Tag များ၊ word set များ၊ recommendation တွင် သုံးသည်။ Distance လိုလျှင် `$1 - J$ ကို ယူသည်။
+ဥပမာ — `$A = \{\text{python}, \text{ml}, \text{math}\}$, `$B = \{\text{ml}, \text{math}, \text{stats}\}$ ဖြစ်လျှင် intersection တွင် ၂ ခု၊
+union တွင် ၄ ခု ရှိသဖြင့် `$J = 2/4 = 0.5$ ဖြစ်သည်။
 
 **Edit distance (Levenshtein)** — string `a` ကို `b` သို့ ပြောင်းရန် လိုအပ်သည့် insert၊ delete၊ substitute
-အနည်းဆုံး အရေအတွက်။ Dynamic programming ဖြင့် `O(mn)` တွက်သည်။ Spell checking၊ DNA alignment၊
+အနည်းဆုံး အရေအတွက်။ Dynamic programming ဖြင့် `$O(mn)$ တွက်သည်။ Spell checking၊ DNA alignment၊
 fuzzy matching တွင် သုံးသည်။ ဥပမာ — "kitten" ကို "sitting" သို့ ပြောင်းရန် အနည်းဆုံး ၃ ဆင့် လိုသည်
 (k→s အစားထိုး၊ e→i အစားထိုး၊ အဆုံးတွင် g ထည့်)။
 
@@ -191,54 +191,54 @@ fuzzy matching တွင် သုံးသည်။ ဥပမာ — "kitten" �
 
 | တိုင်းတာမှု | Formula | အဓိပ္ပာယ် |
 |---|---|---|
-| Mean | `x̄ = (1/n) Σ x_i` | အလယ်ဗဟို (outlier ကို ခံနိုင်ရည်နည်း) |
+| Mean | `$\bar{x} = (1/n) \sum x_i$ | အလယ်ဗဟို (outlier ကို ခံနိုင်ရည်နည်း) |
 | Median | စီထားသော data ၏ အလယ်ကိန်း | outlier ကို ခံနိုင်ရည်ရှိ |
-| Population variance | `σ² = (1/n) Σ (x_i − x̄)²` | data တစ်ခုလုံး သိလျှင် |
-| Sample variance | `s² = (1/(n−1)) Σ (x_i − x̄)²` | နမူနာမှ ခန့်မှန်းလျှင် (Bessel's correction) |
-| Standard deviation | `σ = √σ²` | variance ၏ unit ကို data ၏ unit သို့ ပြန်ပြောင်း |
-| z-score | `z = (x − x̄) / σ` | ပျမ်းမျှမှ သွေဖည်မှုကို sd unit ဖြင့် |
+| Population variance | `$\sigma^2 = (1/n) \sum (x_i - \bar{x})^2$ | data တစ်ခုလုံး သိလျှင် |
+| Sample variance | `$s^2 = (1/(n-1)) \sum (x_i - \bar{x})^2$ | နမူနာမှ ခန့်မှန်းလျှင် (Bessel's correction) |
+| Standard deviation | `$\sigma = \sqrt{\sigma^2}$ | variance ၏ unit ကို data ၏ unit သို့ ပြန်ပြောင်း |
+| z-score | `$z = (x - \bar{x}) / \sigma$ | ပျမ်းမျှမှ သွေဖည်မှုကို sd unit ဖြင့် |
 
 `[2, 4, 4, 4, 5, 5, 7, 9]` အတွက် mean = 5၊ median = 4.5၊ population variance = 4 (sd = 2)၊
-sample variance = `32/7 = 4.571429`။ z-scores များသည် `[−1.5, −0.5, −0.5, −0.5, 0, 0, 1, 2]` ဖြစ်ပြီး
+sample variance = `$32/7 = 4.571429$။ z-scores များသည် `$[-1.5, -0.5, -0.5, -0.5, 0, 0, 1, 2]$ ဖြစ်ပြီး
 ပေါင်းလဒ်သည် 0 ဖြစ်သည်၊ mean(z²) = 1 ဖြစ်သည်။
 
 #### Correlation
 
-**Pearson correlation** — `r = cov(X, Y) / (σ_X σ_Y)`။ တန်ဖိုးသည် `−1` မှ `1` အထိ ရှိသည်။
-**linear** ဆက်စပ်မှုကိုသာ တိုင်းသည်။ `y = 2x + 1` အတွက် `r = 1.0`။ သို့သော် `y = x³` (x = 1…5)
-သည် တင်းတင်းကြပ်ကြပ် ဆက်စပ်နေသော်လည်း linear မဟုတ်သဖြင့် `r = 0.943118` သာ ရသည်။
+**Pearson correlation** — `$r = \operatorname{cov}(X, Y) / (\sigma_X\, \sigma_Y)$။ တန်ဖိုးသည် `$-1$ မှ `1` အထိ ရှိသည်။
+**linear** ဆက်စပ်မှုကိုသာ တိုင်းသည်။ `$y = 2x + 1$ အတွက် `$r = 1.0$။ သို့သော် `$y = x^3$ (x = 1…5)
+သည် တင်းတင်းကြပ်ကြပ် ဆက်စပ်နေသော်လည်း linear မဟုတ်သဖြင့် `$r = 0.943118$ သာ ရသည်။
 
 **Spearman correlation** — data များကို **rank** ပြောင်းပြီး Pearson ကို တွက်ခြင်း။
-ဆက်စပ်မှု တိုးလျှင် သို့မဟုတ် လျော့လျှင် (monotonic) ကို ဖမ်းသည်။ `y = x³` အတွက်
+ဆက်စပ်မှု တိုးလျှင် သို့မဟုတ် လျော့လျှင် (monotonic) ကို ဖမ်းသည်။ `$y = x^3$ အတွက်
 Spearman = 1.0 ရသည်။ Outlier ကိုလည်း ခံနိုင်ရည်ရှိသည်။
 
 **Covariance နှင့် correlation** — covariance သည် `X`, `Y` ၏ unit နှစ်ခုကို ကိုင်ထားသဖြင့်
 အရွယ်အစားပေါ် မူတည်၍ ကြီးငယ်ပြောင်းသည်။ correlation သည် unit မဲ့ပြီး −1…1 အတွင်းသာ ရှိသည်။
-Correlation သည် linear ဆက်စပ်မှုကိုသာ တိုင်းသည် — `Y = X²` ကဲ့သို့သော ဆက်စပ်မှုကို လွတ်နိုင်သည်။
+Correlation သည် linear ဆက်စပ်မှုကိုသာ တိုင်းသည် — `$Y = X^2$ ကဲ့သို့သော ဆက်စပ်မှုကို လွတ်နိုင်သည်။
 
 #### Convexity နှင့် Jensen
 
 **Convex set** — set `C` အတွင်းရှိ အမှတ်နှစ်ခုကို ဆက်သောမျဉ်းပေါ်ရှိ အမှတ်တိုင်းသည် `C` အတွင်း ရှိသည်။
 
-**Convex function** — domain တစ်ခုလုံးတွင် `t ∈ [0, 1]` အတွက် —
+**Convex function** — domain တစ်ခုလုံးတွင် `$t \in [0, 1]$ အတွက် —
 
-`f(t x + (1 − t) y) ≤ t f(x) + (1 − t) f(y)`
+$$f(t x + (1 - t) y) \le t\, f(x) + (1 - t)\, f(y)$$
 
 ဟု ဖြစ်သည်။ ဂရပ်ဖစ်အရ "မျဉ်းကြိုးသည် ဂရပ်၏ အပေါ်ဘက်တွင် ရှိသည်" ဟု ဆိုနိုင်သည်။
 
 **စစ်ဆေးနည်းများ**
 
-1. **First-order** — `f(y) ≥ f(x) + ∇f(x)ᵀ (y − x)` (differentiable ဖြစ်လျှင်)
-2. **Second-order (1D)** — `f''(x) ≥ 0` domain တစ်ခုလုံးတွင်။ Discrete တွင် second difference
-   `f(x+h) − 2f(x) + f(x−h) > 0`။
-3. **Second-order (multi)** — Hessian `∇²f(x)` သည် **positive semi-definite (PSD)** ဖြစ်ရမည် —
-   eigenvalue အားလုံး `≥ 0`။
+1. **First-order** — `$f(y) \ge f(x) + \nabla f(x)^{T}\, (y - x)$ (differentiable ဖြစ်လျှင်)
+2. **Second-order (1D)** — `$f''(x) \ge 0$ domain တစ်ခုလုံးတွင်။ Discrete တွင် second difference
+   `$f(x+h) - 2f(x) + f(x-h) > 0$။
+3. **Second-order (multi)** — Hessian `$\nabla^2 f(x)$ သည် **positive semi-definite (PSD)** ဖြစ်ရမည် —
+   eigenvalue အားလုံး `$\ge 0$။
 4. **Jensen's inequality** — convex `f` နှင့် random variable `X` အတွက်
-   `f(E[X]) ≤ E[f(X)]`။
+   `$f(E[X]) \le E[f(X)]$။
 
-**ဥပမာ** — `f(x) = x²` သည် convex ဖြစ်သည် (`f'' = 2 > 0`)။ `g(x) = x³` သည် convex မဟုတ်ပါ —
-`g'' = 6x` ဖြစ်သဖြင့် `x < 0` တွင် အနုတ်ဖြစ်သည်။ Second difference ဖြင့် ကြည့်လျှင်
-`g(0) − 2g(−1) + g(−2) = 0 + 2 − 8 = −6 < 0` ဖြစ်သည်။
+**ဥပမာ** — `$f(x) = x^2$ သည် convex ဖြစ်သည် (`$f'' = 2 > 0$)။ `$g(x) = x^3$ သည် convex မဟုတ်ပါ —
+`$g'' = 6x$ ဖြစ်သဖြင့် `$x < 0$ တွင် အနုတ်ဖြစ်သည်။ Second difference ဖြင့် ကြည့်လျှင်
+`$g(0) - 2g(-1) + g(-2) = 0 + 2 - 8 = -6 < 0$ ဖြစ်သည်။
 
 **Optimization တွင် convexity အဘယ်ကြောင့် အရေးကြီးသနည်း**
 
@@ -276,18 +276,18 @@ local minimum များစွာ ဖြစ်နိုင်သည်။
 
 **ဥပမာ ၁ — L1, L2, L∞ နှင့် cosine ကို အဆင့်ဆင့် တွက်ခြင်း**
 
-`x = (1, 2)`, `y = (4, 6)` အတွက် —
+`$x = (1, 2)$, `$y = (4, 6)$ အတွက် —
 
-1. ကွာခြားချက် vector — `y − x = (4−1, 6−2) = (3, 4)`
-2. L1 — `|3| + |4| = 3 + 4 = 7`
-3. L2 — `√(3² + 4²) = √(9 + 16) = √25 = 5`
-4. L∞ — `max(3, 4) = 4`
-5. စစ်ကြည့်ပါ — `L∞ ≤ L2 ≤ L1` ဆိုသည့်အတိုင်း `4 ≤ 5 ≤ 7` ဖြစ်သည်။
-6. Cosine — `x · y = 1·4 + 2·6 = 4 + 12 = 16`၊ `‖x‖₂ = √(1 + 4) = √5`၊
-   `‖y‖₂ = √(16 + 36) = √52` ဖြစ်သဖြင့် `cos θ = 16 / (√5 · √52) = 16 / 16.1245 = 0.992278`။
+1. ကွာခြားချက် vector — `$y - x = (4-1, 6-2) = (3, 4)$
+2. L1 — `$|3| + |4| = 3 + 4 = 7$
+3. L2 — `$\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$
+4. L∞ — `$\max(3, 4) = 4$
+5. စစ်ကြည့်ပါ — `$L_\infty \le L_2 \le L_1$ ဆိုသည့်အတိုင်း `$4 \le 5 \le 7$ ဖြစ်သည်။
+6. Cosine — `$x \cdot y = 1\cdot 4 + 2\cdot 6 = 4 + 12 = 16$၊ `$\|x\|_2 = \sqrt{1 + 4} = \sqrt{5}$၊
+   `$\|y\|_2 = \sqrt{16 + 36} = \sqrt{52}$ ဖြစ်သဖြင့် `$\cos \theta = 16 / (\sqrt{5} \cdot \sqrt{52}) = 16 / 16.1245 = 0.992278$။
 
-Vector နှစ်ခုလုံးကို ၂ ဆ ချဲ့ကြည့်ပါ — `2x = (2, 4)`, `2y = (8, 12)` ဖြစ်လျှင် ကွာခြားချက်သည်
-`(6, 8)` ဖြစ်သဖြင့် L1 = `6 + 8 = 14` (မူလ၏ ၂ ဆ)၊ L2 = `√(36 + 64) = 10` (မူလ၏ ၂ ဆ) ဖြစ်သည်။
+Vector နှစ်ခုလုံးကို ၂ ဆ ချဲ့ကြည့်ပါ — `$2x = (2, 4)$, `$2y = (8, 12)$ ဖြစ်လျှင် ကွာခြားချက်သည်
+`(6, 8)` ဖြစ်သဖြင့် L1 = `$6 + 8 = 14$ (မူလ၏ ၂ ဆ)၊ L2 = `$\sqrt{36 + 64} = 10$ (မူလ၏ ၂ ဆ) ဖြစ်သည်။
 Cosine မှာ `0.992278` အတိုင်း မပြောင်းပါ — homogeneity နှင့် scale-invariance ကို ကိန်းများဖြင့်
 တွေ့ရသည်။ ဤသည်မှာ lab ၏ exercise 1 စစ်ဆေးချက်များ ဖြစ်သည်။
 
@@ -295,51 +295,51 @@ Cosine မှာ `0.992278` အတိုင်း မပြောင်းပါ
 
 Data `[2, 4, 4, 4, 5, 5, 7, 9]` (n = 8) အတွက် —
 
-1. Mean — ပေါင်းလဒ် `2+4+4+4+5+5+7+9 = 40` ဖြစ်သဖြင့် `x̄ = 40/8 = 5`။
-2. Median — စီထားပြီးဖြစ်သဖြင့် အလယ်ကိန်းနှစ်ခု `4` နှင့် `5` ၏ ပျမ်းမျှ `(4+5)/2 = 4.5`။
-3. သွေဖည်မှုများ — `x_i − x̄ = [−3, −1, −1, −1, 0, 0, 2, 4]`။
-4. စတုရန်းပေါင်းလဒ် — `9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32`။
-5. Population variance — `σ² = 32/8 = 4` ဖြစ်သဖြင့် `σ = √4 = 2`။
-6. Sample variance — `s² = 32/(8−1) = 32/7 = 4.571429` (Bessel's correction ကြောင့်
+1. Mean — ပေါင်းလဒ် `$2+4+4+4+5+5+7+9 = 40$ ဖြစ်သဖြင့် `$\bar{x} = 40/8 = 5$။
+2. Median — စီထားပြီးဖြစ်သဖြင့် အလယ်ကိန်းနှစ်ခု `4` နှင့် `5` ၏ ပျမ်းမျှ `$(4+5)/2 = 4.5$။
+3. သွေဖည်မှုများ — `$x_i - \bar{x} = [-3, -1, -1, -1, 0, 0, 2, 4]$။
+4. စတုရန်းပေါင်းလဒ် — `$9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32$။
+5. Population variance — `$\sigma^2 = 32/8 = 4$ ဖြစ်သဖြင့် `$\sigma = \sqrt{4} = 2$။
+6. Sample variance — `$s^2 = 32/(8-1) = 32/7 = 4.571429$ (Bessel's correction ကြောင့်
    population ထက် အနည်းငယ် ကြီးသည်)။
-7. z-scores — သွေဖည်မှုတိုင်းကို `σ = 2` ဖြင့် စားသည် —
-   `[−3/2, −1/2, −1/2, −1/2, 0/2, 0/2, 2/2, 4/2] = [−1.5, −0.5, −0.5, −0.5, 0, 0, 1, 2]`။
-8. စစ်ကြည့်ပါ — z များ၏ ပေါင်းလဒ်သည် `0` ဖြစ်ပြီး mean(z²) = `(2.25 + 0.25·3 + 0 + 0 + 1 + 4)/8 = 8/8 = 1`
+7. z-scores — သွေဖည်မှုတိုင်းကို `$\sigma = 2$ ဖြင့် စားသည် —
+   `$[-3/2, -1/2, -1/2, -1/2, 0/2, 0/2, 2/2, 4/2] = [-1.5, -0.5, -0.5, -0.5, 0, 0, 1, 2]$။
+8. စစ်ကြည့်ပါ — z များ၏ ပေါင်းလဒ်သည် `0` ဖြစ်ပြီး mean(z²) = `$(2.25 + 0.25\cdot 3 + 0 + 0 + 1 + 4)/8 = 8/8 = 1$
    ဖြစ်သည်။ z-score ပြောင်းပြီးလျှင် mean 0, variance 1 ဖြစ်သည်ဟူသော ဂုဏ်သတ္တိကို တွေ့ရသည်။
 
 **ဥပမာ ၃ — Pearson နှင့် Spearman ကို y = x³ ပေါ်တွင် တွက်ခြင်း**
 
-`x = [1, 2, 3, 4, 5]`, `y = x³ = [1, 8, 27, 64, 125]` အတွက် —
+`$x = [1, 2, 3, 4, 5]$, `$y = x^3 = [1, 8, 27, 64, 125]$ အတွက် —
 
-1. Mean နှစ်ခု — `x̄ = 15/5 = 3`၊ `ȳ = 225/5 = 45`။
-2. Covariance ၏ ပိုင်းဝေ — `Σ(x_i − 3)(y_i − 45) = (−2)(−44) + (−1)(−37) + 0·(−18) + 1·19 + 2·80`
-   `= 88 + 37 + 0 + 19 + 160 = 304`။
-3. ပိုင်းခြေ — `Σ(x_i − 3)² = 4 + 1 + 0 + 1 + 4 = 10`၊
-   `Σ(y_i − 45)² = 1936 + 1369 + 324 + 361 + 6400 = 10390` ဖြစ်သဖြင့်
-   `√(10 · 10390) = √103900 = 322.335229`။
-4. Pearson — `r = 304 / 322.335229 = 0.943118`။ ဆက်စပ်မှု အလွန်ခိုင်မာသော်လည်း မျဉ်းဖြောင့်
+1. Mean နှစ်ခု — `$\bar{x} = 15/5 = 3$၊ `$\bar{y} = 225/5 = 45$။
+2. Covariance ၏ ပိုင်းဝေ — `$\sum (x_i - 3)(y_i - 45) = (-2)(-44) + (-1)(-37) + 0\cdot(-18) + 1\cdot 19 + 2\cdot 80$
+   `$= 88 + 37 + 0 + 19 + 160 = 304$။
+3. ပိုင်းခြေ — `$\sum (x_i - 3)^2 = 4 + 1 + 0 + 1 + 4 = 10$၊
+   `$\sum (y_i - 45)^2 = 1936 + 1369 + 324 + 361 + 6400 = 10390$ ဖြစ်သဖြင့်
+   `$\sqrt{10 \cdot 10390} = \sqrt{103900} = 322.335229$။
+4. Pearson — `$r = 304 / 322.335229 = 0.943118$။ ဆက်စပ်မှု အလွန်ခိုင်မာသော်လည်း မျဉ်းဖြောင့်
    မဟုတ်သဖြင့် `1.0` မရောက်ပါ။
 5. Spearman — rank ပြောင်းသည် — x ၏ rank `[1, 2, 3, 4, 5]`၊ y ၏ rank `[1, 2, 3, 4, 5]`
    (x³ သည် တင်းတင်းကြပ်ကြပ် တိုးသဖြင့် အစဉ် မပြောင်း)။ Rank နှစ်ခု တူညီသဖြင့်
    Spearman = `1.0` ဖြစ်သည်။
-6. နှိုင်းယှဉ်ချက် — `y = 2x + 1` (linear) အတွက် Pearson = `1.0` ဖြစ်သော်လည်း `y = x³` အတွက်
+6. နှိုင်းယှဉ်ချက် — `$y = 2x + 1$ (linear) အတွက် Pearson = `1.0` ဖြစ်သော်လည်း `$y = x^3$ အတွက်
    `0.943118` သာ ရသည်။ Monotonic ဆက်စပ်မှုကို အပြည့်အဝ ဖမ်းလိုလျှင် Spearman ကို သုံးရသည်။
 
 **ဥပမာ ၄ — Convexity နှင့် Jensen ကို ကိန်းများဖြင့် စစ်ခြင်း**
 
-`f(x) = x²` နှင့် `g(x) = x³` အတွက် —
+`$f(x) = x^2$ နှင့် `$g(x) = x^3$ အတွက် —
 
-1. f ၏ second difference (x = 0, h = 1) — `f(1) − 2f(0) + f(−1) = 1 − 0 + 1 = 2 > 0`
-   ဖြစ်သဖြင့် convex လက္ခဏာ ပြသည် (`f'' = 2 > 0` နှင့် ကိုက်ညီသည်)။
-2. g ၏ second difference (x = −1, h = 1) — `g(0) − 2g(−1) + g(−2) = 0 − 2(−1) + (−8) = 0 + 2 − 8 = −6 < 0`
+1. f ၏ second difference (x = 0, h = 1) — `$f(1) - 2f(0) + f(-1) = 1 - 0 + 1 = 2 > 0$
+   ဖြစ်သဖြင့် convex လက္ခဏာ ပြသည် (`$f'' = 2 > 0$ နှင့် ကိုက်ညီသည်)။
+2. g ၏ second difference (x = −1, h = 1) — `$g(0) - 2g(-1) + g(-2) = 0 - 2(-1) + (-8) = 0 + 2 - 8 = -6 < 0$
    ဖြစ်သဖြင့် g သည် convex မဟုတ်ပါ။
-3. Convexity inequality ကို `[0, 4]` ပေါ်တွင် စစ်သည် — `t = 0.5` အတွက်
-   `f(0.5·0 + 0.5·4) = f(2) = 4` ဖြစ်ပြီး `0.5 f(0) + 0.5 f(4) = 0 + 8 = 8` ဖြစ်သဖြင့်
-   `4 ≤ 8` မှန်ကန်သည်။ `t = 0.25` အတွက် `f(3) = 9 ≤ 0.25·0 + 0.75·16 = 12`၊
-   `t = 0.75` အတွက် `f(1) = 1 ≤ 0.75·0 + 0.25·16 = 4` ဖြစ်သည်။
-4. Jensen ကို `[1, 3]` ပေါ်တွင် စစ်သည် — mean = `(1+3)/2 = 2` ဖြစ်သဖြင့်
-   `f(mean) = f(2) = 4`၊ mean of f = `(1 + 9)/2 = 5` ဖြစ်သဖြင့် `4 ≤ 5` မှန်ကန်သည်။
-5. Jensen ကို `x = 1…5` ပေါ်တွင် ထပ်စစ်သည် — `f(3) = 9 ≤ (1+4+9+16+25)/5 = 55/5 = 11`။
+3. Convexity inequality ကို `$[0, 4]$ ပေါ်တွင် စစ်သည် — `$t = 0.5$ အတွက်
+   `$f(0.5\cdot 0 + 0.5\cdot 4) = f(2) = 4$ ဖြစ်ပြီး `$0.5\, f(0) + 0.5\, f(4) = 0 + 8 = 8$ ဖြစ်သဖြင့်
+   `$4 \le 8$ မှန်ကန်သည်။ `$t = 0.25$ အတွက် `$f(3) = 9 \le 0.25\cdot 0 + 0.75\cdot 16 = 12$၊
+   `$t = 0.75$ အတွက် `$f(1) = 1 \le 0.75\cdot 0 + 0.25\cdot 16 = 4$ ဖြစ်သည်။
+4. Jensen ကို `$[1, 3]$ ပေါ်တွင် စစ်သည် — mean = `$(1+3)/2 = 2$ ဖြစ်သဖြင့်
+   `$f(\text{mean}) = f(2) = 4$၊ mean of f = `$(1 + 9)/2 = 5$ ဖြစ်သဖြင့် `$4 \le 5$ မှန်ကန်သည်။
+5. Jensen ကို `$x = 1\ldots 5$ ပေါ်တွင် ထပ်စစ်သည် — `$f(3) = 9 \le (1+4+9+16+25)/5 = 55/5 = 11$။
    ဤသည်မှာ အောက်ရှိ Python implementation ၏ ဒုတိယ output ဖြစ်သည်။
 
 ## နည်းလမ်း နှိုင်းယှဉ်ချက်
@@ -349,42 +349,42 @@ Data `[2, 4, 4, 4, 5, 5, 7, 9]` (n = 8) အတွက် —
 | L1 / Manhattan | vector | မခံ (scale နှင့်အညီ တိုး) | sparse ကို အားပေး |
 | L2 / Euclidean | vector | မခံ | rotation-invariant |
 | Cosine | vector | ခံ (scale-invariant) | magnitude ကို လုံးဝ မကြည့် |
-| Mahalanobis | vector + covariance | ခံ (correlation ကို ချိန်ညှိ) | `Σ` ကို ခန့်မှန်းရန် data လိုသည် |
+| Mahalanobis | vector + covariance | ခံ (correlation ကို ချိန်ညှိ) | `$\Sigma$ ကို ခန့်မှန်းရန် data လိုသည် |
 | Jaccard | set | — | set အရွယ်အစား ကွဲပြားမှုကို ချိန်ညှိ |
-| Levenshtein | string | — | `O(mn)` |
+| Levenshtein | string | — | `$O(mn)$ |
 | Pearson | ကိန်းတန်း ၂ ခု | ခံ | linear ကိုသာ ကြည့် |
 | Spearman | ကိန်းတန်း ၂ ခု | ခံ | monotonic ကို ကြည့် |
 
 ## AI နှင့် ဆက်စပ်မှု (AI Connection)
 
-**Loss သည် အကွာအဝေး ဖြစ်သည်** — Neural network ၏ layer တစ်ခုသည် `y = Wx + b` ဖြင့် prediction
+**Loss သည် အကွာအဝေး ဖြစ်သည်** — Neural network ၏ layer တစ်ခုသည် `$y = Wx + b$ ဖြင့် prediction
 ထုတ်သည်။ Training loop သည် forward pass (prediction ထုတ်ခြင်း) → loss တွက်ခြင်း → backward pass
 (gradient တွက်ခြင်း) → optimizer step (weight ပြင်ခြင်း) ဟူ၍ လည်ပတ်သည်။ ထို loop ၏ အလယ်ဗဟိုရှိ
 loss သည် prediction vector နှင့် label vector ကြား အကွာအဝေးပင် ဖြစ်သည် — Mean Squared Error သည်
-residual `y − ŷ` ၏ L2 norm စတုရန်းကို ပျမ်းမျှယူခြင်း `‖y − ŷ‖₂² / n` ဖြစ်ပြီး၊ Mean Absolute Error သည်
-L1 norm ၏ ပျမ်းမျှ `‖y − ŷ‖₁ / n` ဖြစ်သည်။ ဤ module ၏ norm ရွေးချယ်မှုသည် loss function ရွေးချယ်မှု
+residual `$y - \hat{y}$ ၏ L2 norm စတုရန်းကို ပျမ်းမျှယူခြင်း `$\|y - \hat{y}\|_2^2 / n$ ဖြစ်ပြီး၊ Mean Absolute Error သည်
+L1 norm ၏ ပျမ်းမျှ `$\|y - \hat{y}\|_1 / n$ ဖြစ်သည်။ ဤ module ၏ norm ရွေးချယ်မှုသည် loss function ရွေးချယ်မှု
 တိုက်ရိုက် ဖြစ်သည် — L2 သည် error ကြီးကို စတုရန်းဖြင့် ပိုပြစ်ဒဏ်ပေးသဖြင့် outlier ကို အာရုံခံပြီး၊
 L1 သည် median ကဲ့သို့ outlier ကို ခံနိုင်ရည်ရှိသည်။ L1 regularization (Lasso) က weight များကို
 သုညသို့ တွန်းပို့၍ sparse ဖြစ်စေသည်ဟူသော ဂုဏ်သတ္တိသည်လည်း L1 norm ၏ ဂုဏ်သတ္တိပင် ဖြစ်သည်။
 
-**Embedding နှင့် cosine** — စာလုံးတစ်လုံးကို vector `e ∈ ℝᵈ` အဖြစ် ဖော်ပြသည့် embedding တွင်
+**Embedding နှင့် cosine** — စာလုံးတစ်လုံးကို vector `$e \in \mathbb{R}^d$ အဖြစ် ဖော်ပြသည့် embedding တွင်
 အဓိပ္ပာယ် နီးစပ်မှုကို cosine similarity ဖြင့် တိုင်းသည်။ စာရွက်စာတမ်း အတိုအရှည် မတူသော်လည်း
 အကြောင်းအရာ တူလျှင် cosine မြင့်နေမည်ဖြစ်သဖြင့် retrieval-augmented generation (RAG) တွင် query
 vector နှင့် document vector များကို cosine ဖြင့် နှိုင်းယှဉ်၍ အနီးဆုံး document များကို ရွေးသည်။
-Transformer ၏ attention တွင်မူ `Scores = Q Kᵀ / √d_k` ၏ element တစ်ခုချင်းစီသည် query နှင့် key ၏
+Transformer ၏ attention တွင်မူ `$\text{Scores} = Q K^{T} / \sqrt{d_k}$ ၏ element တစ်ခုချင်းစီသည် query နှင့် key ၏
 dot product ဖြစ်သည် — cosine ၏ ပိုင်းဝေ (normalize မလုပ်ရသေးသော similarity) ပင် ဖြစ်သည်။
-`√d_k` ဖြင့် စားရခြင်းသည် ဤ module ၏ spread သဘောတရားနှင့် ဆက်စပ်သည် — component တစ်ခုချင်းစီ
-လွတ်လပ်စွာ ကျပန်းဖြစ်လျှင် dot product ၏ variance သည် `d_k` နှင့်အညီ ကြီးထွားသဖြင့် standard deviation
-သည် `√d_k` ဖြစ်သည်။ ဥပမာ `d_k = 64` ဖြစ်လျှင် `√64 = 8` ဖြင့် စား၍ score များ၏ ဖြန့်ကျဲမှုကို
+`$\sqrt{d_k}$ ဖြင့် စားရခြင်းသည် ဤ module ၏ spread သဘောတရားနှင့် ဆက်စပ်သည် — component တစ်ခုချင်းစီ
+လွတ်လပ်စွာ ကျပန်းဖြစ်လျှင် dot product ၏ variance သည် `$d_k$ နှင့်အညီ ကြီးထွားသဖြင့် standard deviation
+သည် `$\sqrt{d_k}$ ဖြစ်သည်။ ဥပမာ `$d_k = 64$ ဖြစ်လျှင် `$\sqrt{64} = 8$ ဖြင့် စား၍ score များ၏ ဖြန့်ကျဲမှုကို
 ထိန်းချုပ်သည် — မထိန်းလျှင် softmax သည် ပြည့်ဝ (saturated) ဖြစ်ပြီး gradient ပျောက်နိုင်သည်။
 Softmax သည် ထို score များကို ပေါင်းလျှင် 1 ဖြစ်သော weight များအဖြစ် ပြောင်းပြီး `V` ကို ပေါင်းစပ်သည်။
 
 **Normalization သည် z-score ဖြစ်သည်** — Feature များ၏ scale မတူလျှင် (ဝင်ငွေနှင့် အသက်ကဲ့သို့)
 distance-based algorithm များ မှားယွင်းနိုင်သဖြင့် z-score ဖြင့် standardize လုပ်ရသည်။ Neural network
 အတွင်း၌လည်း ထိုအလုပ်ကိုပင် လုပ်သည် — LayerNorm နှင့် BatchNorm သည် activation များ၏ mean ကို နုတ်ပြီး
-standard deviation ဖြင့် စားခြင်း `z = (x − x̄) / σ` ဖြစ်သည်။ ဤ module ၏ mean, variance, z-score
+standard deviation ဖြင့် စားခြင်း `$z = (x - \bar{x}) / \sigma$ ဖြစ်သည်။ ဤ module ၏ mean, variance, z-score
 formula များသည် normalization layer တစ်ခု၏ အတိအကျ တွက်ချက်မှု ဖြစ်သည်။ Feature များအချင်းချင်း
-ဆက်စပ်နေမှု (correlation) ကို ဖယ်ရှားလိုလျှင် covariance matrix `Σ` ကို သုံးသည့် whitening သည်
+ဆက်စပ်နေမှု (correlation) ကို ဖယ်ရှားလိုလျှင် covariance matrix `$\Sigma$ ကို သုံးသည့် whitening သည်
 Mahalanobis distance ၏ အကြံပင် ဖြစ်သည် — correlation ကို ချိန်ညှိပြီးမှ အကွာအဝေး တိုင်းခြင်း ဖြစ်သည်။
 
 **Convexity နှင့် training ၏ အာမခံချက်** — Linear regression နှင့် L2-regularized logistic regression ၏
@@ -394,7 +394,7 @@ loss surface မှာမူ plate ပုံ၏ ညာဘက်ကဲ့သိ�
 စမှတ် (initialization)၊ learning rate နှင့် optimizer ရွေးချယ်မှုတို့က ရလဒ်ကို သက်ရောက်သည်။
 ထို့ကြောင့်ပင် deep learning တွင် random seed ထိန်းချုပ်ခြင်း၊ learning rate schedule နှင့်
 multiple run ဖြင့် စစ်ဆေးခြင်းတို့ လိုအပ်သည်။ Jensen's inequality သည်လည်း loss analysis တွင်
-တိုက်ရိုက် ပါဝင်သည် — convex loss အတွက် `f(E[X]) ≤ E[f(X)]` ဖြစ်သဖြင့် ပျမ်းမျှ input ၏ loss သည်
+တိုက်ရိုက် ပါဝင်သည် — convex loss အတွက် `$f(E[X]) \le E[f(X)]$ ဖြစ်သဖြင့် ပျမ်းမျှ input ၏ loss သည်
 loss များ၏ ပျမ်းမျှထက် မကြီးနိုင်ကြောင်း အာမခံနိုင်သည်။
 
 ## လက်တွေ့ဥပမာ — Python Implementation
@@ -423,10 +423,10 @@ Jensen x^2: f(mean) = 9.0 <= mean f = 11.0
 ```
 
 လိုင်းတိုင်း၏ တာဝန် — `pearson` သည် mean နှစ်ခုကို နုတ်ပြီး covariance ကို sd နှစ်ခု၏ မြှောက်လဒ်ဖြင့်
-စားသည်။ `y = x³` သည် မျဉ်းမဟုတ်သော်လည်း တင်းတင်းကြပ်ကြပ် တိုးနေသဖြင့် Pearson သည် `0.943118` သာ
-ရသည် (Spearman ဆိုလျှင် `1.0`)။ ဒုတိယလိုင်းသည် Jensen's inequality ကို `x²` အတွက် စစ်သည် —
-`x` ၏ ပျမ်းမျှ `3` ဖြစ်သဖြင့် `f(3) = 9`၊ mean of squares သည် `(1+4+9+16+25)/5 = 11` ဖြစ်သဖြင့်
-`9 ≤ 11` ဖြစ်သည်။
+စားသည်။ `$y = x^3$ သည် မျဉ်းမဟုတ်သော်လည်း တင်းတင်းကြပ်ကြပ် တိုးနေသဖြင့် Pearson သည် `0.943118` သာ
+ရသည် (Spearman ဆိုလျှင် `1.0`)။ ဒုတိယလိုင်းသည် Jensen's inequality ကို `$x^2$ အတွက် စစ်သည် —
+`x` ၏ ပျမ်းမျှ `3` ဖြစ်သဖြင့် `$f(3) = 9$၊ mean of squares သည် `$(1+4+9+16+25)/5 = 11$ ဖြစ်သဖြင့်
+`$9 \le 11$ ဖြစ်သည်။
 
 ## သတိထားရမည့်အချက်များ
 
@@ -436,45 +436,45 @@ Jensen x^2: f(mean) = 9.0 <= mean f = 11.0
 - **Cosine သည် magnitude ကို လုံးဝ မကြည့်ပါ** — "0" vector နှင့် cosine မတွက်ရ။
 - **Pearson သည် linear ကိုသာ ကြည့်သည်** — ဂရပ်ကို မမြင်ဘဲ `r` ကို မယုံရ။ Anscombe's quartet
   သည် `r` တူသော်လည်း data ပုံစံ လုံးဝကွဲသော set ၄ ခု ဖြစ်သည်။
-- **Population vs sample variance** — `n` နှင့် `n − 1` ကို မရောရ။ Library အများစုသည် sample
+- **Population vs sample variance** — `n` နှင့် `$n - 1$ ကို မရောရ။ Library အများစုသည် sample
   (`ddof=1`) ကို default သုံးသည်။
 - **Outlier နှင့် mean** — mean သည် outlier ကို ခံနိုင်ရည်နည်းသည်။ Median နှင့် IQR ကို တွဲကြည့်ပါ။
 - **Correlation ≠ causation** — `r` ကြီးခြင်းသည် အကြောင်းရင်း ဆက်နွယ်မှုကို မဆိုသည်။
 - **Convexity ကို local point တစ်ခုတည်းတွင် မစစ်ရ** — domain တစ်ခုလုံးတွင် စစ်ရသည်။
   Hessian PSD ကို အမှတ်တိုင်းတွင် စစ်ရမည်။
-- **`f'' > 0` နှင့် `f'' ≥ 0`** — strict convexity လိုလျှင် `>`၊ convex အတွက် `≥` သုံးသည်။
-- **Jensen ၏ ဦးတည်ချက်** — convex အတွက် `f(E[X]) ≤ E[f(X)]`။ Concave (ဥပမာ `log`) အတွက်
-  ပြောင်းပြန် `f(E[X]) ≥ E[f(X)]` ဖြစ်သည်။
+- **`$f'' > 0$ နှင့် `$f'' \ge 0$** — strict convexity လိုလျှင် `$>$၊ convex အတွက် `$\ge$ သုံးသည်။
+- **Jensen ၏ ဦးတည်ချက်** — convex အတွက် `$f(E[X]) \le E[f(X)]$။ Concave (ဥပမာ `log`) အတွက်
+  ပြောင်းပြန် `$f(E[X]) \ge E[f(X)]$ ဖြစ်သည်။
 - **Norms ၏ ဂုဏ်သတ္တိ** — distance တစ်ခုဖြစ်ရန် non-negative၊ symmetric၊ triangle inequality နှင့်
-  `d(x, y) = 0 ⇔ x = y` လိုသည်။ Cosine သည် triangle inequality မလိုက်နာသဖြင့် metric မဟုတ်ပါ။
+  `$d(x, y) = 0 \Leftrightarrow x = y$ လိုသည်။ Cosine သည် triangle inequality မလိုက်နာသဖြင့် metric မဟုတ်ပါ။
 
 ## မိမိကိုယ်ကို စစ်ဆေးခြင်း — Knowledge Check
 
-**မေးခွန်း ၁။** `x = (1, 2)`, `y = (4, 6)` အတွက် L1၊ L2၊ L∞ နှင့် cosine ကို ရှာပါ။
-**အဖြေ။** L1 = 7၊ L2 = 5၊ L∞ = 4၊ cosine = `16/√(5·52) = 16/16.1245 = 0.992278`။
+**မေးခွန်း ၁။** `$x = (1, 2)$, `$y = (4, 6)$ အတွက် L1၊ L2၊ L∞ နှင့် cosine ကို ရှာပါ။
+**အဖြေ။** L1 = 7၊ L2 = 5၊ L∞ = 4၊ cosine = `$16/\sqrt{5\cdot 52} = 16/16.1245 = 0.992278$။
 
 **မေးခွန်း ၂။** `[2, 4, 4, 4, 5, 5, 7, 9]` ၏ mean၊ population variance၊ sample variance ကို ရှာပါ။
-**အဖြေ။** mean 5၊ population variance 4၊ sample variance `32/7 = 4.571429`။
+**အဖြေ။** mean 5၊ population variance 4၊ sample variance `$32/7 = 4.571429$။
 
-**မေးခွန်း ၃။** `y = x³` (x > 0) အတွက် Pearson နှင့် Spearman မည်သို့ ကွာသနည်း။
+**မေးခွန်း ၃။** `$y = x^3$ (x > 0) အတွက် Pearson နှင့် Spearman မည်သို့ ကွာသနည်း။
 **အဖြေ။** x = 1…5 တွင် Pearson = 0.943118 (linear မဟုတ်)၊ Spearman = 1.0 (monotonic)။
 
-**မေးခွန်း ၄။** `f(x) = x²` သည် convex ဖြစ်ကြောင်း Hessian ဖြင့် ပြပါ။ Jensen ကို x = 1, 3
+**မေးခွန်း ၄။** `$f(x) = x^2$ သည် convex ဖြစ်ကြောင်း Hessian ဖြင့် ပြပါ။ Jensen ကို x = 1, 3
 ဖြင့် စစ်ပါ။
-**အဖြေ။** `f''(x) = 2 > 0`။ `f(2) = 4 ≤ (1 + 9)/2 = 5`။
+**အဖြေ။** `$f''(x) = 2 > 0$။ `$f(2) = 4 \le (1 + 9)/2 = 5$။
 
 ## Technical review notes
 
 - သမိုင်းအချက်များ — Euclid (~300 BCE)၊ Descartes 1637၊ Gauss 1809၊ Pearson 1895 (Proc. R. Soc.
   Lond. 58)၊ Jaccard 1901၊ Spearman 1904၊ Jensen 1906၊ Mahalanobis 1936၊ Levenshtein 1965၊
   Farkas 1902 / von Neumann 1928 တို့ကို စစ်ဆေးထားသည်။
-- `x=(1,2)`, `y=(4,6)` အတွက် cosine သည် `16/√(5·52) = 0.992278` ဖြစ်သည်။ MODULE_SPEC တွင်
+- `$x=(1,2)$, `$y=(4,6)$ အတွက် cosine သည် `$16/\sqrt{5\cdot 52} = 0.992278$ ဖြစ်သည်။ MODULE_SPEC တွင်
   မူလက `0.9955` ဟု ရေးထားခဲ့သည်မှာ တွက်ချက်မှုအမှား ဖြစ်သဖြင့် `0.99228` (tol `1e-3`) သို့
   ပြင်ဆင်ထားသည်။
-- `y = x³` (x = 1…5) ၏ Pearson သည် `0.943118` ဖြစ်သည်။ Spearman သည် rank ပြောင်းပြီး
+- `$y = x^3$ (x = 1…5) ၏ Pearson သည် `0.943118` ဖြစ်သည်။ Spearman သည် rank ပြောင်းပြီး
   Pearson တွက်ခြင်းဖြင့် `1.0` ရသည်။
-- Jensen ကို `x²` ပေါ်တွင် `[0, 4]` နှင့် `[1, 3]` အမှတ်များဖြင့် စစ်ထားသည်။ `g(x) = x³` ၏
-  second difference သည် x = −1 တွင် `−6 < 0` ဖြစ်သဖြင့် convex မဟုတ်ကြောင်း စစ်ထားသည်။
+- Jensen ကို `$x^2$ ပေါ်တွင် `$[0, 4]$ နှင့် `$[1, 3]$ အမှတ်များဖြင့် စစ်ထားသည်။ `$g(x) = x^3$ ၏
+  second difference သည် x = −1 တွင် `$-6 < 0$ ဖြစ်သဖြင့် convex မဟုတ်ကြောင်း စစ်ထားသည်။
 - Lab output နှင့် demo output များသည် `python3` ဖြင့် run ၍ ရသည့် တကယ် ရလဒ်များ ဖြစ်သည်။
 - ဤ revision တွင် သင်ခန်းစာကို 8-part standard (ဇာတ်လမ်းအစ → သမိုင်းနောက်ခံ → အခြေခံသဘောတရား
   [Intuitive / Visual / Mathematical / Step-by-Step] → နည်းလမ်း နှိုင်းယှဉ်ချက် → AI Connection →

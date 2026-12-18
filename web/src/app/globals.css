@@ -205,10 +205,15 @@ a:hover { text-decoration: underline; }
 .md td { color: var(--ink-soft); }
 
 .md .mermaid {
-  display: flex; justify-content: center; margin: 22px 0 10px; padding: 16px;
+  display: flex; flex-direction: column; justify-content: center; margin: 22px 0 10px; padding: 16px;
   background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto;
 }
 .md .mermaid svg { max-width: 100%; height: auto; }
+.md .mermaid.mermaid-error { border-color: #fca5a5; background: #fef2f2; white-space: pre-wrap; font-size: 12.5px; }
+.md .mermaid.mermaid-error::before {
+  content: "ပုံ ဆွဲ၍ မရပါ — အောက်တွင် diagram မူရင်း ပြထားသည်";
+  display: block; margin-bottom: 8px; font-size: 12px; color: #b91c1c; font-family: var(--font-my);
+}
 
 /* ───────────── shared bits ───────────── */
 .btn {
@@ -510,4 +515,118 @@ a:hover { text-decoration: underline; }
   .md h1 { font-size: 23px; }
   .md h2 { font-size: 20px; }
   .lab-editor { height: 460px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Practice game mode — 50 levels from Beginner to Expert
+   --------------------------------------------------------------------------- */
+.practice { margin-bottom: 40px; }
+.practice-head { display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; align-items: flex-start; }
+.practice-title { margin: 6px 0 10px; font-size: 32px; line-height: 1.35; }
+.practice-lead { margin: 0; max-width: 720px; font-size: 15px; line-height: 1.95; color: var(--ink-soft); }
+.practice-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.practice-stats > div {
+  min-width: 104px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); text-align: center;
+}
+.practice-stats strong { display: block; font-size: 22px; font-family: var(--font-mono); color: var(--accent); }
+.practice-stats span { font-size: 12px; color: var(--muted); }
+.practice-rank {
+  margin: 22px 0 26px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
+}
+.practice-rank-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; margin-bottom: 9px; }
+.practice-rank-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.level-course { margin-bottom: 26px; }
+.level-course-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.level-course-head h2 { margin: 0; font-size: 19px; }
+.level-course-meta { font-size: 12.5px; color: var(--muted); }
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.level-tile {
+  display: flex; flex-direction: column; gap: 7px; text-align: left; cursor: pointer;
+  padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper);
+  border-left-width: 5px; transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.level-tile:hover:not(.is-locked) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09); }
+.level-tile.is-locked { opacity: 0.55; cursor: not-allowed; }
+.level-tile.is-done { background: var(--accent-soft); }
+.tier-beginner { border-left-color: #0f766e; }
+.tier-core { border-left-color: #2563eb; }
+.tier-advanced { border-left-color: #b45309; }
+.tier-expert { border-left-color: #b91c1c; }
+.level-tile-top { display: flex; justify-content: space-between; align-items: center; }
+.level-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+.level-tier { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--ink-soft); }
+.level-tile-title { font-size: 14.5px; font-weight: 600; line-height: 1.55; }
+.level-tile-mods { font-size: 11.5px; color: var(--muted); }
+.level-tile-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.level-stars { color: #b45309; letter-spacing: 2px; }
+.level-best { font-family: var(--font-mono); }
+.level-view { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.level-view-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.level-view-tier { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.level-view-head h2 { margin: 5px 0 0; font-size: 21px; }
+.level-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+.level-step {
+  padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+  font-size: 13px; color: var(--ink-soft);
+}
+.level-step.is-active { border-color: var(--accent-line); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.level-step b { font-family: var(--font-mono); font-weight: 600; }
+.cards-hint { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.85; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.flash { border: 1px solid var(--line); border-radius: 14px; padding: 13px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+.flash.is-known { border-color: var(--teal); background: #f0fdfa; }
+.flash-term { font-family: var(--font-mono); font-weight: 700; font-size: 15px; }
+.flash-def { font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
+.flash-where { font-size: 11.5px; color: var(--muted); }
+.flash-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.level-hint { margin-bottom: 14px; padding: 12px 14px; border: 1px dashed var(--accent-line); border-radius: 12px; background: var(--accent-soft); }
+.level-hint p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--ink-soft); }
+.level-q-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.level-q-hint { font-size: 12.5px; color: var(--muted); }
+.btn-small { padding: 5px 11px; font-size: 12.5px; }
+.level-lab .lab { margin-top: 6px; }
+.level-result { padding: 8px 4px; }
+.level-result h3 { margin: 0 0 8px; font-size: 22px; }
+.level-result-score { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.level-result-score strong { font-size: 34px; font-family: var(--font-mono); color: var(--accent); }
+.level-result-score span { font-size: 13px; color: var(--muted); }
+.level-result-lines { display: grid; gap: 6px; font-size: 14px; }
+
+.practice-cta {
+  display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center;
+  margin: 26px 0 4px; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--accent-line);
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+}
+.practice-cta-text h2 { margin: 4px 0 8px; font-size: 21px; line-height: 1.5; }
+.practice-cta-text p { margin: 0; max-width: 640px; font-size: 14px; line-height: 1.9; color: var(--ink-soft); }
+.practice-cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.practice-cta-stat { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
+.foot-practice { color: var(--accent); font-weight: 600; }
+
+/* Lesson bar — CH/L selects and prev/next arrows (boot.dev style) */
+.lessonbar {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+  padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+}
+.lessonbar-arrow {
+  width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--paper); cursor: pointer; font-size: 13px; color: var(--ink-soft);
+}
+.lessonbar-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
+.lessonbar-arrow:hover:not(:disabled) { border-color: var(--accent-line); color: var(--accent); }
+.lessonbar-selects { display: flex; gap: 8px; flex: 1; min-width: 0; }
+.lessonbar-select {
+  flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); font-size: 13px; color: var(--ink); cursor: pointer;
+}
+
+/* Maths and diagrams must never overflow the reader column */
+.katex { font-size: 1.04em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.md .katex-display > .katex { text-align: left; }
+@media (max-width: 760px) {
+  .practice-title { font-size: 26px; }
+  .level-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .level-view { padding: 14px; }
 }

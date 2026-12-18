@@ -1,4 +1,5 @@
 import { marked, Renderer } from "marked";
+import katex from "katex";
 
 function esc(s: string): string {
   return s
@@ -6,6 +7,54 @@ function esc(s: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** Render one TeX snippet; returns null when KaTeX cannot parse it. */
+function tex(expr: string, display: boolean): string | null {
+  try {
+    return katex.renderToString(expr, {
+      displayMode: display,
+      throwOnError: false,
+      strict: false,
+      output: "htmlAndMathml",
+    });
+  } catch {
+    return null;
+  }
+}
+
+/** True when the snippet really is maths, not prose or a currency amount. */
+function looksLikeMath(s: string): boolean {
+  const t = s.trim();
+  if (!t || t.length > 400) return false;
+  if (/^\d[\d,.\s]*$/.test(t)) return false; // $125$, $1,200
+  if (/^\s|\s$/.test(s)) return false; // "$ 5" stays literal
+  return /[\\^_{}=<>+\-*/]|[a-zA-Z]/.test(t);
+}
+
+/**
+ * Protect fenced code, then convert TeX to KaTeX HTML. Runs before marked so
+ * the maths never gets mangled by the markdown parser (tables, lists, quotes).
+ */
+function renderMath(md: string): string {
+  const fences: string[] = [];
+  // Keep code fences away from the maths pass.
+  let out = md.replace(/```[\s\S]*?```|`[^`\n]*`/g, (m) => {
+    fences.push(m);
+    return `\u0000${fences.length - 1}\u0000`;
+  });
+
+  // Block maths: $$ … $$ and \[ … \]
+  out = out.replace(/\$\$([\s\S]+?)\$\$/g, (m, expr: string) => tex(expr, true) ?? m);
+  out = out.replace(/\\\[([\s\S]+?)\\\]/g, (m, expr: string) => tex(expr, true) ?? m);
+  // Inline maths: \( … \) and $ … $
+  out = out.replace(/\\\(([\s\S]+?)\\\)/g, (m, expr: string) => (looksLikeMath(expr) ? tex(expr, false) ?? m : m));
+  out = out.replace(/(^|[^\\$])\$(?!\$)([^$\n]+?)\$(?!\$)/g, (m, pre: string, expr: string) =>
+    looksLikeMath(expr) ? pre + (tex(expr, false) ?? `$${expr}$`) : m,
+  );
+
+  // Restore the code fences and inline code verbatim.
+  return out.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => fences[Number(i)] ?? "");
 }
 
 export interface MdContext {
@@ -84,5 +133,5 @@ export function renderMarkdown(md: string, ctx?: MdContext): string {
     const attrs = internal ? "" : ' target="_blank" rel="noopener noreferrer"';
     return `<a href="${esc(href)}"${title}${attrs}>${inner}</a>`;
   };
-  return marked.parse(md, { renderer, gfm: true, async: false }) as string;
+  return marked.parse(renderMath(md), { renderer, gfm: true, async: false }) as string;
 }

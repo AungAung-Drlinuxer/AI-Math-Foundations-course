@@ -39,13 +39,40 @@ export interface CourseContent {
   glossary: string;
 }
 
+export interface PracticeLevel {
+  n: number;
+  courseId: string;
+  courseShort: string;
+  tier: "Beginner" | "Core" | "Advanced" | "Expert";
+  tierMy: string;
+  review: boolean;
+  title: string;
+  modules: { slug: string; short: string; burmese: string; id: string; pyodide: boolean }[];
+  quiz: { stem: string; choices: string[]; answer: number; why: string; mod: string; modShort: string; courseId: string }[];
+  vocab: { term: string; def: string; where: string; mod: string; modShort: string; courseId: string }[];
+  hint: string;
+  lab: {
+    courseId: string;
+    slug: string;
+    title: string;
+    pyodide: boolean;
+    code: string;
+    exerciseCount: number;
+    labFile: string;
+  };
+  quizTotal: number;
+  vocabTotal: number;
+}
+
 export interface CourseBundle {
   courses: CourseContent[];
   glossary: string;
+  levels: PracticeLevel[];
 }
 
 export const course = courseData as unknown as CourseBundle;
 export const courses = course.courses;
+export const levels = course.levels ?? [];
 
 export const PAGE_LABELS: Record<TabId, string> = {
   readme: "အနှစ်ချုပ်",

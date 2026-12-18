@@ -2,40 +2,19 @@
 
 import { useMemo, useState } from "react";
 import { renderMarkdown } from "@/lib/markdown";
-
-interface Q {
-  stemHtml: string;
-  choicesHtml: string[];
-  answer: number;
-  whyHtml: string;
-}
-
-const LETTERS = "ABCD";
-const MY_DIGITS = "၀၁၂၃၄၅၆၇၈၉";
-
-function toArabic(s: string): string {
-  return s.replace(/[၀-၉]/g, (d) => String(MY_DIGITS.indexOf(d)));
-}
-
-function parseQuiz(md: string): Q[] {
-  const blocks = md.split(/(?=\*\*မေးခွန်း [\d၀-၉]+။\*\*)/).filter((b) => b.startsWith("**မေးခွန်း"));
-  return blocks.map((b) => {
-    const stem = b.slice(0, b.indexOf("\n")).replace(/^\*\*မေးခွန်း [\d၀-၉]+။\*\*\s*/, "");
-    const choices = [...b.matchAll(/^- ([A-D])\. (.+)$/gm)].map((m) => m[2]);
-    const ansM = b.match(/\*\*အဖြေ — ([A-D])။\*\*\s*([\s\S]*)$/);
-    const answer = ansM ? LETTERS.indexOf(ansM[1]) : -1;
-    const why = ansM ? ansM[2].trim() : "";
-    return {
-      stemHtml: renderMarkdown(stem),
-      choicesHtml: choices.map((c) => renderMarkdown(c)),
-      answer,
-      whyHtml: renderMarkdown(why),
-    };
-  });
-}
+import { LETTERS, parseQuiz } from "@/lib/quiz";
 
 export default function QuizWidget({ md }: { md: string }) {
-  const questions = useMemo(() => parseQuiz(md), [md]);
+  const questions = useMemo(
+    () =>
+      parseQuiz(md).map((q) => ({
+        stemHtml: renderMarkdown(q.stem),
+        choicesHtml: q.choices.map((c) => renderMarkdown(c)),
+        answer: q.answer,
+        whyHtml: renderMarkdown(q.why),
+      })),
+    [md],
+  );
   const [picked, setPicked] = useState<Record<number, number>>({});
   const answered = Object.keys(picked).length;
   const correct = questions.filter((q, i) => picked[i] === q.answer).length;

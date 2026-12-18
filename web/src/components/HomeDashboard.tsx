@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { JS_PART_LABELS, moduleHref, type NavCourse } from "@/lib/content";
+import { JS_PART_LABELS, levels as allLevels, moduleHref, type NavCourse } from "@/lib/content";
 import { moduleDone, overallStats, useProgress } from "@/lib/progress";
+import { usePractice } from "@/lib/practice";
 
 export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
   const progress = useProgress();
+  const practice = usePractice();
+  const practiceXp = practice.xp;
+  const practiceDone = Object.values(practice.levels).filter((l) => l.done).length;
+  const levelCount = allLevels.length;
   const allModules = courses.flatMap((c) => c.modules.map((m) => ({ ...m, courseId: c.id })));
   const totalAll = allModules.reduce((a, m) => a + 6 + m.exerciseCount, 0);
   const doneAll = allModules.reduce(
@@ -49,6 +54,25 @@ export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
         </div>
         <div className="dash-progress-foot">
           <span>အပိုင်း {doneAll}/{totalAll} ပိုင်း ပြီးသည် — ဖတ်ပြီးကြောင်း မှတ်ခြင်းနှင့် lab အောင်မြင်ခြင်း</span>
+        </div>
+      </section>
+
+      <section className="practice-cta">
+        <div className="practice-cta-text">
+          <div className="hero-kicker">Interactive · Game Mode</div>
+          <h2>လေ့ကျင့်ခန်း အထပ် ၅၀ — Beginner မှ Expert အထိ</h2>
+          <p>
+            ဝေါဟာရ ကတ်၊ multiple choice၊ hint နှင့် lab များကို အထပ် ၅၀ ဖြင့် လေ့ကျင့်ပါ။
+            ဤစာမျက်နှာတစ်ခုတည်းတွင် XP၊ ကြယ်၊ badge နှင့် ရက်ဆက် လေ့ကျင့်မှု အားလုံး မှတ်ထားသည်။
+          </p>
+        </div>
+        <div className="practice-cta-actions">
+          <Link className="btn btn-primary" href="/practice/">
+            လေ့ကျင့်ခန်း စတင်ပါ →
+          </Link>
+          <span className="practice-cta-stat">
+            XP {practiceXp} · အောင်ပြီး {practiceDone}/{levelCount}
+          </span>
         </div>
       </section>
 

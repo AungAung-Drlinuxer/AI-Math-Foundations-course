@@ -51,6 +51,116 @@ const PLACEHOLDER_PAGE =
 const PLACEHOLDER_LAB =
   "# lab ကို ရေးသားဆဲ ဖြစ်သည်။ ပြည့်စုံလာသောအခါ ဤနေရာတွင် အလိုအလျောက် ပေါ်လာမည်။\n";
 
+// ---------------------------------------------------------------------------
+// Practice game — 50 levels (10 per course), Beginner → Expert.
+// Every level is assembled from content that already exists in the course
+// (quiz.md answers, vocabulary.md terms, README summary, lab) so the game needs
+// no extra authoring and runs fully in the browser.
+// ---------------------------------------------------------------------------
+const LEVELS_PER_COURSE = 10;
+const TIERS = ["Beginner", "Beginner", "Beginner", "Core", "Core", "Core", "Advanced", "Advanced", "Advanced", "Expert"];
+const TIER_MY = { Beginner: "အခြေခံ", Core: "အဓိက", Advanced: "အဆင့်မြင့်", Expert: "ကျွမ်းကျင်" };
+
+/** Strip markdown noise so a README excerpt can serve as a level hint. */
+function plainText(md, limit) {
+  const clean = md
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*]\s+/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean.slice(0, limit);
+}
+
+function buildLevels(courseEntry, cfg) {
+  const mods = courseEntry.modules.filter((m) => m.dir !== "00_placeholder");
+  if (mods.length === 0) return [];
+  const levels = [];
+  for (let i = 0; i < LEVELS_PER_COURSE; i += 1) {
+    const from = Math.floor((i * mods.length) / LEVELS_PER_COURSE);
+    const to = Math.floor(((i + 1) * mods.length) / LEVELS_PER_COURSE);
+    let bucket = mods.slice(from, Math.max(to, from + 1));
+    const isReview = bucket.length === 0 || (to === from && i > 0);
+    if (isReview) bucket = mods; // review levels mix the whole course
+    const tier = TIERS[i];
+    const [first] = bucket;
+
+    const quiz = [];
+    // Review levels reuse the course's later (harder) modules for content while
+    // still listing every module of the course.
+    const contentMods = isReview ? mods.slice(-3) : bucket;
+    for (const m of contentMods) {
+      for (const q of parseQuizMd(m.pages.quiz)) {
+        quiz.push({ ...q, mod: m.dir, modShort: m.short, courseId: cfg.id });
+      }
+    }
+    const vocab = [];
+    for (const m of contentMods) {
+      for (const v of parseVocabMd(m.pages.vocabulary)) {
+        vocab.push({ ...v, mod: m.dir, modShort: m.short, courseId: cfg.id });
+      }
+    }
+
+    levels.push({
+      n: 0, // numbered across all courses after assembly
+      courseId: cfg.id,
+      courseShort: cfg.short,
+      tier,
+      tierMy: TIER_MY[tier],
+      review: isReview,
+      title: `${first.short}${isReview ? " — ပြန်လည်စစ်ဆေးမှု" : bucket.length > 1 ? ` + ${bucket.length - 1} module` : ""}`,
+      modules: bucket.map((m) => ({
+        slug: m.dir, short: m.short, burmese: m.burmese, id: m.id,
+        pyodide: cfg.labKind === "pyodide" || (cfg.id === "js" && m.labRun.startsWith("python3"))
+          ? !m.forceReadonly : false,
+      })),
+      quiz: quiz.slice(0, 8),
+      vocab: vocab.slice(0, 6),
+      hint: plainText(first.pages.readme, 300),
+      lab: {
+        courseId: cfg.id, slug: first.dir, title: first.short,
+        pyodide: (cfg.labKind === "pyodide" || (cfg.id === "js" && first.labRun.startsWith("python3"))) && !first.forceReadonly,
+        code: first.lab, exerciseCount: first.exerciseCount, labFile: first.labFile,
+      },
+      quizTotal: quiz.length,
+      vocabTotal: vocab.length,
+    });
+  }
+  return levels;
+}
+
+/** Local copy of the quiz parser (the web app has its own in src/lib/quiz.ts). */
+function parseQuizMd(md) {
+  const blocks = md
+    .split(/(?=\*\*မေးခွန်း [\d၀-၉]+။\*\*)/)
+    .filter((b) => b.startsWith("**မေးခွန်း"));
+  return blocks
+    .map((b) => {
+      const stem = b
+        .slice(0, b.indexOf("\n"))
+        .replace(/^\*\*မေးခွန်း [\d၀-၉]+။\*\*\s*/, "")
+        .trim();
+      const choices = [...b.matchAll(/^- ([A-D])\. (.+)$/gm)].map((m) => m[2].trim());
+      const ansM = b.match(/\*\*အဖြေ — ([A-D])။\*\*\s*([\s\S]*)$/);
+      const answer = ansM ? "ABCD".indexOf(ansM[1]) : -1;
+      const why = ansM ? ansM[2].trim() : "";
+      if (stem && choices.length === 4 && answer >= 0) return { stem, choices, answer, why };
+      return null;
+    })
+    .filter(Boolean);
+}
+
+const VOCAB_ROW = /^\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$/gm;
+function parseVocabMd(md) {
+  return [...md.matchAll(VOCAB_ROW)].map((m) => ({
+    term: m[1].trim(), def: m[2].trim(), where: m[3].trim(),
+  }));
+}
+
 function ensureDir(dir) { fs.mkdirSync(dir, { recursive: true }); }
 function copyDir(src, dst) {
   ensureDir(dst);
@@ -222,8 +332,19 @@ for (const cfg of COURSES) {
   });
 }
 
+// Practice game ladder: 10 levels per course, numbered 1..50 in roadmap order.
+const levels = [];
+for (const entry of courses) {
+  const cfg = COURSES.find((c) => c.id === entry.id);
+  for (const lv of buildLevels(entry, cfg)) {
+    lv.n = levels.length + 1;
+    levels.push(lv);
+  }
+}
+
 const course = {
   courses,
+  levels,
   // Combined glossary for the single /glossary/ page. Each course's authored H1 is
   // replaced by a canonical `# Glossary — <courseId>` line so the client can tag
   // every term with its course without guessing from course titles.
@@ -249,3 +370,11 @@ console.log(`synced ${courses.length} courses / ${modCount} modules -> content/c
 console.log(`code files bundled: ${codeCount}`);
 console.log(`images -> public/images/<course>/`);
 for (const c of courses) console.log(`  ${c.id}: ${c.modules.length} modules, glossary ${c.glossary ? "yes" : "missing"}`);
+const byCourse = {};
+for (const lv of levels) byCourse[lv.courseId] = (byCourse[lv.courseId] ?? 0) + 1;
+console.log(`practice levels: ${levels.length} -> ${Object.entries(byCourse).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+const emptyQuiz = levels.filter((l) => l.quiz.length === 0).map((l) => l.n);
+const noVocab = levels.filter((l) => l.vocab.length === 0).map((l) => l.n);
+console.log(`levels without quiz: ${emptyQuiz.length ? emptyQuiz.join(",") : "none"}`);
+console.log(`levels without vocab: ${noVocab.length ? noVocab.join(",") : "none"}`);
+console.log(`quiz items available in levels: ${levels.reduce((a, l) => a + l.quizTotal, 0)}, vocab terms: ${levels.reduce((a, l) => a + l.vocabTotal, 0)}`);

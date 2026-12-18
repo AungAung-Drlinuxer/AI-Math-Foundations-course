@@ -45,7 +45,13 @@ cd web && npm install && npm run dev   # http://localhost:3100
 - JS Part 1 lab — JS သဘောတရားများကို Python ဖြင့် simulate (Pyodide)
 - JS Part 2 (TypeScript) နှင့် MCP lab — read-only viewer + code/ listing၊ terminal တွင် run (Node v26 native type stripping)
 - Quiz — module တိုင်းတွင် interactive MCQ 6 မေး (Part 2 TS မှလွဲ၍)
-- Glossary — `/glossary/` တွင် course လေးခုလုံး၏ term များကို course/module filter ဖြင့် ရှာနိုင်
+- Glossary — `/glossary/` တွင် course ၅ ခုလုံး၏ term ၁,၃၃၇ ကို course/module filter ဖြင့် ရှာနိုင်
+- **လေ့ကျင့်ခန်း Game Mode — `/practice/`** — အထပ် ၅၀ (course အလိုက် ၁၀ အထပ်၊ Beginner → Expert)။
+  အထပ်တိုင်းတွင် ဝေါဟာရ ကတ် ၆ ကတ်၊ MCQ အထိ ၈ မေး၊ 💡 hint နှင့် lab (Pyodide)။ XP၊ ကြယ် ★★★၊
+  badge၊ ရက်ဆက် လေ့ကျင့်မှု၊ CH/L dropdown နှင့် ◀▶ ဖြင့် အထပ်ကူးခြင်း — localStorage key `allcourses-practice-v1`
+- **Formula** — `$…$` inline နှင့် `$$…$$` display ကို KaTeX ဖြင့် render (`web/src/lib/markdown.ts`)
+- **Flowchart** — ` ```mermaid ` block ၁၈၆ ခုကို client တွင် render; တစ်ပုံ မအောင်လျှင် မူရင်း code ပြသည်
+- Maths — Python Bootcamp, Math နှင့် ML lab များကို browser ထဲတွင် run
 - Progress — localStorage key `allcourses-progress-v2` (ယခင် `amf-progress-v1` ကို auto-migrate)
 
 ## Verify

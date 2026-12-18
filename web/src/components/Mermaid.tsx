@@ -27,7 +27,20 @@ export default function Mermaid({ html }: { html: string }) {
         });
         if (cancelled) return;
         const nodes = Array.from(document.querySelectorAll<HTMLElement>(".md .mermaid"));
-        await mermaid.run({ nodes });
+        // Render one diagram at a time so a single bad diagram cannot stop the rest,
+        // and keep the source visible (with a marker) when one fails.
+        for (const node of nodes) {
+          if (node.dataset.rendered === "1") continue;
+          try {
+            await mermaid.run({ nodes: [node], suppressErrors: true });
+            node.dataset.rendered = "1";
+            if (!node.querySelector("svg")) throw new Error("no svg produced");
+          } catch (e) {
+            console.error("mermaid render failed", e);
+            node.classList.add("mermaid-error");
+            node.dataset.rendered = "error";
+          }
+        }
       } catch (e) {
         console.error("mermaid render failed", e);
       }

@@ -150,6 +150,7 @@ export default function Sidebar({ courses }: { courses: NavCourse[] }) {
         </nav>
 
         <div className="sidebar-foot">
+          <Link href="/practice/" className="foot-link foot-practice">လေ့ကျင့်ခန်း အထပ် ၅၀ · Practice</Link>
           <Link href="/glossary/" className="foot-link">ဝေါဟာရပေါင်းချုပ် · Glossary</Link>
           <Link href="/about/" className="foot-link">ကျမ်းတမ်း · About</Link>
           <button
