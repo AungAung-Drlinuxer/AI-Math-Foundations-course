@@ -25,6 +25,7 @@ export interface ModuleContent {
   exerciseCount: number;
   codeFiles: CodeFile[];
   part: string;
+  forceReadonly: boolean;
 }
 
 export interface CourseContent {

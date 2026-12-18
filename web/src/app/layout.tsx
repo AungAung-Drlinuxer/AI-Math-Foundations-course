@@ -4,9 +4,9 @@ import Sidebar from "@/components/Sidebar";
 import { navCourses } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "AI Engineering Courses — Math, ML, JS/TS, MCP",
+  title: "AI Engineering Courses — Python, Math, ML, JS/TS, MCP",
   description:
-    "AI Engineer ဖြစ်လိုသူများအတွက် မြန်မာဘာသာ သင်တန်းလေးခု — AI Math Foundations, ML Fundamentals, JavaScript + TypeScript, MCP Full Course။ ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ၊ ပုံများ၊ browser ထဲတွင် run နိုင်သော Python lab များ။",
+    "AI Engineer ဖြစ်လိုသူများအတွက် မြန်မာဘာသာ သင်တန်းငါးခု — Python Bootcamp, AI Math Foundations, ML Fundamentals, JavaScript + TypeScript, MCP Full Course။ ဇာတ်လမ်းနှင့် သမိုင်းနောက်ခံ၊ ပုံများ၊ browser ထဲတွင် run နိုင်သော Python lab များ။",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

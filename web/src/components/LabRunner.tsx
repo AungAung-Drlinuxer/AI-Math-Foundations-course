@@ -99,7 +99,14 @@ export default function LabRunner({
           setOutput(outRef.current);
         },
       });
-      await py.runPythonAsync(codeRef.current);
+      // Some labs end with `raise SystemExit(main())`; in the browser runtime a
+      // SystemExit aborts the run even when the exit code is 0, so run main()
+      // directly instead (the labs' pass line is what marks the exercises).
+      const src = codeRef.current
+        .replace(/raise\s+SystemExit\(\s*main\(\)\s*\)/g, "main()")
+        .replace(/\bsys\.exit\(\s*main\(\)\s*\)/g, "main()")
+        .replace(/\bexit\(\s*main\(\)\s*\)/g, "main()");
+      await py.runPythonAsync(src);
     } catch (err) {
       outRef.current += "\n[Error] " + (err instanceof Error ? err.message : String(err));
       setOutput(outRef.current);
@@ -107,7 +114,10 @@ export default function LabRunner({
     } finally {
       runningRef.current = false;
       setRunning(false);
-      const found = Array.from(outRef.current.matchAll(/\[OK\] exercise_(\d)/g)).map((m) => Number(m[1]));
+      const found = [
+        ...Array.from(outRef.current.matchAll(/\[OK\] exercise_(\d+)/g)),
+        ...Array.from(outRef.current.matchAll(/\[PASS\] EX_(\d+)/g)),
+      ].map((m) => Number(m[1]));
       if (found.length) markLabs(courseId, slug, found, exerciseCount);
     }
   }, [courseId, slug, pyStatus, exerciseCount]);

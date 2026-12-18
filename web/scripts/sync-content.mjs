@@ -15,6 +15,12 @@ const coursesRoot = path.join(repoRoot, "courses");
 
 // Course registry — order here is the roadmap order.
 const COURSES = [
+  {
+    id: "python", dir: "python", short: "Python Bootcamp", labKind: "pyodide", codeNote: "",
+    // These labs spawn subprocesses / need multiprocessing, which the in-browser
+    // runtime does not provide — serve them as read-only listings instead.
+    readonlyLabs: ["05_modules_packages", "15_memory_management", "16_concurrency"],
+  },
   { id: "math", dir: "math", short: "AI Math Foundations", labKind: "pyodide", codeNote: "" },
   { id: "ml", dir: "ml", short: "ML Fundamentals", labKind: "pyodide", codeNote: "" },
   { id: "js", dir: "js", short: "JavaScript + TypeScript", labKind: "mixed", codeNote: "js" },
@@ -134,7 +140,7 @@ for (const cfg of COURSES) {
       id, dir, slug: dir, title, short, burmese, pages,
       lab: "", labType: "python", labFile: "lab.py",
       labRun: `python3 modules/${dir}/lab.py`,
-      exerciseCount: 4, codeFiles: [], part: "",
+      exerciseCount: 4, codeFiles: [], part: "", forceReadonly: false,
     };
 
     const labTs = path.join(full, "lab.ts");
@@ -149,9 +155,15 @@ for (const cfg of COURSES) {
       ).size || 6;
     } else if (fs.existsSync(labPy)) {
       mod.lab = fs.readFileSync(labPy, "utf8");
-      mod.exerciseCount = new Set(
-        Array.from(mod.lab.matchAll(/\[OK\] exercise_(\d+)/g)).map((x) => x[1]),
-      ).size || 4;
+      // Two lab output conventions: `[OK] exercise_N` (math/ml/js part1) and
+      // `[PASS] EX_N -- name` (python bootcamp) — but those literals only appear in
+      // the source when the lab prints them per-exercise; exercise.md's headings are
+      // the reliable source of truth.
+      const ids = new Set([
+        ...Array.from(mod.lab.matchAll(/\[OK\] exercise_(\d+)/g)).map((x) => x[1]),
+        ...Array.from(mod.lab.matchAll(/\[PASS\] EX_(\d+)/g)).map((x) => x[1]),
+      ]);
+      mod.exerciseCount = ids.size || 4;
       if (cfg.id === "js" && JS_PART1.has(dir)) mod.labRun = `python3 modules/${dir}/lab.py`;
     } else {
       mod.lab = PLACEHOLDER_LAB;
@@ -164,8 +176,20 @@ for (const cfg of COURSES) {
     const codeDir = path.join(full, "code");
     if (fs.existsSync(codeDir)) mod.codeFiles = listCodeFiles(codeDir);
 
+    // exercise.md headings are the authoritative exercise count for every course
+    // (`## Exercise N — title`).
+    const exHeadings = new Set(
+      Array.from(pages.exercise.matchAll(/^##\s+Exercise\s+(\d+)/gm)).map((x) => Number(x[1])),
+    );
+    if (exHeadings.size > 0) mod.exerciseCount = exHeadings.size;
+
     if (cfg.id === "js") {
       mod.part = PART_LABELS.find((p) => Number(id) <= p.until)?.id ?? "part2";
+    }
+    if (cfg.readonlyLabs?.includes(dir)) {
+      mod.labType = "python";
+      mod.labRun = `python3 modules/${dir}/lab.py`;
+      mod.forceReadonly = true;
     }
     return mod;
   });
@@ -200,8 +224,20 @@ for (const cfg of COURSES) {
 
 const course = {
   courses,
-  // Combined glossary for the single /glossary/ page.
-  glossary: courses.map((c) => c.glossary).filter(Boolean).join("\n\n"),
+  // Combined glossary for the single /glossary/ page. Each course's authored H1 is
+  // replaced by a canonical `# Glossary — <courseId>` line so the client can tag
+  // every term with its course without guessing from course titles.
+  glossary: courses
+    .map((c) => {
+      if (!c.glossary) return "";
+      const lines = c.glossary.split("\n");
+      const first = lines.findIndex((l) => l.startsWith("# "));
+      if (first === -1) return `# Glossary — ${c.id}\n${c.glossary}`;
+      lines[first] = `# Glossary — ${c.id} (${c.title})`;
+      return lines.join("\n");
+    })
+    .filter(Boolean)
+    .join("\n\n"),
 };
 
 const outDir = path.join(webRoot, "content");

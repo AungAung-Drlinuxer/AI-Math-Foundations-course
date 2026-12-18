@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-COURSES = ["math", "ml", "js", "mcp"]
+COURSES = ["python", "math", "ml", "js", "mcp"]
 
 
 def main() -> int:
@@ -13,6 +13,18 @@ def main() -> int:
     for c in COURSES:
         course_dir = ROOT / "courses" / c
         print(f"\n===== {c} =====", flush=True)
+        if c == "python":
+            # This course has its own lab runner + generic build verifier.
+            r = subprocess.run([sys.executable, "run_all_labs.py"], cwd=course_dir)
+            if r.returncode != 0:
+                failed.append(c)
+                continue
+            r = subprocess.run(
+                [sys.executable, "scripts/verify_course_build.py", "--repo", "."], cwd=course_dir
+            )
+            if r.returncode != 0:
+                failed.append(c)
+            continue
         r = subprocess.run([sys.executable, "verify_course.py"], cwd=course_dir)
         if r.returncode != 0:
             failed.append(c)

@@ -18,6 +18,7 @@ export default function AboutPage() {
             တစ်နေရာတည်းတွင် ပေါင်းစည်းထားသည်။ သင်ယူမည့် အစီအစဉ် (roadmap) —
           </p>
           <ol>
+            <li><strong>Python Bootcamp</strong> — Python အခြေခံ (syntax, data structures, functions, classes, exceptions) မှ data analysis, SQLite, logging, Flask, Streamlit, memory management နှင့် concurrency အထိ</li>
             <li><strong>AI Math Foundations</strong> — AI/ML အတွက် သင်္ချာအခြေခံ (linear algebra, calculus, probability, information theory, optimization, Fourier)</li>
             <li><strong>ML Fundamentals</strong> — classical ML algorithms များကို သုညမှ ရေးသား၍ evaluation နှင့် production discipline အထိ</li>
             <li><strong>JavaScript + TypeScript Foundations</strong> — Part 1 JavaScript, Part 2 TypeScript — MCP development အတွက် အခြေခံ</li>
@@ -34,10 +35,11 @@ export default function AboutPage() {
           </ul>
           <h2>Lab များ</h2>
           <p>
-            Math နှင့် ML lab များသည် Python standard library သာ သုံးထားပြီး browser ထဲတွင် Pyodide
-            (Python in WebAssembly) ဖြင့် တိုက်ရိုက် run နိုင်သည်။ JS Part 1 lab များသည် JS သဘောတရားများကို
-            Python ဖြင့် simulate လုပ်ထားသည်။ JS Part 2 (TypeScript) နှင့် MCP lab များကို ဖတ်ရှုကူးယူ၍
-            terminal တွင် run နိုင်သည် (Node v26 native type stripping)။
+            Python Bootcamp, Math နှင့် ML lab များသည် Python standard library သာ သုံးထားပြီး browser ထဲတွင်
+            Pyodide (Python in WebAssembly) ဖြင့် တိုက်ရိုက် run နိုင်သည် (Python Bootcamp modules 05၊ 15၊ 16
+            lab များသည် subprocess/multiprocessing လိုအပ်သဖြင့် ဖတ်ရှုကူးယူနိုင်ရုံသာ)။ JS Part 1 lab များသည်
+            JS သဘောတရားများကို Python ဖြင့် simulate လုပ်ထားသည်။ JS Part 2 (TypeScript) နှင့် MCP lab များကို
+            ဖတ်ရှုကူးယူ၍ terminal တွင် run နိုင်သည် (Node v26 native type stripping)။
           </p>
           <h2>ရင်းမြစ်များ</h2>
           <ul>

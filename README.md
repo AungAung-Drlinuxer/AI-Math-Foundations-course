@@ -7,12 +7,13 @@ web app တစ်ခုတည်း၊ Kubernetes deployment တစ်ခုတ�
 
 | အစီအစဉ် | Course | Modules | Exercises | Labs | Folder |
 |---|---|---|---|---|---|
-| 1 | AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့ | 9 | 36 | 9 | [`courses/math`](courses/math/README.md) |
-| 2 | ML Fundamentals: From Scratch to Production — ML အခြေခံ — သုညမှ Production အထိ | 21 | 84 | 21 | [`courses/ml`](courses/ml/README.md) |
-| 3 | JavaScript + TypeScript Foundations: From Zero to MCP-Ready (Part 1 JS, Part 2 TS) | 21 | 114 | 21 | [`courses/js`](courses/js/README.md) |
-| 4 | MCP Full Course: Build AI Apps with TypeScript — MCP အပြည့်အစုံ သင်တန်း | 9 | 36 | 9 | [`courses/mcp`](courses/mcp/README.md) |
+| 1 | Python Bootcamp — အခြေခံမှ Concurrency အထိ | 16 | 96 | 16 | [`courses/python`](courses/python/README.md) |
+| 2 | AI Math Foundations — ကိန်းများမှ ဉာဏ်ရည်တုသို့ | 9 | 36 | 9 | [`courses/math`](courses/math/README.md) |
+| 3 | ML Fundamentals: From Scratch to Production — ML အခြေခံ — သုညမှ Production အထိ | 21 | 84 | 21 | [`courses/ml`](courses/ml/README.md) |
+| 4 | JavaScript + TypeScript Foundations: From Zero to MCP-Ready (Part 1 JS, Part 2 TS) | 21 | 114 | 21 | [`courses/js`](courses/js/README.md) |
+| 5 | MCP Full Course: Build AI Apps with TypeScript — MCP အပြည့်အစုံ သင်တန်း | 9 | 36 | 9 | [`courses/mcp`](courses/mcp/README.md) |
 
-စုစုပေါင်း — **module 60 ခု၊ exercise 270 ခု၊ lab 60 ခု**။
+စုစုပေါင်း — **module 76 ခု၊ exercise 366 ခု၊ lab 76 ခု**။
 Course ခေါင်းစဉ်များ၏ single source of truth သည် `courses/<course>/COURSE_TITLE.md` ဖြစ်သည်။
 
 ## ဖိုင်တည်ဆောက်ပုံ
@@ -38,8 +39,9 @@ AI-Math-Foundations-course/
 cd web && npm install && npm run dev   # http://localhost:3100
 ```
 
-- URL scheme — `/math/01_space_and_matrices/`, `/ml/01_what_is_ml/explanation/`, `/js/06_why_typescript/lab/`, `/mcp/03_first_mcp_server/`
-- Math နှင့် ML lab များ — browser ထဲတွင် Pyodide (Python in WebAssembly) ဖြင့် တိုက်ရိုက် run
+- URL scheme — `/python/01_python_basics/`, `/math/01_space_and_matrices/`, `/ml/01_what_is_ml/explanation/`, `/js/06_why_typescript/lab/`, `/mcp/03_first_mcp_server/`
+- Python Bootcamp, Math နှင့် ML lab များ — browser ထဲတွင် Pyodide (Python in WebAssembly) ဖြင့် တိုက်ရိုက် run
+  (Python Bootcamp modules 05/15/16 lab များသည် subprocess/multiprocessing လိုအပ်သဖြင့် read-only listing)
 - JS Part 1 lab — JS သဘောတရားများကို Python ဖြင့် simulate (Pyodide)
 - JS Part 2 (TypeScript) နှင့် MCP lab — read-only viewer + code/ listing၊ terminal တွင် run (Node v26 native type stripping)
 - Quiz — module တိုင်းတွင် interactive MCQ 6 မေး (Part 2 TS မှလွဲ၍)

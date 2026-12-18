@@ -14,7 +14,8 @@ export default async function LabPage({
   const c = getCourse(course);
   const mod = getModule(course, module);
   if (!c || !mod) notFound();
-  const interactive = c.labKind === "pyodide" || (c.labKind === "mixed" && mod.labType === "python");
+  const interactive = !mod.forceReadonly &&
+    (c.labKind === "pyodide" || (c.labKind === "mixed" && mod.labType === "python"));
   return (
     <>
       <div className="lab-intro">

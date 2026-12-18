@@ -14,14 +14,29 @@ interface Term {
 }
 
 const COURSE_LABELS: Record<string, string> = {
+  python: "Python",
   math: "AI Math",
   ml: "ML Fundamentals",
   js: "JS + TS",
   mcp: "MCP",
 };
 
-// Combined glossary: course sections separated by "# Glossary — <title>" H1s,
-// module sections "## [NN — ]Module NN — title".
+// Combined glossary: course sections carry `# Glossary — <courseId> (<title>)`
+// headers emitted by the sync script, so the course tag is exact; title
+// heuristics stay as a fallback for a hand-joined glossary. Module sections are
+// `## [NN — ]Module NN — title`.
+const KNOWN_COURSES = ["python", "math", "ml", "js", "mcp"];
+
+function courseFromHeading(title: string): string {
+  const idMatch = title.match(/^(python|math|ml|js|mcp)\b/);
+  if (idMatch && KNOWN_COURSES.includes(idMatch[1])) return idMatch[1];
+  if (title.includes("Python")) return "python";
+  if (title.includes("ML Fundamentals")) return "ml";
+  if (title.includes("JavaScript") || title.includes("TypeScript")) return "js";
+  if (title.includes("MCP")) return "mcp";
+  return "math";
+}
+
 function parseGlossary(md: string): Term[] {
   const out: Term[] = [];
   let course = "";
@@ -30,11 +45,7 @@ function parseGlossary(md: string): Term[] {
   for (const line of md.split("\n")) {
     const h1 = line.match(/^#\s+Glossary\s+—\s+(.+)$/);
     if (h1) {
-      const t = h1[1];
-      course = t.includes("ML Fundamentals") ? "ml"
-        : t.includes("MCP") ? "mcp"
-        : t.includes("JavaScript") || t.includes("JS") ? "js"
-        : "math";
+      course = courseFromHeading(h1[1]);
       continue;
     }
     const h2 = line.match(/^##\s+(?:(\d{2})\s+—\s+)?Module\s+(\d+)\s+—\s+(.+)$/);

@@ -1,0 +1,8 @@
+# Optional: only needed to run the library examples shown in the explanations.
+# The labs themselves use the standard library only.
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13
+flask>=3.0
+streamlit>=1.40

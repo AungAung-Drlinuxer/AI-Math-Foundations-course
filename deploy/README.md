@@ -10,7 +10,7 @@ Static Next.js export (course လေးခုလုံး) served by nginx (`web
 | TLS | secret `drlinuxer-tls` (wildcard `*.drlinuxer.com`, copied from namespace `videograb`) |
 | Chart | `deploy/helm/aimath-foundations` |
 
-Current deployed tag: **1.1.0** (Helm revision 11) — multi-course app: `/math/`, `/ml/`, `/js/`, `/mcp/`။
+Current deployed tag: **1.2.1** (Helm revision 13) — multi-course app: `/python/`, `/math/`, `/ml/`, `/js/`, `/mcp/`။
 ယခင် single-course releases `js` (ns `js`) နှင့် `mcp` (ns `mcp`) တို့သည် ဤ app တွင် ပေါင်းစည်းပြီးဖြစ်၍
 retire/redirect ဆုံးဖြတ်ချက် လိုအပ်သည် (public DNS မရှိသေးသဖြင့် ယခုအထိ cluster အတွင်းသာ live)။
 
