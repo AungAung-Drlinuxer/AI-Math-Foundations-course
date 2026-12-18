@@ -11,14 +11,14 @@
 
 Vector နှင့် matrix ကို ဂဏန်းဇယားအဖြစ် မဟုတ်ဘဲ **Vector Space ကို ရွှေ့သည့် စက်** အဖြစ် နားလည်စေရန် ဖြစ်သည်။
 Matrix မြှောက်ခြင်းသည် ဘာကြောင့် row-by-column ဖြစ်သည်ကို နားလည်ပြီး၊ 2D rotation ကဲ့သို့သော transformation များကို
-ကိုယ်တိုင် ရေးစေသည်။ နောက်ဆုံးတွင် `Ax = b` System of Linear Equations ကို Gaussian elimination with partial pivoting ဖြင့်
+ကိုယ်တိုင် ရေးစေသည်။ နောက်ဆုံးတွင် $Ax = b$ System of Linear Equations ကို Gaussian elimination with partial pivoting ဖြင့်
 ဖြေရှင်းနိုင်ရမည်။ ထို့အပြင် ထို သင်္ချာသဘောတရားများသည် Neural Network၊ Deep Learning နှင့် Transformer တွင်
 မည်သို့ အသုံးဝင်သည်ကို ချိတ်ဆက်နားလည်စေရန် ဖြစ်သည်။
 
 ## လိုအပ်ချက် (Prerequisites)
 
-- Module 00 — `Σ`, vector ကို list အဖြစ်ရေးခြင်း၊ Python function နှင့် list comprehension
-- ရိုးရှင်းသော equation ဖြေရှင်းခြင်း (ဥပမာ `2x + 1 = 7`)
+- Module 00 — $\sum$, vector ကို list အဖြစ်ရေးခြင်း၊ Python function နှင့် list comprehension
+- ရိုးရှင်းသော equation ဖြေရှင်းခြင်း (ဥပမာ $2x + 1 = 7$)
 
 ## သင်ခန်းစာ ဖတ်ပုံ (8 parts)
 
@@ -29,7 +29,7 @@ Matrix မြှောက်ခြင်းသည် ဘာကြောင့်
 3. **Visual Explanation** — plate ပုံများ၊ Mermaid figure များ (`### Visual Explanation`)
 4. **Mathematical Foundation** — vector၊ dot product၊ projection၊ determinant၊ Gaussian elimination (`### Mathematical Foundation`)
 5. **Step-by-Step Examples** — ဥပမာ ၅ ခုကို အဆင့်ဆင့် တွက်ချက်ခြင်း (`### Step-by-Step Examples`)
-6. **AI Connection** — `y = Wx + b`၊ embedding၊ attention (`## AI နှင့် ဆက်စပ်မှု (AI Connection)`)
+6. **AI Connection** — $y = Wx + b$၊ embedding၊ attention (`## AI နှင့် ဆက်စပ်မှု (AI Connection)`)
 7. **Python Implementation** — run နိုင်သော code နှင့် ရလဒ် (`## လက်တွေ့ဥပမာ — Python Implementation`)
 8. **Knowledge Check** — မေးခွန်း ၄ ခု (`## မိမိကိုယ်ကို စစ်ဆေးခြင်း — Knowledge Check`)
 
@@ -43,9 +43,9 @@ Matrix မြှောက်ခြင်းသည် ဘာကြောင့်
 | 2 | Projection နှင့် residual | vector တစ်ခုကို အခြား vector ပေါ်သို့ ထောင့်မှန်အရိပ်ချခြင်း၊ residual နှင့် ထောင့်မှန်ကျမှု |
 | 3 | Matrix နှင့် operations | element-wise၊ matrix multiply row × column၊ transpose၊ identity |
 | 4 | Matrix as a transformation | column များသည် basis vector များ ရောက်သည့်နေရာ၊ determinant နှင့် ဧရိယာ၊ singular matrix |
-| 5 | Composition နှင့် neural layer | `y = Wx + b`၊ layer နှစ်ခု ဆက်ခြင်း |
-| 6 | System of Linear Equations | `Ax = b`၊ Gaussian elimination with partial pivoting |
-| 7 | AI Connection | neuron၊ embedding similarity၊ Transformer attention `Q Kᵀ V` |
+| 5 | Composition နှင့် neural layer | $y = Wx + b$၊ layer နှစ်ခု ဆက်ခြင်း |
+| 6 | System of Linear Equations | $Ax = b$၊ Gaussian elimination with partial pivoting |
+| 7 | AI Connection | neuron၊ embedding similarity၊ Transformer attention $Q K^{T} V$ |
 | 8 | Python Implementation | norm၊ linear layer၊ Gaussian elimination ကို run ခြင်း |
 
 ## Exercise ၄ ခု

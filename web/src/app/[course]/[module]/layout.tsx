@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import ModuleTabs from "@/components/ModuleTabs";
+import TldrBox from "@/components/TldrBox";
 import { PAGE_LABELS, TAB_ORDER, courses, getModule, moduleHref } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -34,6 +35,7 @@ export default async function ModuleLayout({
         </h1>
       </header>
       <ModuleTabs base={base} tabs={tabs} />
+      {mod.tldr ? <TldrBox md={mod.tldr} courseId={course} slug={mod.slug} /> : null}
       {children}
     </div>
   );

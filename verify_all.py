@@ -28,6 +28,11 @@ def main() -> int:
         r = subprocess.run([sys.executable, "verify_course.py"], cwd=course_dir)
         if r.returncode != 0:
             failed.append(c)
+    # Math has an extra verifier for the interactivity layer (TLDR / drills / SYMBOLS).
+    print("\n===== math interactivity =====", flush=True)
+    r = subprocess.run([sys.executable, "scripts/verify_interactive_layer.py"], cwd=ROOT)
+    if r.returncode != 0:
+        failed.append("math-interactive")
     # JS Part 2 has an extra verifier.
     print("\n===== js part2 =====", flush=True)
     r = subprocess.run([sys.executable, "scripts/verify_part2.py"], cwd=ROOT / "courses" / "js")

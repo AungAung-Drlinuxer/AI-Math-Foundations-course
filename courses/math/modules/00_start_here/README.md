@@ -9,7 +9,7 @@
 
 ## ရည်ရွယ်ချက်
 
-Machine learning စာရွက်စာတမ်းများတွင် မြင်ရသည့် `Σ`, `log`, `∂`, `∈`, `ℝⁿ`, `f(x)` စသည့် သင်္ကေတများကို
+Machine learning စာရွက်စာတမ်းများတွင် မြင်ရသည့် $\sum$, `log`, $\partial$, $\in$, $\mathbb{R}^{n}$, `f(x)` စသည့် သင်္ကေတများကို
 တစ်ခုချင်း ဖတ်တတ်စေရန် ဖြစ်သည်။ ထို့အပြင် lab များတွင် သုံးမည့် Python အခြေခံ (function၊ list၊
 list comprehension၊ `assert`) ကို လေ့ကျင့်စေသည်။ နောက်ဆုံးတွင် ထို သင်္ကေတများသည် Neural Network ၏
 loss နှင့် gradient တွင် မည်သို့ ပေါ်လာသည်ကို ချိတ်ဆက်နားလည်စေရန် ဖြစ်သည်။ ဤ module သည် သင်္ချာ
@@ -28,7 +28,7 @@ loss နှင့် gradient တွင် မည်သို့ ပေါ်လ
 1. **Introduction** — ဇာတ်လမ်းနှင့် ရည်ရွယ်ချက် (`## ဇာတ်လမ်းအစ`, `## သမိုင်းနောက်ခံ`)
 2. **Intuitive Explanation** — နေ့စဉ်ဘဝ ဥပမာဖြင့် သင်္ကေတများကို နားလည်ခြင်း (`### Intuitive Explanation`)
 3. **Visual Explanation** — plate ပုံနှင့် Mermaid figure များ (`### Visual Explanation`)
-4. **Mathematical Foundation** — variable၊ function၊ `Σ`၊ `log`၊ set၊ vector၊ matrix (`### Mathematical Foundation`)
+4. **Mathematical Foundation** — variable၊ function၊ $\sum$၊ `log`၊ set၊ vector၊ matrix (`### Mathematical Foundation`)
 5. **Step-by-Step Examples** — ဥပမာ ၄ ခုကို အဆင့်ဆင့် တွက်ချက်ခြင်း (`### Step-by-Step Examples`)
 6. **AI Connection** — loss၊ gradient နှင့် training loop (`## AI နှင့် ဆက်စပ်မှု (AI Connection)`)
 7. **Python Implementation** — run နိုင်သော code နှင့် ရလဒ် (`## လက်တွေ့ဥပမာ — Python Implementation`)
@@ -38,22 +38,22 @@ loss နှင့် gradient တွင် မည်သို့ ပေါ်လ
 
 | အစဉ် | အကြောင်းအရာ | အကျဉ်းချုပ် |
 |---|---|---|
-| 1 | Variable နှင့် function | `f(x) = 2x + 1` — input၊ output၊ function table |
+| 1 | Variable နှင့် function | $f(x) = 2x + 1$ — input၊ output၊ function table |
 | 2 | Graph နှင့် slope | slope = x တစ်ယူနစ် တိုးလျှင် y မည်မျှ တိုးသည် |
-| 3 | `Σ` notation | index၊ limit၊ `Σ_{i=1}^{n} x_i` ကို လက်တွေ့တွက်ချက်ခြင်း |
+| 3 | $\sum$ notation | index၊ limit၊ $\sum_{i=1}^{n} x_i$ ကို လက်တွေ့တွက်ချက်ခြင်း |
 | 4 | `log` နှင့် `exp` | base 2 နှင့် base e၊ ထုတ်ကုန်ကို ပေါင်းခြင်းသို့ ပြောင်းခြင်း |
-| 5 | Set၊ vector၊ matrix | `∈`, `∪`, `∩`, list နှင့် list of lists |
-| 6 | Formula ကို စာဖြင့်ဖတ်ခြင်း | `L = −Σ y log ŷ` ကို စကားလုံးဖြင့် ဖတ်ခြင်း |
+| 5 | Set၊ vector၊ matrix | $\in$, $\cup$, $\cap$, list နှင့် list of lists |
+| 6 | Formula ကို စာဖြင့်ဖတ်ခြင်း | $L = -\sum y \log \hat{y}$ ကို စကားလုံးဖြင့် ဖတ်ခြင်း |
 | 7 | Python အခြေခံ | `def`, `for`, list comprehension, `assert` |
-| 8 | AI Connection | `z = Wx + b`၊ `ŷ = softmax(z)`၊ `L`၊ gradient နှင့် training loop |
+| 8 | AI Connection | $z = Wx + b$၊ $\hat{y} = \operatorname{softmax}(z)$၊ `L`၊ gradient နှင့် training loop |
 
 ## Exercise ၄ ခု
 
 | # | Exercise | တစ်လိုင်း ရည်ရွယ်ချက် |
 |---|---|---|
-| 1 | `sigma_sum` | `Σ_{i=1}^{n} i` ကို loop ဖြင့်တွက်၍ `n(n+1)/2` နှင့် တိုက်စစ်ခြင်း |
+| 1 | `sigma_sum` | $\sum_{i=1}^{n} i$ ကို loop ဖြင့်တွက်၍ $n(n+1)/2$ နှင့် တိုက်စစ်ခြင်း |
 | 2 | `function_and_graph` | function table မှ slope နှင့် y-intercept ကို ရှာခြင်း |
-| 3 | `log_and_exp` | `log₂ 8 = 3`၊ `log(ab) = log a + log b`၊ `exp(log x) = x` စစ်ခြင်း |
+| 3 | `log_and_exp` | $\log_{2} 8 = 3$၊ $\log(ab) = \log a + \log b$၊ $\exp(\log x) = x$ စစ်ခြင်း |
 | 4 | `python_lists` | list comprehension ကို `for` loop နှင့် နှိုင်းယှဉ်ခြင်း |
 
 Exercise ဖော်ပြချက် အပြည့်အစုံသည် `explanation.md`၊ `exercise.md`၊ `solution.md` တို့တွင် ရှိသည်။

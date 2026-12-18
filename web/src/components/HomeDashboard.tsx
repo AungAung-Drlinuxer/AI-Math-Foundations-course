@@ -76,6 +76,26 @@ export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
         </div>
       </section>
 
+      <section className="practice-cta math-cta">
+        <div className="practice-cta-text">
+          <div className="hero-kicker">Math · Interactive နှင့် သင်္ကေတ ဖတ်နည်း</div>
+          <h2>သင်္ချာကို လက်ဖြင့် စမ်းပါ — သင်္ကေတတိုင်းကို အသံထွက်ဖြင့် ဖတ်ပါ</h2>
+          <p>
+            Slider ဖြင့် စမ်းနိုင်သည့် interactive demo ၉ ခု (vector, matrix transformation, derivative,
+            gradient descent, Bayes, softmax, PCA, floating point, Fourier) နှင့် သင်္ကေတတိုင်း၏
+            English/မြန်မာ အသံထွက်၊ ဖတ်ပုံ ဥပမာ — 🔊 နှိပ်လျှင် အသံ နားထောင်နိုင်သည်။
+          </p>
+        </div>
+        <div className="practice-cta-actions">
+          <Link className="btn btn-primary" href="/interactive/">
+            Interactive demo ကြည့်ပါ →
+          </Link>
+          <Link className="btn" href="/symbols/">
+            သင်္ကေတ ဖတ်နည်း 🔊
+          </Link>
+        </div>
+      </section>
+
       <h2 className="dash-section-title" id="lessons">
         သင်ခန်းစာ စာရင်း — course အားလုံး
         <span>course တစ်ခုချင်း၏ module များကို အောက်တွင် တိုက်ရိုက် ကြည့်ပါ</span>

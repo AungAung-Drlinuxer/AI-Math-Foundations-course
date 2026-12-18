@@ -5,7 +5,7 @@
 
 ![softmax overflow](../../images/ch06_softmax_overflow.svg)
 
-*Figure — `exp(z)` သည် ကြီးမားသော logits များတွင် ဘယ်လိုပြိုလဲသွားပြီး max-subtraction က ဘယ်လိုကယ်သည်ကို ပြသည့် plate။*
+*Figure — $\exp(z)$ သည် ကြီးမားသော logits များတွင် ဘယ်လိုပြိုလဲသွားပြီး max-subtraction က ဘယ်လိုကယ်သည်ကို ပြသည့် plate။*
 
 ## ရည်ရွယ်ချက်
 
@@ -37,7 +37,7 @@ Tensor ၏ rank၊ shape၊ axis နှင့် dtype ကို ဖတ်တတ
 | # | Exercise | တစ်လိုင်း ရည်ရွယ်ချက် |
 |---|---|---|
 | 1 | `shape_rules` | broadcast `(2,3) + (3,) → (2,3)` နှင့် matmul `(2,3) × (3,4) → (2,4)` စစ်ခြင်း |
-| 2 | `stable_softmax` | `softmax([1000, 999, 998])` → `[0.6652, 0.2447, 0.0900]` စစ်ခြင်း |
+| 2 | `stable_softmax` | $\operatorname{softmax}([1000, 999, 998])$ → `[0.6652, 0.2447, 0.0900]` စစ်ခြင်း |
 | 3 | `logsumexp_identity` | `logsumexp([1000,999,998]) == 1000 + log(1 + e⁻¹ + e⁻²)` စစ်ခြင်း |
 | 4 | `kahan_sum` | `0.1` ကို ၁,၀၀၀,၀၀၀ ကြိမ်ပေါင်း၍ naive နှင့် Kahan ကို နှိုင်းယှဉ်ခြင်း |
 

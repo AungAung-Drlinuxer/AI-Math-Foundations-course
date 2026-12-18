@@ -25,23 +25,23 @@ Convex set/function နှင့် Jensen's inequality ကို စစ်ဆ�
 
 | အစဉ် | အကြောင်းအရာ | အကျဉ်းချုပ် |
 |---|---|---|
-| 1 | Norms နှင့် distances | `L1`, `L2`, `L∞`၊ Euclidean၊ Manhattan |
+| 1 | Norms နှင့် distances | $L_1$, $L_2$, $L_\infty$၊ Euclidean၊ Manhattan |
 | 2 | Cosine similarity | scale-invariant angle measurement |
 | 3 | အခြား metric များ | Mahalanobis၊ Jaccard၊ Levenshtein |
 | 4 | Descriptive statistics | mean၊ median၊ variance (pop vs sample)၊ sd၊ z-score |
 | 5 | Correlation | Pearson (linear)၊ Spearman (monotone) |
-| 6 | Convexity | convex set/function၊ `f'' ≥ 0`၊ Hessian PSD |
-| 7 | Jensen's inequality | `f(E[X]) ≤ E[f(X)]` |
+| 6 | Convexity | convex set/function၊ $f'' \ge 0$၊ Hessian PSD |
+| 7 | Jensen's inequality | $f(E[X]) \le E[f(X)]$ |
 | 8 | Optimization | local vs global minima၊ convexity အရေးကြီးရခြင်း |
 
 ## Exercise ၄ ခု
 
 | # | Exercise | တစ်လိုင်း ရည်ရွယ်ချက် |
 |---|---|---|
-| 1 | `distance_metrics` | `x=(1,2)`, `y=(4,6)` → L1=7၊ L2=5၊ cosine=0.99228 စစ်ခြင်း |
-| 2 | `correlation_pearson_spearman` | `y = 2x+1` → Pearson 1.0၊ `y = x³` → Spearman 1.0 (Pearson 0.943) စစ်ခြင်း |
+| 1 | `distance_metrics` | $x=(1,2)$, $y=(4,6)$ → L1=7၊ L2=5၊ cosine=0.99228 စစ်ခြင်း |
+| 2 | `correlation_pearson_spearman` | $y = 2x+1$ → Pearson 1.0၊ $y = x^3$ → Spearman 1.0 (Pearson 0.943) စစ်ခြင်း |
 | 3 | `spread_and_zscore` | mean 5၊ pop var 4၊ sample var 4.5714၊ z-scores sum 0 စစ်ခြင်း |
-| 4 | `convexity_and_jensen` | `x²` convex၊ `x³` မဟုတ်၊ Jensen midpoint စစ်ခြင်း |
+| 4 | `convexity_and_jensen` | $x^2$ convex၊ $x^3$ မဟုတ်၊ Jensen midpoint စစ်ခြင်း |
 
 ## ဖိုင်စာရင်း
 

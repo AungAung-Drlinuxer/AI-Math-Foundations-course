@@ -26,6 +26,8 @@ export interface ModuleContent {
   codeFiles: CodeFile[];
   part: string;
   forceReadonly: boolean;
+  tldr?: string;
+  drills?: { name: string; code: string }[];
 }
 
 export interface CourseContent {
@@ -37,6 +39,7 @@ export interface CourseContent {
   labKind: LabKind;
   modules: ModuleContent[];
   glossary: string;
+  symbols?: string;
 }
 
 export interface PracticeLevel {

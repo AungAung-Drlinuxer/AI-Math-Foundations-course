@@ -20,21 +20,21 @@ Exercise တိုင်းကို ကိုယ်တိုင်ရေးပ�
 
 **အဆင့်များ**
 1. `naive_softmax` ကို `[1000, 999, 998]` တွင် ခေါ်၍ `OverflowError` ဖြစ်ကြောင်း စစ်ပါ။
-2. `stable_softmax` — `m = max(z)`, `e = exp(z − m)`, `p = e / sum(e)`။
+2. `stable_softmax` — $m = \max(z)$, $e = \exp(z - m)$, $p = e / \operatorname{sum}(e)$။
 3. `sum(p) == 1` (tol `1e-12`) စစ်ပါ။
-4. `p ≈ [0.6652, 0.2447, 0.0900]` (tol `1e-3`) စစ်ပါ။
+4. $p \approx [0.6652, 0.2447, 0.0900]$ (tol `1e-3`) စစ်ပါ။
 
 **အောင်မြင်မှု စစ်နည်း** — output တွင် `stable softmax([1000, 999, 998]) = [0.665241, 0.244728, 0.090031]` ပါသည်။
 
 ## Exercise 3 — logsumexp_identity
 
-**လိုအပ်ချက်** — `log Σ exp(z) = m + log Σ exp(z − m)` ကို စစ်ပါ။
+**လိုအပ်ချက်** — $\log \sum \exp(z) = m + \log \sum \exp(z - m)$ ကို စစ်ပါ။
 
 **အဆင့်များ**
-1. `logsumexp(z)` ကို ရေးပါ။
-2. `logsumexp([1000, 999, 998])` သည် `1000 + log(1 + e⁻¹ + e⁻²) = 1000.407606` နှင့်
+1. $\operatorname{logsumexp}(z)$ ကို ရေးပါ။
+2. $\operatorname{logsumexp}([1000, 999, 998])$ သည် $1000 + \log(1 + e^{-1} + e^{-2}) = 1000.407606$ နှင့်
    tol `1e-9` အတွင်း တူကြောင်း စစ်ပါ။
-3. `log_softmax = z − logsumexp(z)` ကို တွက်၍ `exp` ယူလျှင် sum 1 ဖြစ်ကြောင်း စစ်ပါ။
+3. $\operatorname{log\_softmax} = z - \operatorname{logsumexp}(z)$ ကို တွက်၍ `exp` ယူလျှင် sum 1 ဖြစ်ကြောင်း စစ်ပါ။
 4. Naive `log(sum(exp(z)))` သည် `OverflowError` ဖြစ်ကြောင်း စစ်ပါ။
 
 **အောင်မြင်မှု စစ်နည်း** — output တွင် `logsumexp([1000, 999, 998]) = 1000.407606` ပါသည်။

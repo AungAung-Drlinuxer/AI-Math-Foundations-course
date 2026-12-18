@@ -11,7 +11,7 @@ Exercise တိုင်း အောင်မြင်လျှင် `[OK] exe
 
 ## Exercise 1 — sigma_sum
 
-**လိုအပ်ချက်** — `Σ_{i=1}^{n} i` ကို `for` loop ဖြင့် တွက်ပြီး formula `n(n + 1) // 2` နှင့် တိုက်စစ်ပါ။
+**လိုအပ်ချက်** — $\sum_{i=1}^{n} i$ ကို `for` loop ဖြင့် တွက်ပြီး formula `n(n + 1) // 2` နှင့် တိုက်စစ်ပါ။
 
 **အဆင့်များ**
 1. `sigma(n)` function တစ်ခု ရေးပါ။ `total = 0` မှ စ၍ `for i in range(1, n + 1): total += i` ဖြင့် ပေါင်းပါ။
@@ -24,7 +24,7 @@ Exercise တိုင်း အောင်မြင်လျှင် `[OK] exe
 
 ## Exercise 2 — function_and_graph
 
-**လိုအပ်ချက်** — `f(x) = 2x + 1` အတွက် function table တစ်ခု ထုတ်ပြီး slope နှင့် y-intercept ကို ရှာပါ။
+**လိုအပ်ချက်** — $f(x) = 2x + 1$ အတွက် function table တစ်ခု ထုတ်ပြီး slope နှင့် y-intercept ကို ရှာပါ။
 
 **အဆင့်များ**
 1. `f(x)` function ကို သတ်မှတ်ပါ။
@@ -32,7 +32,7 @@ Exercise တိုင်း အောင်မြင်လျှင် `[OK] exe
 3. `slope = (f(3) − f(1)) / (3 − 1)` ကို တွက်ပါ။ `intercept = f(0)` ကို ယူပါ။
 4. slope = 2.0 နှင့် intercept = 1 ဖြစ်ကြောင်း စစ်ပါ။
 
-**အရိပ်အမြွက်** — `f(x) = mx + c` တွင် `m` သည် slope၊ `c` သည် y-intercept ဖြစ်သည်။ `f(0)` သည် y-intercept ကို တိုက်ရိုက် ပေးသည်။
+**အရိပ်အမြွက်** — $f(x) = mx + c$ တွင် `m` သည် slope၊ `c` သည် y-intercept ဖြစ်သည်။ $f(0)$ သည် y-intercept ကို တိုက်ရိုက် ပေးသည်။
 
 **အောင်မြင်မှု စစ်နည်း** — table သည် `[(0, 1), (1, 3), (2, 5), (3, 7)]` ဖြစ်ပြီး `slope == 2.0`, `intercept == 1` ဖြစ်သည်။
 

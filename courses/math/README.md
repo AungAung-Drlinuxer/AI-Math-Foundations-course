@@ -53,6 +53,17 @@ cd web && npm install && npm run dev   # http://localhost:3100
 
 အသေးစိတ်ကို [`web/README.md`](web/README.md) တွင် ကြည့်ပါ။ Kubernetes deployment အတွက် Helm chart နှင့် ညွှန်ကြားချက်များကို [`deploy/README.md`](deploy/README.md) တွင် ကြည့်ပါ။
 
+### လေ့လာရေး အလွှာ ၃ ခု (interactivity layer)
+
+| တည်နေရာ | ဖိုင် | လုပ်ဆောင်ချက် |
+|---|---|---|
+| `/interactive/` | `web/src/components/MathInteractive.tsx` | slider ဖြင့် စမ်းနိုင်သည့် demo ၉ ခု — vector/dot product၊ matrix transformation၊ derivative၊ gradient descent၊ Bayes update၊ softmax + temperature + entropy၊ PCA projection၊ floating point error၊ Fourier |
+| `/symbols/` | `SYMBOLS.md` + `web/src/components/SymbolReader.tsx` | သင်္ကေတ ၁၇၂ ခု၏ English ဖတ်ပုံ၊ မြန်မာ အသံထွက်၊ ဥပမာ ဖတ်ပုံ; 🔊 browser အသံထွက် နှင့် drill ၁၀ မေး |
+| module page တိုင်း | `modules/*/TLDR.md` | ၃၀ စက္ကန့် အနှစ်ချုပ်၊ အဓိက formula၊ သော့ချက် ၃ ချက်၊ သင်္ကေတ ဖတ်ပုံ၊ မေးခွန်း ၃ ခု (အထက်တွင် ဖွင့်/ပိတ် နိုင်သည့် အကွက်) |
+| `/math/<module>/lab/` | `drills/<module>/*.py` | drill ၃ ခုစီ (စုစုပေါင်း ၂၇) — တစ်ခုချင်း Run နှိပ်၍ browser ထဲတွင် ချက်ချင်း run |
+
+စစ်ဆေးခြင်း — `python3 scripts/verify_interactive_layer.py` (TLDR ၉၊ drill ၂၇၊ SYMBOLS row ≥ 90)။
+
 ## ဖိုင်တည်ဆောက်ပုံ
 
 ```
@@ -75,8 +86,10 @@ AI-Math-Foundations-course/
     │   ├── solution.md       # အဖြေ ၄ ခု (တကယ် run ရလဒ်နှင့်တကွ)
     │   ├── vocabulary.md     # module ၏ technical term များ — မြန်မာ ရှင်းလင်းချက်နှင့်တကွ
     │   ├── quiz.md           # ရွေးချယ်ဖြေ မေးခွန်းများ (web app တွင် interactive)
+    │   ├── TLDR.md           # အနှစ်ချုပ်၊ formula၊ သင်္ကေတ ဖတ်ပုံ၊ မေးခွန်း ၃ ခု (web app အကွက်)
     │   └── lab.py            # exercise ၄ ခုကို assert ဖြင့် စစ်သည့် ကုဒ်
-    └── ... 08
+    ├── ... 08
+    └── drills/               # module အလိုက် drill ၃ ခု (တစ်ခုချင်း run နိုင်)
 ```
 
 ## လေ့ကျင့်နည်း

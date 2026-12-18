@@ -16,7 +16,7 @@ Conditional probability နှင့် Bayes theorem ကို တွက်၍ 
 
 ## လိုအပ်ချက် (Prerequisites)
 
-- Module 00 — `Σ`, `log`, `exp`
+- Module 00 — $\sum$, $\log$, $\exp$
 - Module 01 — vector၊ matrix၊ dot product
 - အပိုင်းကိန်း (fraction) နှင့် ရာခိုင်နှုန်း တွက်ချက်နိုင်ခြင်း
 
@@ -26,8 +26,8 @@ Conditional probability နှင့် Bayes theorem ကို တွက်၍ 
 |---|---|---|
 | 1 | Random variable၊ event၊ PMF/PDF | ဖြစ်နိုင်ခြေ ဖြန့်ဖြူးမှုနှင့် ၎င်း၏ ဂုဏ်သတ္တိများ |
 | 2 | Distribution များ | Bernoulli၊ categorical၊ uniform၊ normal၊ Poisson |
-| 3 | Expectation နှင့် variance | `E[X]`, `Var(X) = E[X²] − E[X]²`, LLN |
-| 4 | Conditional probability နှင့် independence | `P(A | B) = P(A ∩ B) / P(B)` |
+| 3 | Expectation နှင့် variance | $E[X]$, $\operatorname{Var}(X) = E[X^{2}] - E[X]^{2}$, LLN |
+| 4 | Conditional probability နှင့် independence | $P(A \mid  B) = P(A \cap  B) / P(B)$ |
 | 5 | Bayes theorem | prior၊ likelihood၊ evidence၊ posterior |
 | 6 | Rare-disease ဥပမာ နှင့် Naive Bayes | base-rate fallacy၊ spam filter |
 | 7 | Sampling | inverse CDF၊ rejection၊ importance၊ Monte Carlo |
@@ -36,10 +36,10 @@ Conditional probability နှင့် Bayes theorem ကို တွက်၍ 
 
 | # | Exercise | တစ်လိုင်း ရည်ရွယ်ချက် |
 |---|---|---|
-| 1 | `categorical_expectation` | PMF ပေါင်းလဒ် 1 နှင့် `E[X] = 1.1`, `Var = 0.49` စစ်ခြင်း |
+| 1 | `categorical_expectation` | PMF ပေါင်းလဒ် 1 နှင့် $E[X] = 1.1$, $\operatorname{Var} = 0.49$ စစ်ခြင်း |
 | 2 | `bayes_posterior` | prior 0.01၊ sens/spec 0.95 → posterior ≈ 0.1610 စစ်ခြင်း |
 | 3 | `monty_hall_enumeration` | ၉ တွဲ enumerate ၍ switch အောင်နှုန်း 2/3 စစ်ခြင်း |
-| 4 | `inverse_cdf_sampling` | `−ln(1 − u)` ဖြင့် exponential(1) နမူနာယူ၍ mean ≈ 1 စစ်ခြင်း |
+| 4 | `inverse_cdf_sampling` | $-\ln(1 - u)$ ဖြင့် exponential(1) နမူနာယူ၍ mean ≈ 1 စစ်ခြင်း |
 
 ## ဖိုင်စာရင်း
 

@@ -6,6 +6,21 @@
 
 - စာသည် **မြန်မာဘာသာ** ဖြစ်သည်။ Code၊ command၊ file path၊ identifier၊ version၊ သင်္ချာအမည် (vector, matrix, gradient, entropy, eigenvalue, softmax, Fourier transform) အားလုံးကို English အတိုင်း ထားရမည်။
 - Technical term များကို မြန်မာလို တိုက်ရိုက် ဘာသာပြန်၍ အဓိပ္ပာယ် မပျက်စေရ။ လိုအပ်သည့်နေရာတွင် အတိုချုပ် မြန်မာရှင်းလင်းချက် ထည့်ရမည်။
+- **မြန်မာလို အသစ်တီထွင်သော term မဖန်တီးရ** (ဥပမာ eigenvector ကို "ကိုယ်ပိုင်ဗက်တာ"၊ gradient ကို "လျှောစီး"၊
+  determinant ကို "အဆုံးအဖြတ်ကိန်း"၊ variance ကို "ကွဲလွင့်မှု" ဟု မရေးရ)။ ထို term များကို English အတိုင်း ရေးပြီး
+  မြန်မာလို **ဘာကို ဆိုလိုသည်** ကိုသာ ရှင်းပြရမည်။ အဓိပ္ပာယ် တိကျမှုသည် မြန်မာစကားလုံး လှပမှုထက် ဦးစားပေးရမည်။
+- English အတိုင်း ထားရမည့် စာရင်း (ဤစာရင်းတွင် မပါသည့် term များအတွက်လည်း အလားတူ စည်းမျဉ်း သက်ရောက်သည်) —
+  vector, matrix, tensor, scalar, determinant, transpose, inverse, rank, basis, span, null space, eigenvector,
+  eigenvalue, projection, dot product, norm, distance, derivative, partial derivative, gradient, gradient descent,
+  learning rate, convex, chain rule, integral, limit, summation, probability, conditional probability, Bayes theorem,
+  prior, posterior, likelihood, distribution, normal distribution, mean, median, variance, standard deviation,
+  covariance, correlation, expected value, sampling, entropy, cross-entropy, KL divergence, mutual information,
+  softmax, sigmoid, logit, log-likelihood, maximum likelihood, regularization, Fourier transform, frequency, spectrum,
+  convolution, principal component, singular value decomposition, floating point, precision, rounding, catastrophic
+  cancellation, overfitting, bias, variance trade-off။
+- မြန်မာစာကြောင်းထဲတွင် English term ကို အလိုအလျောက် ရောနှော၍ ရေးနိုင်သည် (ဤ course သည် ထိုအလေ့အထကို သုံးသည်)။
+  ကွင်းစကွင်းပိတ် ဖြင့် မြန်မာ အဓိပ္ပာယ် ထည့်လျှင် ထို အဓိပ္ပာယ်သည် တိကျရမည် — မတိကျလျှင် ကွင်းပိတ် မထည့်ဘဲ
+  ရှင်းလင်းချက် စာကြောင်းအဖြစ် ရေးရမည်။
 - **Formal written register** — `သည်` / `ပါသည်` / `ရမည်` / `ဖြစ်သည်`။ Genitive တွင် `၏` ကို သုံးရမည်။
 - မသုံးရ — `ပါတယ်`၊ `ပါဘူး`၊ `ရမယ်`၊ `ဖြစ်တယ်`၊ `တဲ့`၊ `နဲ့`၊ `ဖို့`၊ `ရဲ့`၊ `နော်`၊ `ပေါ့`၊ `လို့`၊ `ဆိုတာ`၊ `ဒီ` (ဤနေရာတွင် ပြသည့်အနေဖြင့်)။
   လိုအပ်သည့်နေရာတွင် `ဤ` / `ထို` / `ယင်း` ကို သုံးရမည်။

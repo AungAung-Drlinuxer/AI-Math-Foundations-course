@@ -251,6 +251,7 @@ for (const cfg of COURSES) {
       lab: "", labType: "python", labFile: "lab.py",
       labRun: `python3 modules/${dir}/lab.py`,
       exerciseCount: 4, codeFiles: [], part: "", forceReadonly: false,
+      tldr: "", drills: [],
     };
 
     const labTs = path.join(full, "lab.ts");
@@ -286,6 +287,18 @@ for (const cfg of COURSES) {
     const codeDir = path.join(full, "code");
     if (fs.existsSync(codeDir)) mod.codeFiles = listCodeFiles(codeDir);
 
+    // Interactivity layer (optional per course): a short TLDR summary and small
+    // standalone drill scripts that each run on their own in the browser.
+    mod.tldr = readIf(path.join(full, "TLDR.md"), "");
+    const drillDir = path.join(courseDir, "drills", dir);
+    if (fs.existsSync(drillDir)) {
+      mod.drills = fs
+        .readdirSync(drillDir)
+        .filter((f) => f.endsWith(".py"))
+        .sort()
+        .map((f) => ({ name: f, code: fs.readFileSync(path.join(drillDir, f), "utf8") }));
+    }
+
     // exercise.md headings are the authoritative exercise count for every course
     // (`## Exercise N — title`).
     const exHeadings = new Set(
@@ -313,7 +326,7 @@ for (const cfg of COURSES) {
       title: "ရေးသားဆဲ", short: "ရေးသားဆဲ", burmese: "",
       pages, lab: PLACEHOLDER_LAB, labType: "python", labFile: "lab.py",
       labRun: "python3 modules/00_placeholder/lab.py", exerciseCount: 4,
-      codeFiles: [], part: "",
+      codeFiles: [], part: "", tldr: "", drills: [],
     });
   }
 
@@ -329,6 +342,7 @@ for (const cfg of COURSES) {
     labKind: cfg.labKind,
     modules,
     glossary: readIf(path.join(courseDir, "GLOSSARY.md"), ""),
+    symbols: readIf(path.join(courseDir, "SYMBOLS.md"), ""),
   });
 }
 
@@ -378,3 +392,10 @@ const noVocab = levels.filter((l) => l.vocab.length === 0).map((l) => l.n);
 console.log(`levels without quiz: ${emptyQuiz.length ? emptyQuiz.join(",") : "none"}`);
 console.log(`levels without vocab: ${noVocab.length ? noVocab.join(",") : "none"}`);
 console.log(`quiz items available in levels: ${levels.reduce((a, l) => a + l.quizTotal, 0)}, vocab terms: ${levels.reduce((a, l) => a + l.vocabTotal, 0)}`);
+for (const c of courses) {
+  const tldr = c.modules.filter((m) => m.tldr).length;
+  const drills = c.modules.reduce((a, m) => a + (m.drills?.length ?? 0), 0);
+  if (tldr || drills || c.symbols) {
+    console.log(`  interactivity ${c.id}: tldr ${tldr}/${c.modules.length} modules, drills ${drills}, symbols ${c.symbols ? "yes" : "no"}`);
+  }
+}

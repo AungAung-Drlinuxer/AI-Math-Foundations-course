@@ -51,6 +51,15 @@ cd web && npm install && npm run dev   # http://localhost:3100
   badge၊ ရက်ဆက် လေ့ကျင့်မှု၊ CH/L dropdown နှင့် ◀▶ ဖြင့် အထပ်ကူးခြင်း — localStorage key `allcourses-practice-v1`
 - **Formula** — `$…$` inline နှင့် `$$…$$` display ကို KaTeX ဖြင့် render (`web/src/lib/markdown.ts`)
 - **Flowchart** — ` ```mermaid ` block ၁၈၆ ခုကို client တွင် render; တစ်ပုံ မအောင်လျှင် မူရင်း code ပြသည်
+- **TLDR** — math module တိုင်းတွင် `TLDR.md` မှ ၃၀ စက္ကန့် အနှစ်ချုပ်၊ အဓိက formula၊ သင်္ကေတ ဖတ်ပုံ နှင့်
+  မေးခွန်း ၃ ခု — module page တိုင်း၏ အထက်တွင် ဖွင့်/ပိတ် နိုင်သည့် အကွက် (`web/src/components/TldrBox.tsx`)
+- **Interactive demo — `/interactive/`** — slider ဖြင့် စမ်းနိုင်သည့် demo ၉ ခု (vector/dot product၊ matrix
+  transformation၊ derivative၊ gradient descent၊ Bayes update၊ softmax + temperature + entropy၊ PCA projection၊
+  floating point error၊ Fourier)၊ အားလုံး browser ထဲတွင်၊ install မလို
+- **သင်္ကေတ ဖတ်နည်း — `/symbols/`** — သင်္ကေတ ၁၇၂ ခုကို English ဖတ်ပုံ၊ မြန်မာ အသံထွက်၊ ဥပမာ formula
+  ဖတ်ပုံနှင့်တကွ; 🔊 ဖြင့် browser အသံထွက် နားထောင်နိုင်၊ drill (ဖတ်ပုံရွေးခြင်း / အသံနားထောင်ပြီး ရွေးခြင်း) ပါ
+- **Drill lab — `/math/<module>/lab/`** — math lab တစ်ခုစီတွင် သီးသန့် run နိုင်သည့် drill ၃ ခု (စုစုပေါင်း ၂၇ ခု၊
+  exercise ၃–၅ ခုစီ)၊ တစ်ခုချင်း Run နှိပ်၍ browser ထဲတွင် ချက်ချင်း run
 - Maths — Python Bootcamp, Math နှင့် ML lab များကို browser ထဲတွင် run
 - Progress — localStorage key `allcourses-progress-v2` (ယခင် `amf-progress-v1` ကို auto-migrate)
 
@@ -62,6 +71,7 @@ python3 verify_all.py
 
 Course တစ်ခုချင်းစီ — `(cd courses/<course> && python3 verify_course.py)`။
 JS Part 2 အတွက် ထပ်ဆောင်း — `(cd courses/js && python3 scripts/verify_part2.py)`။
+Math interactivity layer (TLDR ၉၊ drill ၂၇၊ SYMBOLS.md ၁၇၂ row) — `python3 scripts/verify_interactive_layer.py`။
 
 ## Deploy
 

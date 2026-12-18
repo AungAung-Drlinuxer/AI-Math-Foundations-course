@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import CodeListing from "@/components/CodeListing";
 import LabRunner from "@/components/LabRunner";
 import LabViewer from "@/components/LabViewer";
+import DrillList from "@/components/DrillList";
 import { getCourse, getModule } from "@/lib/content";
 
 export default async function LabPage({
@@ -58,6 +59,9 @@ export default async function LabPage({
           exerciseCount={mod.exerciseCount}
         />
       )}
+      {mod.drills && mod.drills.length > 0 ? (
+        <DrillList drills={mod.drills} moduleTitle={mod.short} />
+      ) : null}
       {mod.codeFiles.length > 0 ? (
         <>
           <h2 className="section-h">Module code — code/</h2>
