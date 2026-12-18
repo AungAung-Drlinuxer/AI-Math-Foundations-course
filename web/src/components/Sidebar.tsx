@@ -10,12 +10,14 @@ export default function Sidebar({ courses }: { courses: NavCourse[] }) {
   const pathname = (usePathname() || "/").replace(/\/+$/, "") || "/";
   const progress = useProgress();
   const [open, setOpen] = useState(false);
-  const [openCourse, setOpenCourse] = useState<string>("");
+  // Every course's lesson list is visible by default — only the ones the reader
+  // collapses are remembered here.
+  const [closed, setClosed] = useState<string[]>([]);
 
   useEffect(() => {
     setOpen(false);
     const seg = pathname.split("/")[1] ?? "";
-    if (courses.some((c) => c.id === seg)) setOpenCourse(seg);
+    if (courses.some((c) => c.id === seg)) setClosed((prev) => prev.filter((id) => id !== seg));
   }, [pathname, courses]);
 
   const allModules = courses.flatMap((c) => c.modules.map((m) => ({ ...m, courseId: c.id })));
@@ -47,7 +49,7 @@ export default function Sidebar({ courses }: { courses: NavCourse[] }) {
             <span className="brand-mark" aria-hidden="true">∑</span>
             <span className="brand-text">
               <strong>AI Engineering Courses</strong>
-              <small>Math · ML · JS/TS · MCP — တစ်နေရာတည်း</small>
+              <small>Python · Math · ML · JS/TS · MCP — တစ်နေရာတည်း</small>
             </span>
           </Link>
           <div className="overall">
@@ -65,7 +67,7 @@ export default function Sidebar({ courses }: { courses: NavCourse[] }) {
 
         <nav className="module-nav" aria-label="Courses">
           {courses.map((c) => {
-            const expanded = openCourse === c.id;
+            const expanded = !closed.includes(c.id);
             const stats = overallStats(progress, c.id, c.modules);
             const cpct = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
             const activeSlug = expanded
@@ -88,7 +90,11 @@ export default function Sidebar({ courses }: { courses: NavCourse[] }) {
                     className="nav-course-toggle"
                     aria-expanded={expanded}
                     aria-label={`${c.short} modules`}
-                    onClick={() => setOpenCourse(expanded ? "" : c.id)}
+                    onClick={() =>
+                      setClosed((prev) =>
+                        prev.includes(c.id) ? prev.filter((id) => id !== c.id) : [...prev, c.id],
+                      )
+                    }
                   >
                     {expanded ? "▾" : "▸"}
                   </button>

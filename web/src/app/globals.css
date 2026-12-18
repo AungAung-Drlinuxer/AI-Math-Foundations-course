@@ -292,6 +292,11 @@ a:hover { text-decoration: underline; }
 
 /* course sections on home */
 .course-section { margin-bottom: 30px; }
+.dash-section-title {
+  margin: 34px 0 16px; padding-top: 22px; border-top: 1px solid var(--line, #24304a);
+  font-size: 17px; letter-spacing: 0.2px; color: var(--ink);
+}
+.dash-section-title span { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
 .course-section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; }
 .course-section-title { margin: 0; font-size: 21px; line-height: 1.5; }
 .course-section-title a { color: var(--ink); text-decoration: none; }

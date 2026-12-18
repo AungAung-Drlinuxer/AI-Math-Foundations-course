@@ -21,13 +21,14 @@ export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
       <section className="hero">
         <div className="hero-kicker">AI Engineer ဖြစ်လိုသူများအတွက် မြန်မာဘာသာ သင်တန်းစု</div>
         <h1>
-          သင်္ချာမှ <span>Agent</span> အထိ။<br />
-          Course လေးခု၊ လမ်းကြောင်းတစ်ခု။
+          Python မှ <span>Agent</span> အထိ။<br />
+          Course ငါးခု၊ လမ်းကြောင်းတစ်ခု။
         </h1>
         <p className="hero-lead">
-          AI Math Foundations → ML Fundamentals → JavaScript + TypeScript → MCP Full Course။
+          Python Bootcamp → AI Math Foundations → ML Fundamentals → JavaScript + TypeScript → MCP Full Course။
           Module {moduleCount} ခု၊ exercise {exerciseCount} ခု၊ lab {moduleCount} ခု။
-          Math နှင့် ML lab များကို ဤစာမျက်နှာပေါ်တွင်ပင် ရိုက်ထည့်၍ run နိုင်သည် (Python in WebAssembly)။
+          Python Bootcamp၊ Math နှင့် ML lab များကို ဤစာမျက်နှာပေါ်တွင်ပင် ရိုက်ထည့်၍ run နိုင်သည် (Python in WebAssembly)။
+          Python Bootcamp ၏ modules 05/15/16 သည် subprocess/multiprocessing လိုအပ်သဖြင့် ဖတ်ရှုကူးယူနိုင်ရုံ။
           JS/TS နှင့် MCP lab များကို ဖတ်ရှုကူးယူ၍ terminal တွင် run နိုင်သည်။
         </p>
         <div className="hero-stats">
@@ -50,6 +51,11 @@ export default function HomeDashboard({ courses }: { courses: NavCourse[] }) {
           <span>အပိုင်း {doneAll}/{totalAll} ပိုင်း ပြီးသည် — ဖတ်ပြီးကြောင်း မှတ်ခြင်းနှင့် lab အောင်မြင်ခြင်း</span>
         </div>
       </section>
+
+      <h2 className="dash-section-title" id="lessons">
+        သင်ခန်းစာ စာရင်း — course အားလုံး
+        <span>course တစ်ခုချင်း၏ module များကို အောက်တွင် တိုက်ရိုက် ကြည့်ပါ</span>
+      </h2>
 
       {courses.map((c) => {
         const stats = overallStats(progress, c.id, c.modules);
